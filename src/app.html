@@ -1,0 +1,62 @@
+<!doctype html>
+
+<html lang="%paraglide.lang%" dir="%paraglide.dir%">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="theme-color" content="#721c17" />
+		<meta name="msapplication-TileColor" content="#721c17" />
+
+		<title>Archaeotag — a game for annotating archaeological artifacts</title>
+		<meta
+			name="description"
+			content="Archaeotag is an educational game with the Institute of Archaeology of the Czech Academy of Sciences. Help annotate photos of artifacts and learn to recognize periods and find categories. For students, academics, and amateurs alike."
+		/>
+		<meta name="author" content="Archaeotag" />
+		<meta name="application-name" content="Archaeotag" />
+		<link rel="canonical" href="https://archaeotag.aiscr.cz/" />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Archaeotag" />
+		<meta property="og:title" content="Archaeotag — a game for annotating archaeological artifacts" />
+		<meta
+			property="og:description"
+			content="An educational game with the Institute of Archaeology of the Czech Academy of Sciences. Help annotate photos of artifacts and learn along the way."
+		/>
+		<meta property="og:url" content="https://archaeotag.aiscr.cz/" />
+		<meta property="og:image" content="https://archaeotag.aiscr.cz/icons/icon-512.png" />
+		<meta property="og:locale" content="en" />
+		<meta property="og:locale:alternate" content="cs_CZ" />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Archaeotag — a game for annotating archaeological artifacts" />
+		<meta
+			name="twitter:description"
+			content="An educational game with the Institute of Archaeology of the Czech Academy of Sciences."
+		/>
+		<meta name="twitter:image" content="https://archaeotag.aiscr.cz/icons/icon-512.png" />
+
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="Archaeotag" />
+		<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+		<link rel="icon" href="/archaeotag-logo.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		%sveltekit.head%
+	</head>
+
+	<body
+		data-sveltekit-preload-data="hover"
+		class="min-h-screen bg-warm-50 pt-[env(safe-area-inset-top)] text-slate-900 antialiased [font-feature-settings:'cv02','cv03','cv04','cv11']"
+	>
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

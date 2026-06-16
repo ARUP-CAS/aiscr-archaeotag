@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /about
+Allow: /$
+Disallow: /api/
+Disallow: /play
+Disallow: /me
+Disallow: /favorites
+Disallow: /photo/
+Disallow: /tutorial
+Disallow: /onboarding
+Disallow: /daily
+Disallow: /speed
+Disallow: /encyclopedia/
+
+Sitemap: https://archaeotag.aiscr.cz/sitemap.xml

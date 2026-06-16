@@ -1,0 +1,28 @@
+archaeotag.aiscr.cz {
+	encode zstd gzip
+	reverse_proxy localhost:3000
+	header {
+		# Transport
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+		# Anti-sniff / clickjacking
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+
+		# Cross-origin isolation
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+
+		# Permissions
+		Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
+
+		# CSP is managed by SvelteKit (kit.csp in svelte.config.js) so it can inject
+		# nonces/hashes for its hydration <script> tags. Don't set it here — would conflict.
+	}
+}
+
+# Redirect www → bare (optional)
+www.archaeotag.aiscr.cz {
+	redir https://archaeotag.aiscr.cz{uri} permanent
+}

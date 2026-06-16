@@ -1,0 +1,40 @@
+[Unit]
+Description=Archaeotag SvelteKit (Node) app
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=archaeotag
+Group=archaeotag
+WorkingDirectory=/srv/archaeotag
+EnvironmentFile=/srv/archaeotag/.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Environment=BODY_SIZE_LIMIT=10485760
+ExecStart=/usr/bin/env node build/index.js
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=archaeotag
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/archaeotag/.svelte-kit /srv/archaeotag/build
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+RestrictRealtime=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
