@@ -33,7 +33,7 @@ load_env(ROOT / ".env")
 import openpyxl
 import psycopg
 
-XLSX = ROOT / "docs" / "vocab_ predmet_druh.xlsx"
+XLSX = ROOT / "docs" / "vocab_predmet_druh.xlsx"
 DB_URL = os.environ["DATABASE_URL"]
 IMAGES_ROOT = Path(os.environ["IMAGES_ROOT"])
 

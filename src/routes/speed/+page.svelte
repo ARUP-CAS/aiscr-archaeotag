@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import * as m from '$lib/paraglide/messages';
+	import { resolve } from '$app/paths';
 	import Feedback from '$lib/components/Feedback.svelte';
 	import type { PageServerData } from './$types';
 
@@ -73,22 +74,29 @@
 	});
 </script>
 
-<div class="mx-auto max-w-xl px-4 pb-8 pt-6">
+<div class="mx-auto max-w-xl px-4 pt-6 pb-8">
 	{#if data.exhausted}
-		<div class="rounded-3xl bg-white p-8 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+		<div
+			class="rounded-3xl bg-white p-8 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+		>
 			<p class="text-slate-700">{m.speed_exhausted()}</p>
-			<a href="/" class="mt-4 inline-block text-sm font-semibold text-rust-700">← {m.speed_back_to_game()}</a>
+			<a href={resolve('/')} class="mt-4 inline-block text-sm font-semibold text-rust-700"
+				>← {m.speed_back_to_game()}</a
+			>
 		</div>
 	{:else if phase === 'ready'}
 		<div class="space-y-6 pt-8 text-center">
-			<div class="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-3xl shadow-[0_10px_30px_-10px_rgba(245,158,11,0.65)]">
+			<div
+				class="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-3xl shadow-[0_10px_30px_-10px_rgba(245,158,11,0.65)]"
+			>
 				⚡
 			</div>
 			<div class="space-y-1.5">
 				<h1 class="text-3xl font-bold tracking-tight">{m.speed_title()}</h1>
 				<p class="text-sm text-slate-500">
 					{m.speed_intro_seconds()}<br />{m.speed_intro_question()}<br /><span
-					class="font-medium text-red-500">{m.speed_penalty_note()}</span>
+						class="font-medium text-red-500">{m.speed_penalty_note()}</span
+					>
 				</p>
 			</div>
 			<button
@@ -98,19 +106,25 @@
 			>
 				{m.speed_start()} →
 			</button>
-			<a href="/" class="block text-sm text-slate-500">← {m.speed_other_mode()}</a>
+			<a href={resolve('/')} class="block text-sm text-slate-500">← {m.speed_other_mode()}</a>
 		</div>
 	{:else if phase === 'playing' && currentRound}
 		<!-- TIMER -->
-		<div class="mb-3 rounded-full bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.05)] ring-1 ring-slate-200/70">
+		<div
+			class="mb-3 rounded-full bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.05)] ring-1 ring-slate-200/70"
+		>
 			<div class="flex items-baseline justify-between">
-				<span class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+				<span class="text-xs font-semibold tracking-wide text-slate-500 uppercase">
 					{m.speed_time_label()}
 				</span>
-				<span class="text-lg font-bold tabular-nums {secondsLeft <= 10 ? 'text-red-600' : 'text-slate-900'}">
+				<span
+					class="text-lg font-bold tabular-nums {secondsLeft <= 10
+						? 'text-red-600'
+						: 'text-slate-900'}"
+				>
 					{m.speed_seconds({ s: secondsLeft })}
 				</span>
-				<span class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+				<span class="text-xs font-semibold tracking-wide text-slate-500 uppercase">
 					{m.speed_score_label()} <span class="text-base font-bold text-emerald-600">{score}</span>
 					<span class="text-slate-300">/ {total}</span>
 				</span>
@@ -126,15 +140,24 @@
 		</div>
 
 		<!-- FOTO -->
-		<div class="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-slate-950 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.30)]">
+		<div
+			class="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-slate-950 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.30)]"
+		>
 			<img
 				src={currentRound.photo.rawUrl}
 				alt={m.speed_photo_alt()}
 				class="absolute inset-0 m-auto max-h-full max-w-full object-contain"
 			/>
 			{#if flash}
-				<div class="pointer-events-none absolute inset-0 grid place-items-center text-7xl font-bold drop-shadow-2xl {flash === 'correct' ? 'text-emerald-400' : 'text-red-400'}">
-					{flash === 'correct' ? '✓' : '✕'}{#if flash === 'wrong'}<span class="ml-2 align-middle text-3xl">−1s</span>{/if}
+				<div
+					class="pointer-events-none absolute inset-0 grid place-items-center text-7xl font-bold drop-shadow-2xl {flash ===
+					'correct'
+						? 'text-emerald-400'
+						: 'text-red-400'}"
+				>
+					{flash === 'correct' ? '✓' : '✕'}{#if flash === 'wrong'}<span
+							class="ml-2 align-middle text-3xl">−1s</span
+						>{/if}
 				</div>
 			{/if}
 		</div>
@@ -192,34 +215,48 @@
 	{:else if phase === 'done'}
 		{@const accuracy = total === 0 ? 0 : Math.round((100 * score) / total)}
 		<div class="space-y-5 pt-6 text-center">
-			<div class="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-3xl shadow-[0_10px_30px_-10px_rgba(245,158,11,0.65)]">
+			<div
+				class="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-3xl shadow-[0_10px_30px_-10px_rgba(245,158,11,0.65)]"
+			>
 				🏁
 			</div>
 			<h1 class="text-3xl font-bold tracking-tight">{m.speed_time_up()}</h1>
 
 			<div class="grid grid-cols-3 gap-2.5">
-				<div class="rounded-3xl bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
-					<p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">{m.speed_stat_hits()}</p>
-					<p class="mt-1 text-2xl font-bold tabular-nums text-emerald-600">{score}</p>
+				<div
+					class="rounded-3xl bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+				>
+					<p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+						{m.speed_stat_hits()}
+					</p>
+					<p class="mt-1 text-2xl font-bold text-emerald-600 tabular-nums">{score}</p>
 				</div>
-				<div class="rounded-3xl bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
-					<p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">{m.speed_stat_total()}</p>
+				<div
+					class="rounded-3xl bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+				>
+					<p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+						{m.speed_stat_total()}
+					</p>
 					<p class="mt-1 text-2xl font-bold tabular-nums">{total}</p>
 				</div>
-				<div class="rounded-3xl bg-gradient-to-br from-rust-700 to-ochre-600 p-4 text-white shadow-[0_10px_30px_-10px_rgba(114,28,23,0.45)]">
-					<p class="text-[11px] font-medium uppercase tracking-wide opacity-80">{m.speed_stat_accuracy()}</p>
+				<div
+					class="rounded-3xl bg-gradient-to-br from-rust-700 to-ochre-600 p-4 text-white shadow-[0_10px_30px_-10px_rgba(114,28,23,0.45)]"
+				>
+					<p class="text-[11px] font-medium tracking-wide uppercase opacity-80">
+						{m.speed_stat_accuracy()}
+					</p>
 					<p class="mt-1 text-2xl font-bold tabular-nums">{accuracy}%</p>
 				</div>
 			</div>
 
 			<button
 				type="button"
-				onclick={() => goto('/speed', { invalidateAll: true })}
+				onclick={() => goto(resolve('/speed'), { invalidateAll: true })}
 				class="w-full rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 px-4 py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(245,158,11,0.65)] transition active:scale-[0.98]"
 			>
 				{m.speed_play_again()} →
 			</button>
-			<a href="/" class="block text-sm text-slate-500">← {m.speed_other_mode()}</a>
+			<a href={resolve('/')} class="block text-sm text-slate-500">← {m.speed_other_mode()}</a>
 		</div>
 		<Feedback context="round-end-speed" compact />
 	{/if}

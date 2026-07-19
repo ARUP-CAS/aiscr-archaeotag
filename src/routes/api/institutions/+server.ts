@@ -25,7 +25,8 @@ export const POST: RequestHandler = async (event) => {
 	const name = String(body?.name ?? '').trim();
 	const country = String(body?.country ?? '').toUpperCase();
 
-	if (name.length < 2 || name.length > 200) return json({ ok: false, error: 'name' }, { status: 400 });
+	if (name.length < 2 || name.length > 200)
+		return json({ ok: false, error: 'name' }, { status: 400 });
 	if (!isCountryCode(country)) return json({ ok: false, error: 'country' }, { status: 400 });
 
 	const nameNormalized = normalizeInstitutionName(name);
@@ -33,7 +34,12 @@ export const POST: RequestHandler = async (event) => {
 
 	// Reuse an existing match (dedup).
 	const [existing] = await db
-		.select({ id: institution.id, name: institution.name, shortName: institution.shortName, country: institution.country })
+		.select({
+			id: institution.id,
+			name: institution.name,
+			shortName: institution.shortName,
+			country: institution.country
+		})
 		.from(institution)
 		.where(and(eq(institution.country, country), eq(institution.nameNormalized, nameNormalized)))
 		.limit(1);

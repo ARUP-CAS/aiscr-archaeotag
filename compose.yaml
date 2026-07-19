@@ -1,12 +1,17 @@
 services:
   db:
-    image: postgres
+    image: postgres:16
     restart: always
     ports:
-      - 5437:5432
+      # Bind to loopback only. The app connects via localhost, so Postgres must never be
+      # published on 0.0.0.0 — Docker's iptables rules bypass host firewalls (e.g. UFW),
+      # which would expose the database to the whole network.
+      - '127.0.0.1:5437:5432'
     environment:
       POSTGRES_USER: root
-      POSTGRES_PASSWORD: mysecretpassword
+      # Dev default; ALWAYS override in production by exporting a strong POSTGRES_PASSWORD
+      # (see deploy/env.production.template — it must match the password in DATABASE_URL).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mysecretpassword}
       POSTGRES_DB: local
     volumes:
       - pgdata:/var/lib/postgresql

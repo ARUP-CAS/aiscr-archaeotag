@@ -97,7 +97,7 @@
 					{m.report_thanks()}
 				</p>
 			{:else}
-				<p class="px-1 pb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+				<p class="px-1 pb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
 					{m.report_title()}
 				</p>
 				<div class="space-y-1">

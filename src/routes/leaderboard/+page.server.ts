@@ -21,7 +21,9 @@ export type LeaderboardRow = {
 };
 
 // A player's effective country: their profile country, falling back to their institution's.
-const effectiveCountry = sql<string | null>`coalesce(${userProfile.country}, ${institution.country})`;
+const effectiveCountry = sql<
+	string | null
+>`coalesce(${userProfile.country}, ${institution.country})`;
 
 export const load: PageServerLoad = async (event) => {
 	if (!event.locals.user) return redirect(302, '/login');
@@ -134,10 +136,7 @@ export const load: PageServerLoad = async (event) => {
 			.where(and(sql`${answer.field} = 'category'`, scopeCond))
 			.groupBy(answer.userId, user.name, userProfile.country, institution.country)
 			.having(sql`count(*) >= 1`)
-			.orderBy(
-				sql`count(*) FILTER (WHERE ${answer.isCorrect} = true) DESC`,
-				sql`count(*) DESC`
-			)
+			.orderBy(sql`count(*) FILTER (WHERE ${answer.isCorrect} = true) DESC`, sql`count(*) DESC`)
 			.limit(50);
 	}
 

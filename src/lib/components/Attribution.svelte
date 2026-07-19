@@ -1,5 +1,4 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
 	import type { Attribution } from '$lib/license';
 
 	// Concise photo credit / license line (CC BY attribution compliance).
@@ -12,9 +11,12 @@
 </script>
 
 <p class="text-[11px] leading-relaxed {base}">
-	{#if att.author}<span>{att.author}</span> · {/if}
-	{#if att.title}<span class="italic">{att.title}</span> · {/if}
-	<a href={att.sourceUrl} target="_blank" rel="noopener external" class={link}>{att.providerName}</a>
+	{#if att.author}<span>{att.author}</span> ·
+	{/if}
+	{#if att.title}<span class="italic">{att.title}</span> ·
+	{/if}
+	<a href={att.sourceUrl} target="_blank" rel="noopener external" class={link}>{att.providerName}</a
+	>
 	{#if att.recordId}<span> · {att.recordId}</span>{/if}
 	·
 	<a href={att.licenseUrl} target="_blank" rel="noopener external" class={link}>{att.license}</a>

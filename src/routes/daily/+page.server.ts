@@ -117,9 +117,7 @@ export const load: PageServerLoad = async (event) => {
 			endedAt: roundSession.endedAt
 		})
 		.from(roundSession)
-		.where(
-			and(eq(roundSession.userId, userId), eq(roundSession.dailyChallengeId, challenge.id))
-		)
+		.where(and(eq(roundSession.userId, userId), eq(roundSession.dailyChallengeId, challenge.id)))
 		.orderBy(sql`${roundSession.correctCount} DESC, ${roundSession.endedAt} ASC`);
 
 	const myBest = myCompletions[0] ?? null;
@@ -176,6 +174,10 @@ export const actions: Actions = {
 			return fail(400, { message: 'Invalid photoId' });
 		}
 		if (!value) return fail(400, { message: 'Missing value' });
+		// Bound/validate: a real category id (HES-######) or 'unknown'.
+		if (value !== 'unknown' && !/^HES-\d{6}$/.test(value)) {
+			return fail(400, { message: 'Invalid category value' });
+		}
 
 		// #9: verify this photo is part of today's challenge AND #10: derive correctId from DB.
 		const today = new Date().toISOString().slice(0, 10);
@@ -193,7 +195,7 @@ export const actions: Actions = {
 			)
 			.limit(1);
 		if (!photoRow) {
-			return fail(400, { message: 'Photo is not part of today\'s daily challenge' });
+			return fail(400, { message: "Photo is not part of today's daily challenge" });
 		}
 		const correctId = photoRow.categoryId;
 
@@ -229,11 +231,9 @@ export const actions: Actions = {
 		const [challenge] = await db
 			.select({ id: dailyChallenge.id })
 			.from(dailyChallenge)
-			.where(
-				and(eq(dailyChallenge.id, challengeId), eq(dailyChallenge.challengeDate, today))
-			)
+			.where(and(eq(dailyChallenge.id, challengeId), eq(dailyChallenge.challengeDate, today)))
 			.limit(1);
-		if (!challenge) return fail(400, { message: 'Challenge is not today\'s' });
+		if (!challenge) return fail(400, { message: "Challenge is not today's" });
 
 		// Get the challenge's photo IDs.
 		const challengePhotos = await db

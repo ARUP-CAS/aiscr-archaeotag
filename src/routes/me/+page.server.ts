@@ -58,7 +58,8 @@ export const load: PageServerLoad = async (event) => {
 	// Localize the artifact term for the active request locale (null when the join missed, e.g. 'unknown').
 	const recent = recentRows.map((r) => ({
 		...r,
-		term: r.termCs != null && r.termEn != null ? pickTerm({ termCs: r.termCs, termEn: r.termEn }) : null
+		term:
+			r.termCs != null && r.termEn != null ? pickTerm({ termCs: r.termCs, termEn: r.termEn }) : null
 	}));
 
 	return {

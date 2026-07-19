@@ -54,9 +54,7 @@
 		if (isStandalone) return;
 
 		// Detect iOS (Safari has no beforeinstallprompt — needs manual instructions)
-		isIOS =
-			/iPad|iPhone|iPod/.test(navigator.userAgent) &&
-			!('MSStream' in window);
+		isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !('MSStream' in window);
 
 		// Don't re-nag if user dismissed recently
 		if (isDismissed()) return;
@@ -132,16 +130,37 @@
 					</p>
 					<ol class="mt-2 space-y-1.5 text-xs text-slate-700">
 						<li class="flex items-center gap-2">
-							<span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warm-100 text-[10px] font-bold text-rust-700">1</span>
+							<span
+								class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warm-100 text-[10px] font-bold text-rust-700"
+								>1</span
+							>
 							<span>
 								{m.install_ios_step1_before()}
-								<svg class="-mt-0.5 inline-block h-4 w-4 align-middle text-rust-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-								<strong>{m.install_ios_step1_share()}</strong> {m.install_ios_step1_after()}
+								<svg
+									class="-mt-0.5 inline-block h-4 w-4 align-middle text-rust-700"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><polyline
+										points="16 6 12 2 8 6"
+									/><line x1="12" y1="2" x2="12" y2="15" /></svg
+								>
+								<strong>{m.install_ios_step1_share()}</strong>
+								{m.install_ios_step1_after()}
 							</span>
 						</li>
 						<li class="flex items-center gap-2">
-							<span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warm-100 text-[10px] font-bold text-rust-700">2</span>
-							<span>{m.install_ios_step2_before()} <strong>{m.install_ios_step2_action()}</strong></span>
+							<span
+								class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-warm-100 text-[10px] font-bold text-rust-700"
+								>2</span
+							>
+							<span
+								>{m.install_ios_step2_before()}
+								<strong>{m.install_ios_step2_action()}</strong></span
+							>
 						</li>
 					</ol>
 					<div class="mt-3 flex justify-end">
@@ -161,7 +180,9 @@
 				aria-label={m.common_close()}
 				class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700"
 			>
-				<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+				<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+					><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg
+				>
 			</button>
 		</div>
 	</div>

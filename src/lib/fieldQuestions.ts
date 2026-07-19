@@ -115,7 +115,11 @@ export const FIELD_META: Record<string, FieldMeta> = {
 		questionEn: 'Where is the artifact?',
 		type: 'enum',
 		options: [
-			{ value: 'background', labelCs: 'Na pozadí (samostatně)', labelEn: 'On a backdrop (isolated)' },
+			{
+				value: 'background',
+				labelCs: 'Na pozadí (samostatně)',
+				labelEn: 'On a backdrop (isolated)'
+			},
 			{ value: 'in-situ', labelCs: 'V nálezovém kontextu', labelEn: 'In find context' },
 			{ value: 'hand', labelCs: 'V ruce', labelEn: 'In hand' },
 			{ value: 'other', labelCs: 'Jinak', labelEn: 'Other' }
@@ -245,7 +249,7 @@ function pickTier(weights: Record<1 | 2 | 3, number>): 1 | 2 | 3 {
 	if (total <= 0) return 1;
 	let r = Math.random() * total;
 	if ((r -= weights[1]) <= 0) return 1;
-	if ((r -= weights[2]) <= 0) return 2;
+	if (r - weights[2] <= 0) return 2;
 	return 3;
 }
 
@@ -274,9 +278,7 @@ export function followUpsForRole(role: string | undefined | null): FieldMeta[] {
 		let candidates = allFields.filter((f) => f.tier === tier && !used.has(f.key));
 		// Fallback: any unused field from a tier with non-zero weight.
 		if (candidates.length === 0) {
-			candidates = allFields.filter(
-				(f) => !used.has(f.key) && cfg.tierWeights[f.tier] > 0
-			);
+			candidates = allFields.filter((f) => !used.has(f.key) && cfg.tierWeights[f.tier] > 0);
 		}
 		if (candidates.length === 0) break;
 		const choice = candidates[Math.floor(Math.random() * candidates.length)];

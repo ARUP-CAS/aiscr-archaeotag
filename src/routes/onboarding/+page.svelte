@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { untrack } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
 	import type { ActionData, PageServerData } from './$types';
 	import * as m from '$lib/paraglide/messages';
 	import { getLocale } from '$lib/paraglide/runtime';
@@ -84,7 +85,7 @@
 	}
 
 	function toggleSet(set: Set<string>, value: string) {
-		const next = new Set(set);
+		const next = new SvelteSet(set);
 		if (next.has(value)) next.delete(value);
 		else next.add(value);
 		return next;
@@ -97,9 +98,11 @@
 		style="background: radial-gradient(60% 50% at 50% 0%, rgba(114,28,23,0.08) 0%, rgba(114,28,23,0) 70%);"
 	></div>
 
-	<div class="mx-auto max-w-xl space-y-5 px-4 pb-36 pt-8 sm:pt-12">
+	<div class="mx-auto max-w-xl space-y-5 px-4 pt-8 pb-36 sm:pt-12">
 		<header class="space-y-1.5 px-1">
-			<span class="text-xs font-semibold uppercase tracking-wide text-rust-700">{m.onb_welcome()}</span>
+			<span class="text-xs font-semibold tracking-wide text-rust-700 uppercase"
+				>{m.onb_welcome()}</span
+			>
 			<h1 class="text-3xl font-bold tracking-tight">{m.onb_title()}</h1>
 			<p class="text-sm text-slate-500">
 				{m.onb_subtitle()}
@@ -108,7 +111,9 @@
 
 		<form method="post" use:enhance class="space-y-4">
 			<!-- NICKNAME -->
-			<section class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+			<section
+				class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+			>
 				<div class="mb-3">
 					<h2 class="text-sm font-semibold text-slate-900">{m.onb_nickname_label()}</h2>
 					<p class="text-xs text-slate-500">
@@ -123,12 +128,14 @@
 					placeholder={m.onb_nickname_placeholder()}
 					autocomplete="nickname"
 					bind:value={nickname}
-					class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:ring-rust-100 focus:outline-none"
+					class="focus:ring-rust-100 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:outline-none"
 				/>
 			</section>
 
 			<!-- ROLE -->
-			<section class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+			<section
+				class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+			>
 				<div class="mb-3">
 					<h2 class="text-sm font-semibold text-slate-900">{m.onb_role_label()}</h2>
 					<p class="text-xs text-slate-500">{m.onb_role_help()}</p>
@@ -141,13 +148,7 @@
 								? 'border-rust-700 bg-warm-100 text-rust-700'
 								: 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}"
 						>
-							<input
-								type="radio"
-								name="role"
-								value={r.value}
-								bind:group={role}
-								class="sr-only"
-							/>
+							<input type="radio" name="role" value={r.value} bind:group={role} class="sr-only" />
 							<span class="text-base">{r.icon}</span>
 							<span>{r.label}</span>
 						</label>
@@ -156,7 +157,9 @@
 			</section>
 
 			<!-- INSTITUTION (country → institution → create new) -->
-			<section class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+			<section
+				class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+			>
 				<div class="mb-3">
 					<h2 class="text-sm font-semibold text-slate-900">{m.onb_institution_label()}</h2>
 					<p class="text-xs text-slate-500">{m.onb_institution_help()}</p>
@@ -171,7 +174,7 @@
 						name="country"
 						bind:value={country}
 						onchange={onCountryChange}
-						class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:ring-rust-100 focus:outline-none"
+						class="focus:ring-rust-100 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:outline-none"
 					>
 						<option value="">{m.onb_country_placeholder()}</option>
 						{#each COUNTRIES as c (c.code)}
@@ -185,7 +188,7 @@
 						<!-- INSTITUTION SELECT (filtered by country) -->
 						<select
 							bind:value={institutionId}
-							class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:ring-rust-100 focus:outline-none"
+							class="focus:ring-rust-100 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:outline-none"
 						>
 							<option value="">{m.onb_institution_picker_placeholder()}</option>
 							{#each countryInstitutions as i (i.id)}
@@ -214,12 +217,14 @@
 						<input
 							bind:value={newInstName}
 							placeholder={m.onb_institution_new_name_placeholder()}
-							class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:ring-rust-100 focus:outline-none"
+							class="focus:ring-rust-100 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:outline-none"
 						/>
 
 						{#if suggestions.length}
 							<div class="rounded-2xl border border-amber-200 bg-amber-50 p-3">
-								<p class="mb-1.5 text-xs font-medium text-amber-800">{m.onb_institution_suggest()}</p>
+								<p class="mb-1.5 text-xs font-medium text-amber-800">
+									{m.onb_institution_suggest()}
+								</p>
 								<div class="space-y-1">
 									{#each suggestions as s (s.id)}
 										<button
@@ -263,7 +268,9 @@
 			</section>
 
 			<!-- KATEGORIE -->
-			<section class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+			<section
+				class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+			>
 				<div class="mb-3">
 					<h2 class="text-sm font-semibold text-slate-900">{m.onb_interests_label()}</h2>
 					<p class="text-xs text-slate-500">{m.onb_interests_help()}</p>
@@ -289,7 +296,9 @@
 			</section>
 
 			<!-- OBDOBÍ -->
-			<section class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+			<section
+				class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+			>
 				<div class="mb-3">
 					<h2 class="text-sm font-semibold text-slate-900">{m.onb_periods_label()}</h2>
 					<p class="text-xs text-slate-500">{m.onb_periods_help()}</p>

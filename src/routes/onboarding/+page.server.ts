@@ -54,11 +54,15 @@ export const actions: Actions = {
 		const nickname = fd.get('nickname')?.toString().trim() ?? '';
 		const role = fd.get('role')?.toString() ?? '';
 		const institutionIdRaw = fd.get('institutionId')?.toString() ?? '';
-		const institutionOther = fd.get('institutionOther')?.toString().trim() || null;
+		const institutionOther = fd.get('institutionOther')?.toString().trim().slice(0, 200) || null;
 		const countryRaw = fd.get('country')?.toString().toUpperCase() ?? '';
 		const country = isCountryCode(countryRaw) ? countryRaw : null;
-		const interestsCategories = fd.getAll('interestsCategory').map((v) => v.toString());
-		const interestsPeriods = fd.getAll('interestsPeriod').map((v) => v.toString());
+		// Cap array count and per-element length so a crafted POST can't bloat the profile row
+		// (and every later specialty-mode query that reads interestsCategories).
+		const boundList = (vals: FormDataEntryValue[]) =>
+			vals.map((v) => v.toString().slice(0, 64)).slice(0, 40);
+		const interestsCategories = boundList(fd.getAll('interestsCategory'));
+		const interestsPeriods = boundList(fd.getAll('interestsPeriod'));
 
 		if (nickname.length < 2 || nickname.length > 30) {
 			return fail(400, { message: m.onb_err_nickname_length() });

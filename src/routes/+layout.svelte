@@ -1,14 +1,17 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { pwaInfo } from 'virtual:pwa-info';
 	import InstallPrompt from '$lib/components/InstallPrompt.svelte';
 	import * as m from '$lib/paraglide/messages';
+	import { resolve } from '$app/paths';
+	import type { Pathname } from '$app/types';
 	import './layout.css';
 	import type { LayoutServerData } from './$types';
 
-	let { children, data }: { children: any; data: LayoutServerData } = $props();
+	let { children, data }: { children: Snippet; data: LayoutServerData } = $props();
 
 	const webManifestLink = pwaInfo ? pwaInfo.webManifest.linkTag : '';
 
@@ -58,7 +61,7 @@
 				const url = new URL(href, window.location.href);
 				if (url.origin !== window.location.origin) return;
 				e.preventDefault();
-				void goto(url.pathname + url.search + url.hash);
+				void goto(resolve((url.pathname + url.search + url.hash) as Pathname));
 			} catch {
 				// Malformed href — let it through.
 			}
@@ -107,6 +110,8 @@
 	<title>{m.meta_app_title()}</title>
 	<meta name="description" content={m.meta_app_desc()} />
 	<!-- Manifest + SW registrace — vite-pwa-sveltekit musí injektovat manuálně do <head> -->
+	<!-- Trusted: build-time PWA manifest <link> tag from vite-pwa, not user input -->
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html webManifestLink}
 </svelte:head>
 
@@ -125,15 +130,15 @@
 			<div class="grid grid-cols-5 px-1.5 py-1.5">
 				{#each NAV as item (item.href)}
 					{@const active =
-						item.href === '/'
-							? page.url.pathname === '/'
-							: page.url.pathname.startsWith(item.href)}
+						item.href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(item.href)}
 					<a
-						href={item.href}
+						href={resolve(item.href as Pathname)}
 						class="group flex flex-col items-center justify-center gap-0.5 rounded-2xl py-2 text-[11px] font-medium transition {active
 							? 'bg-slate-900 text-white shadow-[0_4px_12px_rgba(15,23,42,0.18)]'
 							: 'text-slate-500 hover:bg-slate-100 hover:text-slate-700'}"
 					>
+						<!-- Trusted: static inline SVG icon markup from the NAV config, not user input -->
+						<!-- eslint-disable svelte/no-at-html-tags -->
 						<svg
 							class="h-5 w-5"
 							viewBox="0 0 24 24"
@@ -142,6 +147,7 @@
 							stroke-width="1.7"
 							aria-hidden="true">{@html item.icon}</svg
 						>
+						<!-- eslint-enable svelte/no-at-html-tags -->
 						<span>{item.label()}</span>
 					</a>
 				{/each}
@@ -152,4 +158,3 @@
 
 <!-- "Add to Home Screen" prompt — only shows when NOT already installed and user hasn't dismissed -->
 <InstallPrompt />
-

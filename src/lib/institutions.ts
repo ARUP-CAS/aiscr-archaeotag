@@ -38,7 +38,7 @@ export function suggestInstitutions(
 	return list
 		.map((i) => {
 			const n = i.nameNormalized || normalizeInstitutionName(i.name);
-			let score = 0;
+			let score: number;
 			if (n === q) score = 100;
 			else if (n.includes(q) || q.includes(n)) score = 80;
 			else {

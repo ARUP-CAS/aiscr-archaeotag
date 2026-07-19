@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { PageServerData } from './$types';
 	import * as m from '$lib/paraglide/messages';
+	import { resolve } from '$app/paths';
+	import type { Pathname } from '$app/types';
 
 	let { data }: { data: PageServerData } = $props();
 
@@ -66,15 +68,20 @@
 	const questsDone = $derived(data.dailyQuests.filter((q) => q.done).length);
 </script>
 
-<div class="mx-auto max-w-xl space-y-5 px-4 pb-8 pt-6">
+<div class="mx-auto max-w-xl space-y-5 px-4 pt-6 pb-8">
 	<!-- HEADER -->
 	<header class="flex items-start justify-between gap-3 px-1">
 		<div>
-			<span class="text-xs font-semibold uppercase tracking-wide text-rust-700">{m.home_pick_mode()}</span>
+			<span class="text-xs font-semibold tracking-wide text-rust-700 uppercase"
+				>{m.home_pick_mode()}</span
+			>
 			<h1 class="text-3xl font-bold tracking-tight">{m.home_greeting({ name: data.userName })}</h1>
 			{#if accuracy !== null}
 				<p class="text-sm text-slate-500">
-					{m.home_total_label()} <span class="font-semibold text-slate-700 tabular-nums">{data.totals.correct} / {data.totals.total}</span>
+					{m.home_total_label()}
+					<span class="font-semibold text-slate-700 tabular-nums"
+						>{data.totals.correct} / {data.totals.total}</span
+					>
 					<span class="text-slate-400">·</span>
 					<span class="font-semibold text-slate-700 tabular-nums">{accuracy} %</span>
 				</p>
@@ -96,17 +103,22 @@
 
 	<!-- DAILY CHALLENGE BANNER -->
 	<a
-		href="/daily"
+		href={resolve('/daily')}
 		class="group flex items-center gap-4 rounded-[28px] bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 p-5 text-white shadow-[0_12px_32px_-8px_rgba(245,158,11,0.55)] transition active:scale-[0.99]"
 	>
-		<div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 text-2xl backdrop-blur">
+		<div
+			class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 text-2xl backdrop-blur"
+		>
 			📅
 		</div>
 		<div class="min-w-0 flex-1">
-			<p class="text-xs font-semibold uppercase tracking-wide opacity-80">{m.home_daily_title()}</p>
+			<p class="text-xs font-semibold tracking-wide uppercase opacity-80">{m.home_daily_title()}</p>
 			<p class="text-base font-bold tracking-tight">
 				{#if data.dailyToday.played}
-					{m.home_daily_done({ correct: data.dailyToday.correct, total: data.dailyToday.total || 10 })}
+					{m.home_daily_done({
+						correct: data.dailyToday.correct,
+						total: data.dailyToday.total || 10
+					})}
 				{:else}
 					{m.home_daily_subtitle()}
 				{/if}
@@ -119,17 +131,25 @@
 				{/if}
 			</p>
 		</div>
-		<svg class="h-5 w-5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-			<path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+		<svg
+			class="h-5 w-5 shrink-0 opacity-70"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+		>
+			<path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
 		</svg>
 	</a>
 
 	<!-- DAILY QUESTS -->
-	<section class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+	<section
+		class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+	>
 		<div class="mb-3">
 			<div class="flex items-baseline justify-between">
 				<h2 class="text-sm font-semibold text-slate-900">{m.home_progress_title()}</h2>
-				<span class="text-xs font-semibold tabular-nums text-slate-500">
+				<span class="text-xs font-semibold text-slate-500 tabular-nums">
 					{questsDone} / {data.dailyQuests.length}
 				</span>
 			</div>
@@ -180,7 +200,7 @@
 		{#each MODES as mode (mode.id)}
 			{@const best = bestLabel(mode.id)}
 			<a
-				href={mode.href}
+				href={resolve(mode.href as Pathname)}
 				class="group flex items-center gap-4 rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60 transition active:scale-[0.99]"
 			>
 				<div
@@ -192,7 +212,7 @@
 					<p class="text-base font-bold tracking-tight text-slate-900">{mode.label()}</p>
 					<p class="text-sm text-slate-500">{mode.subtitle()}</p>
 					{#if best}
-						<p class="mt-0.5 text-xs font-semibold tabular-nums text-emerald-700">🏆 {best}</p>
+						<p class="mt-0.5 text-xs font-semibold text-emerald-700 tabular-nums">🏆 {best}</p>
 					{/if}
 				</div>
 				<svg

@@ -43,9 +43,9 @@ async function buildOptionsFor(p: {
 		if (pick) opts.push({ id: pick.id, term: pickTerm(pick) });
 	}
 	return [{ id: p.id, term: pickTerm(p) }, ...opts]
-		.map((o) => ({ ...o, _r: Math.random() }))
-		.sort((a, b) => a._r - b._r)
-		.map(({ _r, ...rest }) => rest);
+		.map((o) => ({ o, r: Math.random() }))
+		.sort((a, b) => a.r - b.r)
+		.map(({ o }) => o);
 }
 
 export const load: PageServerLoad = async (event) => {
@@ -114,6 +114,10 @@ export const actions: Actions = {
 			return fail(400, { message: 'Invalid photoId' });
 		}
 		if (!value) return fail(400, { message: 'Missing value' });
+		// Bound/validate: a real category id (HES-######) or 'unknown'.
+		if (value !== 'unknown' && !/^HES-\d{6}$/.test(value)) {
+			return fail(400, { message: 'Invalid category value' });
+		}
 
 		// Re-derive correct category server-side. Never trust client-submitted correctId.
 		const [photoRow] = await db

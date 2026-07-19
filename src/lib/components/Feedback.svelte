@@ -50,11 +50,15 @@
 </script>
 
 <div
-	class="rounded-[28px] bg-white {compact ? 'p-4' : 'p-5'} shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+	class="rounded-[28px] bg-white {compact
+		? 'p-4'
+		: 'p-5'} shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
 >
 	{#if done}
 		<div class="space-y-2 text-center">
-			<div class="mx-auto grid h-10 w-10 place-items-center rounded-2xl bg-emerald-100 text-xl">💛</div>
+			<div class="mx-auto grid h-10 w-10 place-items-center rounded-2xl bg-emerald-100 text-xl">
+				💛
+			</div>
 			<p class="text-sm font-semibold text-slate-900">{m.feedback_thanks_title()}</p>
 			<p class="text-xs text-slate-500">{m.feedback_thanks_subtitle()}</p>
 			<button
@@ -80,7 +84,7 @@
 					onmouseenter={() => (hover = n)}
 					onmouseleave={() => (hover = 0)}
 					onclick={() => (rating = n)}
-					class="grid h-10 w-10 place-items-center rounded-xl transition active:scale-90 hover:bg-warm-100"
+					class="grid h-10 w-10 place-items-center rounded-xl transition hover:bg-warm-100 active:scale-90"
 				>
 					<svg
 						class="h-7 w-7 transition {(hover || rating) >= n
@@ -91,7 +95,11 @@
 						stroke="currentColor"
 						stroke-width="1.8"
 					>
-						<path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
+						/>
 					</svg>
 				</button>
 			{/each}
@@ -107,7 +115,7 @@
 			rows="3"
 			maxlength="2000"
 			placeholder={m.feedback_placeholder()}
-			class="mt-3 w-full resize-y rounded-2xl border border-slate-200 bg-white px-3 py-2.5 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:ring-rust-100 focus:outline-none"
+			class="focus:ring-rust-100 mt-3 w-full resize-y rounded-2xl border border-slate-200 bg-white px-3 py-2.5 text-sm shadow-sm focus:border-rust-700 focus:ring-2 focus:outline-none"
 		></textarea>
 
 		{#if error}

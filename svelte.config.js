@@ -17,8 +17,12 @@ const config = {
 			directives: {
 				'default-src': ['self'],
 				'script-src': ['self'],
-				'style-src': ['self', 'unsafe-inline', 'https://fonts.googleapis.com'],
-				'font-src': ['self', 'data:', 'https://fonts.gstatic.com'],
+				// Fonts are self-hosted, so no third-party font origins are allowed here.
+				// 'unsafe-inline' is retained only for inline style attributes (Tailwind / Svelte).
+				// Low-risk: script-src stays strict and all user text is escaped, so there is no
+				// HTML-injection vector to place a malicious inline style.
+				'style-src': ['self', 'unsafe-inline'],
+				'font-src': ['self', 'data:'],
 				'img-src': ['self', 'data:', 'blob:'],
 				'connect-src': ['self'],
 				// Service worker registration (PWA) — without this Chrome refuses to register the SW.

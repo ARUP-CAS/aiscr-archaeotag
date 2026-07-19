@@ -20,23 +20,24 @@ This document summarizes **what Archaeotag is, why it exists, and how it should 
 
 ## 2. Data sources
 
-### 2.1 Controlled vocabulary / thesaurus (`docs/vocab_ predmet_druh.xlsx`)
+### 2.1 Controlled vocabulary / thesaurus (`docs/vocab_predmet_druh.xlsx`)
 
-| Sheet | Contents | Use in Archaeotag |
-|---|---|---|
-| **`main`** | AMCR thesaurus — 207 terms in a 2-level tree (`category_cs` → `term_cs`) | **This is what is shown to players** as options for the question "What do you see?" |
-| `pas2amcr` | Mapping of PAS labels (the folder name on disk) to AMCR terms | **Internal** — translation between the disk structure and the thesaurus |
-| `lovec2amcr`, `amcr2pas` | Cross-vocabulary mappings | Not used |
-| `cvat`, `fails`, `skos` | Operational records / failed annotations | Not used |
+| Sheet                    | Contents                                                                 | Use in Archaeotag                                                                   |
+| ------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| **`main`**               | AMCR thesaurus — 207 terms in a 2-level tree (`category_cs` → `term_cs`) | **This is what is shown to players** as options for the question "What do you see?" |
+| `pas2amcr`               | Mapping of PAS labels (the folder name on disk) to AMCR terms            | **Internal** — translation between the disk structure and the thesaurus             |
+| `lovec2amcr`, `amcr2pas` | Cross-vocabulary mappings                                                | Not used                                                                            |
+| `cvat`, `fails`, `skos`  | Operational records / failed annotations                                 | Not used                                                                            |
 
 **Filter on `pas2amcr`:** we use only rows where `mappingRelation ∈ {skos:exactMatch, skos:closeMatch, skos:broadMatch}` **and** `validated = true`.
 
 **Manual mappings** (missing from the xlsx, added in the importer):
+
 - `dagger → dagger`
 - `stirrup → stirrup`
 - `axehead → axe`
 
-### 2.2 Photos (`/home/ronald/Obrázky/slozka/images/`)
+### 2.2 Photos (`$IMAGES_ROOT/`)
 
 Structure: `images/<pas_folder_slug>/<filename>.jpg`
 
@@ -62,22 +63,22 @@ The path to the root folder is in `.env` as `IMAGES_ROOT`.
 
 14 fields we want to know about a photo. Split by difficulty:
 
-| Field | Values | Difficulty | Whom to show it to |
-|---|---|---|---|
-| `type` | photo / drawing | trivial | everyone |
-| `scale` | bool | trivial | everyone |
-| `colorReference` | bool | trivial | everyone |
-| `markup` | bool | trivial | everyone |
-| `composite` | bool | trivial | everyone |
-| `truncated` | bool | easy | everyone (after a short explanation) |
-| `occluded` | bool | easy | everyone |
-| `group` | bool | easy | everyone |
-| `fragment` | bool | easy | everyone |
-| `context` | background / in-situ / hand / other | easy–medium | everyone |
-| `view` | front / side / top-bottom / profile / atypical | medium | student+ |
-| `iconic` | bool (subjective) | medium | everyone, but we measure the variance |
-| `damage` | none / minor / major | medium–higher | ideally student+ |
-| `recognizable` | bool, context-dependent | higher (requires knowing the category) | student/expert |
+| Field            | Values                                         | Difficulty                             | Whom to show it to                    |
+| ---------------- | ---------------------------------------------- | -------------------------------------- | ------------------------------------- |
+| `type`           | photo / drawing                                | trivial                                | everyone                              |
+| `scale`          | bool                                           | trivial                                | everyone                              |
+| `colorReference` | bool                                           | trivial                                | everyone                              |
+| `markup`         | bool                                           | trivial                                | everyone                              |
+| `composite`      | bool                                           | trivial                                | everyone                              |
+| `truncated`      | bool                                           | easy                                   | everyone (after a short explanation)  |
+| `occluded`       | bool                                           | easy                                   | everyone                              |
+| `group`          | bool                                           | easy                                   | everyone                              |
+| `fragment`       | bool                                           | easy                                   | everyone                              |
+| `context`        | background / in-situ / hand / other            | easy–medium                            | everyone                              |
+| `view`           | front / side / top-bottom / profile / atypical | medium                                 | student+                              |
+| `iconic`         | bool (subjective)                              | medium                                 | everyone, but we measure the variance |
+| `damage`         | none / minor / major                           | medium–higher                          | ideally student+                      |
+| `recognizable`   | bool, context-dependent                        | higher (requires knowing the category) | student/expert                        |
 
 **Implemented (M1–M2):** category-identification (from the thesaurus, not from the schema), `type`.
 **Next (M3):** `scale` (with a confidence slider).
@@ -141,17 +142,17 @@ For enum questions (4+ options): just a choice among the options + a "don't know
 
 ### 5.1 Routes (M1+M2)
 
-| Route | Purpose |
-|---|---|
-| `/` | Game (mini-batch) |
-| `/login`, `/signup` | Authentication |
-| `/onboarding` | Profile — required after first login |
-| `/me` | My statistics + answers |
-| `/leaderboard` | Top players |
-| `/favorites` | Favorite photos |
-| `/api/photos/[id]/raw` | Serving binaries (auth-protected, cache 1 year) |
-| `/api/auth/*` | Better-auth endpoints (incl. the Google OAuth callback) |
-| `/demo/*` | Stock demo from `sv create` (kept as a reference) |
+| Route                  | Purpose                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| `/`                    | Game (mini-batch)                                       |
+| `/login`, `/signup`    | Authentication                                          |
+| `/onboarding`          | Profile — required after first login                    |
+| `/me`                  | My statistics + answers                                 |
+| `/leaderboard`         | Top players                                             |
+| `/favorites`           | Favorite photos                                         |
+| `/api/photos/[id]/raw` | Serving binaries (auth-protected, cache 1 year)         |
+| `/api/auth/*`          | Better-auth endpoints (incl. the Google OAuth callback) |
+| `/demo/*`              | Stock demo from `sv create` (kept as a reference)       |
 
 ### 5.2 Route guard (`hooks.server.ts`)
 
@@ -246,15 +247,15 @@ On average = 5–8 answers for a typical photo, 15–25 for a borderline one, 30
 
 ### 9.2 Planned
 
-| Mode | Description | For whom |
-|---|---|---|
-| **Your specialty** | only the fields/categories where the player has high skill | experts |
-| **Tutor — I'm learning** | gold items with an explanation after each answer | newcomers |
-| **Speed round 60s** | how many you can hit in a minute, trivial fields only | short sessions, leaderboard |
-| **Hard mode** | only contested photos (escalation queue) | advanced players, high points |
-| **Daily challenge** | 10 photos selected by the team, the same for everyone, daily leaderboard | community |
-| **Duel** | 2 players online, the same 10 photos, who hits the consensus more often | gamification |
-| **Collector** | a long-term quest ("50 photos of Roman pottery") | long-term motivation |
+| Mode                     | Description                                                              | For whom                      |
+| ------------------------ | ------------------------------------------------------------------------ | ----------------------------- |
+| **Your specialty**       | only the fields/categories where the player has high skill               | experts                       |
+| **Tutor — I'm learning** | gold items with an explanation after each answer                         | newcomers                     |
+| **Speed round 60s**      | how many you can hit in a minute, trivial fields only                    | short sessions, leaderboard   |
+| **Hard mode**            | only contested photos (escalation queue)                                 | advanced players, high points |
+| **Daily challenge**      | 10 photos selected by the team, the same for everyone, daily leaderboard | community                     |
+| **Duel**                 | 2 players online, the same 10 photos, who hits the consensus more often  | gamification                  |
+| **Collector**            | a long-term quest ("50 photos of Roman pottery")                         | long-term motivation          |
 
 ### 9.3 Educational section (M4)
 
@@ -313,19 +314,19 @@ Submit → `onboardedAt = now`. The player can then enter `/`.
 
 ## 13. Technical stack
 
-| Layer | Choice |
-|---|---|
-| **Runtime** | Bun |
-| **Framework** | SvelteKit (Svelte 5, runes) |
-| **CSS** | Tailwind v4 + forms + typography plugins |
-| **DB** | Postgres (locally via Docker Compose, port **5437**) |
-| **ORM** | Drizzle (`drizzle-orm` + `drizzle-kit`) |
-| **Auth** | better-auth (1.4.x) — email/password + Google OAuth |
-| **PWA** | `@vite-pwa/sveltekit`, manifest + service worker + CacheFirst for photos |
-| **i18n** | `@inlang/paraglide-js` (CZ/EN scaffolded, full translations in M4) |
-| **Linting** | Prettier + ESLint + prettier-plugin-svelte |
-| **Type check** | `svelte-check` |
-| **Image processing** | Python (openpyxl, psycopg, Pillow) — importer + PWA icons |
+| Layer                | Choice                                                                   |
+| -------------------- | ------------------------------------------------------------------------ |
+| **Runtime**          | Bun                                                                      |
+| **Framework**        | SvelteKit (Svelte 5, runes)                                              |
+| **CSS**              | Tailwind v4 + forms + typography plugins                                 |
+| **DB**               | Postgres (locally via Docker Compose, port **5437**)                     |
+| **ORM**              | Drizzle (`drizzle-orm` + `drizzle-kit`)                                  |
+| **Auth**             | better-auth (1.4.x) — email/password + Google OAuth                      |
+| **PWA**              | `@vite-pwa/sveltekit`, manifest + service worker + CacheFirst for photos |
+| **i18n**             | `@inlang/paraglide-js` (CZ/EN scaffolded, full translations in M4)       |
+| **Linting**          | Prettier + ESLint + prettier-plugin-svelte                               |
+| **Type check**       | `svelte-check`                                                           |
+| **Image processing** | Python (openpyxl, psycopg, Pillow) — importer + PWA icons                |
 
 ### 13.1 Project structure
 
@@ -336,7 +337,7 @@ archaeotag/
 ├── docs/
 │   ├── DESIGN.md                # this document
 │   ├── imagetag_schema.json     # 14 fields for annotation
-│   └── vocab_ predmet_druh.xlsx # AMCR thesaurus + PAS mapping
+│   └── vocab_predmet_druh.xlsx  # AMCR thesaurus + PAS mapping
 ├── scripts/
 │   └── import.py                # xlsx + photos → DB (idempotent)
 ├── src/
@@ -382,27 +383,27 @@ archaeotag/
 
 ### 14.1 Tables (Drizzle definitions in `src/lib/server/db/schema.ts`)
 
-| Table | PK | Purpose |
-|---|---|---|
-| `user` (better-auth) | text | authentication, email, name |
-| `session`, `account`, `verification` (better-auth) | text | session storage |
-| `user_profile` | user_id (text) | role, institution, interests, `is_admin`, `is_verified`, `next_photo_id` (prefetch reservation), `onboarded_at` |
-| `institution` | serial | prepared institutions |
-| `photo_category` | text (HES-…) | AMCR thesaurus — 207 terms |
-| `pas_folder_mapping` | text (slug) | PAS folder → AMCR category |
-| `photo` | serial | individual photo, `relative_path`, `pas_folder`, `category_id`, `is_excluded` |
-| `answer` | bigserial | **append-only log**, all answers from all users to all fields |
-| `favorite` | (user_id, photo_id) | favorite photos |
+| Table                                              | PK                  | Purpose                                                                                                         |
+| -------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `user` (better-auth)                               | text                | authentication, email, name                                                                                     |
+| `session`, `account`, `verification` (better-auth) | text                | session storage                                                                                                 |
+| `user_profile`                                     | user_id (text)      | role, institution, interests, `is_admin`, `is_verified`, `next_photo_id` (prefetch reservation), `onboarded_at` |
+| `institution`                                      | serial              | prepared institutions                                                                                           |
+| `photo_category`                                   | text (HES-…)        | AMCR thesaurus — 207 terms                                                                                      |
+| `pas_folder_mapping`                               | text (slug)         | PAS folder → AMCR category                                                                                      |
+| `photo`                                            | serial              | individual photo, `relative_path`, `pas_folder`, `category_id`, `is_excluded`                                   |
+| `answer`                                           | bigserial           | **append-only log**, all answers from all users to all fields                                                   |
+| `favorite`                                         | (user_id, photo_id) | favorite photos                                                                                                 |
 
 ### 14.2 Planned tables
 
-| Table | Purpose | Milestone |
-|---|---|---|
-| `user_field_skill` | rematerialized: per (user, field) → mean, variance, n_gold, n_total | M3 |
-| `field_posterior` | rematerialized: per (photo, field) → distribution, n_answers, status (pending/converged/contested/gold) | M3 |
-| `question_batch` | log of mini-batches: which questions were asked in what order | M3 |
-| `achievement`, `user_achievement` | static badges + per-user earning | M4 |
-| `leaderboard_snapshot` | weekly leaderboard snapshots for history | M4 |
+| Table                             | Purpose                                                                                                 | Milestone |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- | --------- |
+| `user_field_skill`                | rematerialized: per (user, field) → mean, variance, n_gold, n_total                                     | M3        |
+| `field_posterior`                 | rematerialized: per (photo, field) → distribution, n_answers, status (pending/converged/contested/gold) | M3        |
+| `question_batch`                  | log of mini-batches: which questions were asked in what order                                           | M3        |
+| `achievement`, `user_achievement` | static badges + per-user earning                                                                        | M4        |
+| `leaderboard_snapshot`            | weekly leaderboard snapshots for history                                                                | M4        |
 
 ### 14.3 `answer` table — schema
 

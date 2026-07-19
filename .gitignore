@@ -30,3 +30,6 @@ dev-dist/
 
 # Claude Code local config
 .claude/
+
+# DB backups
+backups/

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages';
+	import { resolve } from '$app/paths';
 	import { countryFlag } from '$lib/countries';
 	import type { PageServerData } from './$types';
 
@@ -19,7 +20,7 @@
 	function hrefFor(opts: { metric?: string; scope?: string }) {
 		const metric = opts.metric ?? data.metric;
 		const scope = opts.scope ?? data.scope;
-		return `?metric=${metric}&scope=${scope}`;
+		return resolve(`/leaderboard?metric=${metric}&scope=${scope}`);
 	}
 
 	let subtitle = $derived(
@@ -33,9 +34,10 @@
 	let institutionDisabled = $derived(data.myInstitution == null);
 </script>
 
-<div class="mx-auto max-w-xl space-y-4 px-4 pb-8 pt-6">
+<div class="mx-auto max-w-xl space-y-4 px-4 pt-6 pb-8">
 	<header class="space-y-1 px-1">
-		<span class="text-xs font-semibold uppercase tracking-wide text-rust-700">{m.lb_eyebrow()}</span>
+		<span class="text-xs font-semibold tracking-wide text-rust-700 uppercase">{m.lb_eyebrow()}</span
+		>
 		<h1 class="text-2xl font-bold tracking-tight">{m.lb_title()}</h1>
 		<p class="text-sm text-slate-500">{subtitle}</p>
 	</header>
@@ -111,7 +113,9 @@
 			<p class="text-sm text-slate-500">{m.lb_empty()}</p>
 		</div>
 	{:else}
-		<div class="overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
+		<div
+			class="overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+		>
 			{#each data.rows as r, i (r.userId)}
 				{@const me = r.userId === data.me}
 				<div
@@ -120,29 +124,36 @@
 						: ''} {me ? 'bg-gradient-to-r from-warm-100/50 to-transparent' : ''}"
 				>
 					<span
-						class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums {i < 3
+						class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums {i <
+						3
 							? 'bg-amber-100 text-amber-800'
 							: 'bg-slate-100 text-slate-600'}"
 					>
 						{i < 3 ? MEDAL[i] : i + 1}
 					</span>
 					<span class="flex-1 truncate {me ? 'font-semibold text-rust-700' : 'text-slate-800'}">
-						{#if countryFlag(r.country)}<span class="mr-1" title={r.country}>{countryFlag(r.country)}</span>{/if}{r.name}{me
-							? ` · ${m.lb_you()}`
-							: ''}
+						{#if countryFlag(r.country)}<span class="mr-1" title={r.country}
+								>{countryFlag(r.country)}</span
+							>{/if}{r.name}{me ? ` · ${m.lb_you()}` : ''}
 					</span>
 
 					{#if data.metric === 'accuracy'}
-						<span class="shrink-0 text-sm font-semibold tabular-nums text-emerald-600">{r.primary}</span>
+						<span class="shrink-0 text-sm font-semibold text-emerald-600 tabular-nums"
+							>{r.primary}</span
+						>
 						<span class="shrink-0 text-xs text-slate-400 tabular-nums">/ {r.secondary}</span>
-						<span class="w-12 shrink-0 text-right text-xs font-medium tabular-nums text-slate-600">
+						<span class="w-12 shrink-0 text-right text-xs font-medium text-slate-600 tabular-nums">
 							{pct(r.primary, r.secondary ?? 0)}
 						</span>
 					{:else if data.metric === 'contribution'}
-						<span class="shrink-0 text-sm font-semibold tabular-nums text-rust-700">{r.primary}</span>
+						<span class="shrink-0 text-sm font-semibold text-rust-700 tabular-nums"
+							>{r.primary}</span
+						>
 						<span class="shrink-0 text-xs text-slate-400">{m.lb_unit_annotations()}</span>
 					{:else}
-						<span class="shrink-0 text-sm font-semibold tabular-nums text-amber-600">{r.primary}</span>
+						<span class="shrink-0 text-sm font-semibold text-amber-600 tabular-nums"
+							>{r.primary}</span
+						>
 						<span class="shrink-0 text-xs text-slate-400">{m.lb_unit_speed()}</span>
 					{/if}
 				</div>

@@ -14,7 +14,11 @@ const FIELD_LABELS: Record<string, () => string> = {
 };
 
 const VALUE_LABELS: Record<string, Record<string, () => string>> = {
-	type: { photo: m.photo_val_type_photo, drawing: m.photo_val_type_drawing, unknown: m.common_unknown },
+	type: {
+		photo: m.photo_val_type_photo,
+		drawing: m.photo_val_type_drawing,
+		unknown: m.common_unknown
+	},
 	scale: { true: m.photo_val_scale_yes, false: m.photo_val_scale_no, unknown: m.common_unknown }
 };
 
@@ -88,7 +92,11 @@ export const load: PageServerLoad = async (event) => {
 	const categoryLabelRows =
 		categoryValues.length > 0
 			? await db
-					.select({ id: photoCategory.id, termCs: photoCategory.termCs, termEn: photoCategory.termEn })
+					.select({
+						id: photoCategory.id,
+						termCs: photoCategory.termCs,
+						termEn: photoCategory.termEn
+					})
 					.from(photoCategory)
 					.where(sql`${photoCategory.id} IN ${categoryValues}`)
 			: [];
@@ -98,7 +106,7 @@ export const load: PageServerLoad = async (event) => {
 	const byField: Record<string, { value: string; label: string; count: number }[]> = {};
 	for (const s of stats) {
 		const arr = (byField[s.field] ??= []);
-		let label = s.value;
+		let label: string;
 		if (s.field === 'category') {
 			label = s.value === 'unknown' ? m.common_unknown() : (categoryLabels[s.value] ?? s.value);
 		} else {
@@ -130,7 +138,7 @@ export const load: PageServerLoad = async (event) => {
 			category: pickCategory(p)
 		},
 		myAnswers: myAnswers.map((a) => {
-			let label = a.value;
+			let label: string;
 			if (a.field === 'category') {
 				label = a.value === 'unknown' ? m.common_unknown() : (categoryLabels[a.value] ?? a.value);
 			} else {

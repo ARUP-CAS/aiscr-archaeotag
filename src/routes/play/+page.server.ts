@@ -12,7 +12,13 @@ import {
 } from '$lib/fieldQuestions';
 import { pickTerm, pickCategory } from '$lib/locale';
 import { attributionFor } from '$lib/license';
-import { buildOptions, fetchPhotoById, isSeen, pickPhoto, type PhotoRow } from '$lib/server/allocator';
+import {
+	buildOptions,
+	fetchPhotoById,
+	isSeen,
+	pickPhoto,
+	type PhotoRow
+} from '$lib/server/allocator';
 
 const NUM_OPTIONS = 3; // 1 correct + 2 distractors (kept low for faster decisions / less cognitive load)
 const ALLOWED_MODES = new Set(['random', 'specialty', 'learn'] as const);
@@ -84,7 +90,9 @@ export const load: PageServerLoad = async (event) => {
 	// Pre-category questions (asked before the category, role-independent) and role-based
 	// follow-ups (asked after). Localize so the client renders ready-to-show strings.
 	const preQs = (isLearn ? [] : preQuestions()).map(localizeField);
-	const followUps = (isLearn ? [] : followUpsForRole(event.locals.profile?.role)).map(localizeField);
+	const followUps = (isLearn ? [] : followUpsForRole(event.locals.profile?.role)).map(
+		localizeField
+	);
 
 	return {
 		exhausted: false as const,
@@ -134,6 +142,12 @@ export const actions: Actions = {
 		const confidence: number | null = null;
 
 		if (field === 'category') {
+			// Bound/validate the stored value: a real category id (HES-######) or 'unknown'.
+			// Prevents arbitrary text being written to the append-only answer log and shown
+			// to other users on the photo page.
+			if (value !== 'unknown' && !/^HES-\d{6}$/.test(value)) {
+				return fail(400, { message: 'Invalid category value' });
+			}
 			wasGold = true;
 			isCorrect = value !== 'unknown' && value === correctId;
 		} else {
@@ -218,7 +232,7 @@ export const actions: Actions = {
 
 		// #8: derive round summary from the answer table, NOT from client-submitted counts.
 		// Learn mode is special — it doesn't save answers, so just bound the client count.
-		let photosCompleted = 0;
+		let photosCompleted: number;
 		let totalScored = 0;
 		let correctCount = 0;
 		let unknownCount = 0;

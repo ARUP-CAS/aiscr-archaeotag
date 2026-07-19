@@ -44,16 +44,16 @@ See `.env.example`. Key variables:
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `bun run dev` | Start the dev server (port 5179) |
-| `bun run build` | Production build (also compiles Paraglide messages) |
-| `bun run preview` | Preview the production build |
-| `bun run check` | `svelte-kit sync` + `svelte-check` (type check) |
-| `bun run lint` | Prettier check + ESLint |
-| `bun run format` | Prettier write |
-| `bun run db:push` | Push the Drizzle schema to the DB |
-| `bun run db:studio` | Drizzle Studio |
+| Command             | What it does                                        |
+| ------------------- | --------------------------------------------------- |
+| `bun run dev`       | Start the dev server (port 5179)                    |
+| `bun run build`     | Production build (also compiles Paraglide messages) |
+| `bun run preview`   | Preview the production build                        |
+| `bun run check`     | `svelte-kit sync` + `svelte-check` (type check)     |
+| `bun run lint`      | Prettier check + ESLint                             |
+| `bun run format`    | Prettier write                                      |
+| `bun run db:push`   | Push the Drizzle schema to the DB                   |
+| `bun run db:studio` | Drizzle Studio                                      |
 
 > Note: Paraglide compiles messages into `src/lib/paraglide/` during the Vite build, so after
 > editing `messages/*.json` run `bun run build` (not just `bun run check`).
@@ -79,3 +79,15 @@ One-off / idempotent scripts (Python) under `scripts/`:
 - `import.py` — import the vocabulary + photos
 - `import_institutions.py` — sync institutions from the AIS CR OAI-PMH endpoint
 - `exclude_placeholder_images.py` — exclude PAS placeholder images by content hash
+
+## License
+
+- **Code** — [GNU AGPL-3.0](LICENSE). If you run a modified version of this software as a
+  network service, you must make your modified source available to its users.
+- **Artifact photos & vocabulary data** — not covered by the code license. They are
+  distributed under their own Creative Commons terms per source (see `src/lib/license.ts`):
+  Portable Antiquities Scheme (PAS) images under **CC BY 4.0**, and AMCR / AIS CR images
+  under **CC BY-NC 4.0**. Attribution is rendered in-app for each photo.
+
+The **Inter** font in `static/fonts/` is © The Inter Project Authors, licensed under the
+SIL Open Font License 1.1.

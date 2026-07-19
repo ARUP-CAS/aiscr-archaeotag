@@ -5,6 +5,7 @@
 	import ReportButton from '$lib/components/ReportButton.svelte';
 	import Attribution from '$lib/components/Attribution.svelte';
 	import * as m from '$lib/paraglide/messages';
+	import { resolve } from '$app/paths';
 	import type { PageServerData } from './$types';
 
 	let { data }: { data: PageServerData } = $props();
@@ -23,14 +24,26 @@
 
 	const MODE_META = {
 		random: { label: m.play_mode_random, icon: '🎯', gradient: 'from-rust-700 to-ochre-600' },
-		specialty: { label: m.play_mode_specialty, icon: '⭐', gradient: 'from-fuchsia-500 to-pink-600' },
+		specialty: {
+			label: m.play_mode_specialty,
+			icon: '⭐',
+			gradient: 'from-fuchsia-500 to-pink-600'
+		},
 		learn: { label: m.play_mode_learn, icon: '📚', gradient: 'from-sky-500 to-cyan-600' }
 	} as const;
 
 	const BINARY: { value: 'false' | 'unknown' | 'true'; label: () => string; accent: string }[] = [
 		{ value: 'false', label: m.common_no, accent: 'border-red-300 bg-red-50 text-red-700' },
-		{ value: 'unknown', label: m.common_unknown, accent: 'border-slate-300 bg-white text-slate-500' },
-		{ value: 'true', label: m.common_yes, accent: 'border-emerald-300 bg-emerald-50 text-emerald-700' }
+		{
+			value: 'unknown',
+			label: m.common_unknown,
+			accent: 'border-slate-300 bg-white text-slate-500'
+		},
+		{
+			value: 'true',
+			label: m.common_yes,
+			accent: 'border-emerald-300 bg-emerald-50 text-emerald-700'
+		}
 	];
 
 	let step = $state<Step>('q1');
@@ -70,9 +83,7 @@
 
 	let currentPre = $derived(data.exhausted ? null : (data.preQuestions?.[preIdx] ?? null));
 	let preCount = $derived(data.exhausted ? 0 : (data.preQuestions?.length ?? 0));
-	let currentFollowUp = $derived(
-		data.exhausted ? null : (data.followUps?.[followUpIdx] ?? null)
-	);
+	let currentFollowUp = $derived(data.exhausted ? null : (data.followUps?.[followUpIdx] ?? null));
 	let followUpCount = $derived(data.exhausted ? 0 : (data.followUps?.length ?? 0));
 	/** Total questions per photo: pre + category + follow-ups (used for the "n / total" badge). */
 	let totalSteps = $derived(preCount + 1 + followUpCount);
@@ -176,9 +187,14 @@
 </script>
 
 {#snippet attrCard(q: AttrQ, position: number, photoId: number, onDone: () => void)}
-	<div class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+	<div
+		class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+	>
 		<div class="mb-4 flex items-center justify-between">
-			<span class="rounded-full bg-warm-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-rust-700">{m.play_badge_attribute()}</span>
+			<span
+				class="rounded-full bg-warm-100 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-rust-700 uppercase"
+				>{m.play_badge_attribute()}</span
+			>
 			<span class="text-[11px] text-slate-400">{position} / {totalSteps}</span>
 		</div>
 		<h2 class="text-xl font-bold tracking-tight">{q.question}</h2>
@@ -246,7 +262,9 @@
 
 {#if data.exhausted}
 	<div class="mx-auto max-w-xl space-y-4 p-6 pt-24 text-center">
-		<div class="mx-auto mb-2 grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-rust-700 to-ochre-600 text-white shadow-[0_10px_30px_-10px_rgba(114,28,23,0.6)]">
+		<div
+			class="mx-auto mb-2 grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-rust-700 to-ochre-600 text-white shadow-[0_10px_30px_-10px_rgba(114,28,23,0.6)]"
+		>
 			<svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 				<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
 			</svg>
@@ -265,21 +283,36 @@
 			</div>
 			<h1 class="text-3xl font-bold tracking-tight">{m.play_round_done()}</h1>
 			<p class="text-sm text-slate-500">
-				{modeMeta.icon} {modeMeta.label()}
+				{modeMeta.icon}
+				{modeMeta.label()}
 			</p>
 		</div>
 
 		<div class="grid grid-cols-3 gap-2.5">
-			<div class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
-				<p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">{m.play_stat_photos()}</p>
+			<div
+				class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+			>
+				<p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+					{m.play_stat_photos()}
+				</p>
 				<p class="mt-1 text-2xl font-bold tabular-nums">{progress}</p>
 			</div>
-			<div class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
-				<p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">{m.play_stat_correct()}</p>
-				<p class="mt-1 text-2xl font-bold tabular-nums text-emerald-600">{correctCount}<span class="text-base text-slate-400">/{totalScored}</span></p>
+			<div
+				class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+			>
+				<p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+					{m.play_stat_correct()}
+				</p>
+				<p class="mt-1 text-2xl font-bold text-emerald-600 tabular-nums">
+					{correctCount}<span class="text-base text-slate-400">/{totalScored}</span>
+				</p>
 			</div>
-			<div class="rounded-3xl bg-gradient-to-br {modeMeta.gradient} p-4 text-center text-white shadow-[0_10px_30px_-10px_rgba(114,28,23,0.45)]">
-				<p class="text-[11px] font-medium uppercase tracking-wide opacity-80">{m.play_stat_accuracy()}</p>
+			<div
+				class="rounded-3xl bg-gradient-to-br {modeMeta.gradient} p-4 text-center text-white shadow-[0_10px_30px_-10px_rgba(114,28,23,0.45)]"
+			>
+				<p class="text-[11px] font-medium tracking-wide uppercase opacity-80">
+					{m.play_stat_accuracy()}
+				</p>
 				<p class="mt-1 text-2xl font-bold tabular-nums">{accuracy}%</p>
 			</div>
 		</div>
@@ -299,7 +332,7 @@
 				{m.play_next_round()}
 			</button>
 			<a
-				href="/"
+				href={resolve('/')}
 				class="block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center text-sm font-medium text-slate-600"
 			>
 				{m.play_change_mode()}
@@ -311,13 +344,18 @@
 {:else}
 	<div class="mx-auto max-w-xl px-3 pt-3">
 		<!-- PROGRESS BAR -->
-		<div class="mb-3 rounded-full bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.05)] ring-1 ring-slate-200/70">
+		<div
+			class="mb-3 rounded-full bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.05)] ring-1 ring-slate-200/70"
+		>
 			<div class="mb-1.5 flex items-baseline justify-between text-xs">
-				<a href="/" class="flex items-center gap-1.5 font-semibold text-slate-700 hover:text-slate-900">
+				<a
+					href={resolve('/')}
+					class="flex items-center gap-1.5 font-semibold text-slate-700 hover:text-slate-900"
+				>
 					<span>{modeMeta.icon}</span>
 					<span>{modeMeta.label()}</span>
 				</a>
-				<span class="font-semibold tabular-nums text-slate-500">{progress + 1} / {ROUND_SIZE}</span>
+				<span class="font-semibold text-slate-500 tabular-nums">{progress + 1} / {ROUND_SIZE}</span>
 			</div>
 			<div class="h-1.5 overflow-hidden rounded-full bg-slate-100">
 				<div
@@ -337,9 +375,11 @@
 				class="absolute inset-0 m-auto max-h-full max-w-full object-contain"
 				loading="eager"
 			/>
-			<div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/40 to-transparent"></div>
+			<div
+				class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/40 to-transparent"
+			></div>
 
-			<div class="absolute left-3 top-3">
+			<div class="absolute top-3 left-3">
 				<ReportButton photoId={data.photo.id} />
 			</div>
 
@@ -359,7 +399,7 @@
 						}
 					};
 				}}
-				class="absolute right-3 top-3"
+				class="absolute top-3 right-3"
 			>
 				<input type="hidden" name="photoId" value={data.photo.id} />
 				<button
@@ -369,9 +409,31 @@
 					class="grid h-11 w-11 place-items-center rounded-2xl bg-white/15 text-white backdrop-blur-xl transition active:scale-95 disabled:opacity-50"
 				>
 					{#if isFavorite}
-						<svg class="h-5 w-5" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+						<svg
+							class="h-5 w-5"
+							viewBox="0 0 24 24"
+							fill="#fbbf24"
+							stroke="#fbbf24"
+							stroke-width="1.5"
+							><path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
+							/></svg
+						>
 					{:else}
-						<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+						<svg
+							class="h-5 w-5"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							><path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
+							/></svg
+						>
 					{/if}
 				</button>
 			</form>
@@ -390,9 +452,14 @@
 				{@render attrCard(currentPre, preIdx + 1, data.photo.id, nextPre)}
 			{:else if data.mode === 'learn' && step === 'q1'}
 				<!-- LEARN MODE q1: interaktivní výběr, lokálně vyhodnoceno, bez DB save -->
-				<div class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+				<div
+					class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+				>
 					<div class="mb-4 flex items-center justify-between">
-						<span class="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-sky-700">📚 {m.play_mode_learn()}</span>
+						<span
+							class="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-sky-700 uppercase"
+							>📚 {m.play_mode_learn()}</span
+						>
 						<span class="text-[11px] text-slate-400">{progress + 1} / {ROUND_SIZE}</span>
 					</div>
 					<h2 class="mb-4 text-xl font-bold tracking-tight">{m.play_q_category()}</h2>
@@ -417,9 +484,14 @@
 					</div>
 				</div>
 			{:else if step === 'q1'}
-				<div class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+				<div
+					class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+				>
 					<div class="mb-4 flex items-center justify-between">
-						<span class="rounded-full bg-warm-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-rust-700">{m.play_badge_category()}</span>
+						<span
+							class="rounded-full bg-warm-100 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-rust-700 uppercase"
+							>{m.play_badge_category()}</span
+						>
 						<span class="text-[11px] text-slate-400">{preCount + 1} / {totalSteps}</span>
 					</div>
 					<h2 class="mb-4 text-xl font-bold tracking-tight">{m.play_q_category()}</h2>
@@ -527,8 +599,12 @@
 					</button>
 
 					{#if reveal.samples.length}
-						<div class="mt-6 rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
-							<p class="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{m.play_more_samples()}</p>
+						<div
+							class="mt-6 rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+						>
+							<p class="mb-3 text-xs font-semibold tracking-wide text-slate-400 uppercase">
+								{m.play_more_samples()}
+							</p>
 							<div class="grid grid-cols-3 gap-2">
 								{#each reveal.samples as s (s.id)}
 									<div class="aspect-square overflow-hidden rounded-2xl bg-slate-950">

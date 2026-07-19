@@ -43,6 +43,11 @@ export const actions: Actions = {
 			return fail(400, { message: m.speed_err_invalid_photo() });
 		}
 		if (!value) return fail(400, { message: m.speed_err_missing_value() });
+		// Bound/validate: a real category id (HES-######) or 'unknown'. Prevents arbitrary
+		// text being written to the append-only answer log.
+		if (value !== 'unknown' && !/^HES-\d{6}$/.test(value)) {
+			return fail(400, { message: m.speed_err_missing_value() });
+		}
 
 		// Re-derive correct category from DB. Never trust client-submitted correctId.
 		const current = await fetchPhotoById(photoId);

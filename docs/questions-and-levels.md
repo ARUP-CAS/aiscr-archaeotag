@@ -30,10 +30,10 @@ Each photo is shown to the player in this order:
 
 ### Answer types
 
-| Type | Options | Note |
-|------|---------|------|
-| **binary** | **No** / **Don't know** / **Yes** | three-point scale; internally `false` / `unknown` / `true` |
-| **enum** | choice from specific options + **Don't know** | options listed in §4 |
+| Type       | Options                                       | Note                                                       |
+| ---------- | --------------------------------------------- | ---------------------------------------------------------- |
+| **binary** | **No** / **Don't know** / **Yes**             | three-point scale; internally `false` / `unknown` / `true` |
+| **enum**   | choice from specific options + **Don't know** | options listed in §4                                       |
 
 The `unknown` (Don't know) value **is stored** but **does not count** toward accuracy.
 
@@ -43,11 +43,11 @@ The `unknown` (Don't know) value **is stored** but **does not count** toward acc
 
 Each follow-up question has a tier based on the expertise required:
 
-| Tier | Who can answer | Character |
-|------|----------------|-----------|
-| **1** | anyone | surface, visual (photo/drawing, scale, labels, fragment…) |
-| **2** | basic familiarity with the field | context, viewing angle, main subject |
-| **3** | domain knowledge | extent of damage, recognizability of the artifact |
+| Tier  | Who can answer                   | Character                                                 |
+| ----- | -------------------------------- | --------------------------------------------------------- |
+| **1** | anyone                           | surface, visual (photo/drawing, scale, labels, fragment…) |
+| **2** | basic familiarity with the field | context, viewing angle, main subject                      |
+| **3** | domain knowledge                 | extent of damage, recognizability of the artifact         |
 
 ---
 
@@ -57,16 +57,17 @@ During onboarding the player picks a role. The role determines **how many** foll
 they get and **with what probability** from each tier (tier weights). The weights are **sampled
 independently for each follow-up question** — it's not a fixed order but a probabilistic mix.
 
-| Role | UI label (CS / EN) | Follow-ups | Tier 1 | Tier 2 | Tier 3 |
-|------|--------------------|:----------:|:------:|:------:|:------:|
-| `amateur` | Amatér / Amateur | 2 | **100 %** | 0 % | 0 % |
-| `bc_student` | Student Bc. / BA student | 2 | 70 % | 30 % | 0 % |
-| `ma_student` | Student Mgr. / MA student | 2 | 30 % | 70 % | 0 % |
-| `phd_student` | Doktorand / PhD student | 3 | 15 % | 35 % | **50 %** |
-| `academic` | Akademik / Academic | 3 | 10 % | 30 % | **60 %** |
-| `professional` | Profesionál / Professional | 3 | 10 % | 30 % | **60 %** |
+| Role           | UI label (CS / EN)         | Follow-ups |  Tier 1   | Tier 2 |  Tier 3  |
+| -------------- | -------------------------- | :--------: | :-------: | :----: | :------: |
+| `amateur`      | Amatér / Amateur           |     2      | **100 %** |  0 %   |   0 %    |
+| `bc_student`   | Student Bc. / BA student   |     2      |   70 %    |  30 %  |   0 %    |
+| `ma_student`   | Student Mgr. / MA student  |     2      |   30 %    |  70 %  |   0 %    |
+| `phd_student`  | Doktorand / PhD student    |     3      |   15 %    |  35 %  | **50 %** |
+| `academic`     | Akademik / Academic        |     3      |   10 %    |  30 %  | **60 %** |
+| `professional` | Profesionál / Professional |     3      |   10 %    |  30 %  | **60 %** |
 
 **Rationale:**
+
 - **Amateur** — tier 1 only (cannot assess typology).
 - **BA** — mostly tier 1, occasionally basic tier 2 (practice).
 - **MA** — mix of tier 1 and tier 2, no expert tier 3.
@@ -86,53 +87,53 @@ Ordered by tier. `key` = internal identifier (don't change it — it's stored in
 
 ### Tier 1 — surface / visual
 
-| key | Question (CS) | Question (EN) | Type | Options | Hint |
-|-----|---------------|---------------|------|---------|------|
-| `type` | Je to foto, nebo kresba? | Is it a photo or a drawing? | enum | 📷 Foto / ✏️ Kresba | — |
-| `scale` | Je na fotce měřítko nebo pravítko? | Is there a scale bar or ruler in the photo? | binary | No / Don't know / Yes | Anything that lets you estimate size — a scale bar, ruler, or coin. |
-| `markup` | Jsou na fotce ručně dodané popisky, šipky nebo katalogová čísla? | Are there added labels, arrows, or catalogue numbers in the photo? | binary | No / Don't know / Yes | — |
-| `composite` | Je to složená fotka / tabulka s víc artefakty? | Is it a composite image / plate with several artifacts? | binary | No / Don't know / Yes | — |
-| `occluded` | Je artefakt částečně překrytý něčím jiným? | Is the artifact partially covered by something else? | binary | No / Don't know / Yes | — |
-| `group` | Je na fotce skupina více artefaktů (ne jen jeden)? | Does the photo show a group of artifacts (not just one)? | binary | No / Don't know / Yes | — |
+| key         | Question (CS)                                                    | Question (EN)                                                      | Type   | Options               | Hint                                                                |
+| ----------- | ---------------------------------------------------------------- | ------------------------------------------------------------------ | ------ | --------------------- | ------------------------------------------------------------------- |
+| `type`      | Je to foto, nebo kresba?                                         | Is it a photo or a drawing?                                        | enum   | 📷 Foto / ✏️ Kresba   | —                                                                   |
+| `scale`     | Je na fotce měřítko nebo pravítko?                               | Is there a scale bar or ruler in the photo?                        | binary | No / Don't know / Yes | Anything that lets you estimate size — a scale bar, ruler, or coin. |
+| `markup`    | Jsou na fotce ručně dodané popisky, šipky nebo katalogová čísla? | Are there added labels, arrows, or catalogue numbers in the photo? | binary | No / Don't know / Yes | —                                                                   |
+| `composite` | Je to složená fotka / tabulka s víc artefakty?                   | Is it a composite image / plate with several artifacts?            | binary | No / Don't know / Yes | —                                                                   |
+| `occluded`  | Je artefakt částečně překrytý něčím jiným?                       | Is the artifact partially covered by something else?               | binary | No / Don't know / Yes | —                                                                   |
+| `group`     | Je na fotce skupina více artefaktů (ne jen jeden)?               | Does the photo show a group of artifacts (not just one)?           | binary | No / Don't know / Yes | —                                                                   |
 
 ### Tier 2 — basic familiarity
 
-| key | Question (CS) | Question (EN) | Type | Options | Hint |
-|-----|---------------|---------------|------|---------|------|
-| `truncated` | Je artefakt na okraji fotky (částečně useknutý)? | Is the artifact at the edge of the photo (partially cut off)? | binary | No / Don't know / Yes | Requires at least a basic grasp of typology. |
-| `fragment` | Je to úlomek (např. střep), ne celý artefakt? | Is it a fragment (e.g. a sherd), not a whole artifact? | binary | No / Don't know / Yes | Requires knowing what the whole artifact should look like. |
-| `context` | Kde se artefakt nachází? | Where is the artifact? | enum | On a backdrop (isolated) / In find context / In hand / Other | — |
-| `view` | Z jakého úhlu je artefakt focen? | From what angle is the artifact photographed? | enum | Front / Side / Top or bottom / Profile / From multiple angles / Atypical | — |
-| `iconic` | Je artefakt hlavním subjektem fotky? | Is the artifact the main subject of the photo? | binary | No / Don't know / Yes | — |
+| key         | Question (CS)                                    | Question (EN)                                                 | Type   | Options                                                                  | Hint                                                       |
+| ----------- | ------------------------------------------------ | ------------------------------------------------------------- | ------ | ------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| `truncated` | Je artefakt na okraji fotky (částečně useknutý)? | Is the artifact at the edge of the photo (partially cut off)? | binary | No / Don't know / Yes                                                    | Requires at least a basic grasp of typology.               |
+| `fragment`  | Je to úlomek (např. střep), ne celý artefakt?    | Is it a fragment (e.g. a sherd), not a whole artifact?        | binary | No / Don't know / Yes                                                    | Requires knowing what the whole artifact should look like. |
+| `context`   | Kde se artefakt nachází?                         | Where is the artifact?                                        | enum   | On a backdrop (isolated) / In find context / In hand / Other             | —                                                          |
+| `view`      | Z jakého úhlu je artefakt focen?                 | From what angle is the artifact photographed?                 | enum   | Front / Side / Top or bottom / Profile / From multiple angles / Atypical | —                                                          |
+| `iconic`    | Je artefakt hlavním subjektem fotky?             | Is the artifact the main subject of the photo?                | binary | No / Don't know / Yes                                                    | —                                                          |
 
 ### Tier 3 — domain knowledge
 
-| key | Question (CS) | Question (EN) | Type | Options | Hint |
-|-----|---------------|---------------|------|---------|------|
-| `damage` | Jak je artefakt poškozen? | How damaged is the artifact? | enum | Undamaged / Minor / Major | Minor = light corrosion, scratches. Major = heavily corroded, lost contours. |
-| `recognizable` ⭐ | Poznáš z fotky, co to je za artefakt? | Can you tell what the artifact is from the photo? | binary | No / Don't know / Yes | Answer before you see the category options. |
+| key               | Question (CS)                         | Question (EN)                                     | Type   | Options                   | Hint                                                                         |
+| ----------------- | ------------------------------------- | ------------------------------------------------- | ------ | ------------------------- | ---------------------------------------------------------------------------- |
+| `damage`          | Jak je artefakt poškozen?             | How damaged is the artifact?                      | enum   | Undamaged / Minor / Major | Minor = light corrosion, scratches. Major = heavily corroded, lost contours. |
+| `recognizable` ⭐ | Poznáš z fotky, co to je za artefakt? | Can you tell what the artifact is from the photo? | binary | No / Don't know / Yes     | Answer before you see the category options.                                  |
 
 > ⭐ `recognizable` has `phase: 'pre'` — asked **before the category** for every role (outside the
 > role-based sampling). All other questions are `phase: 'post'` (default) and sampled by role (§3).
 
 ### Enum option values (internal `value` → label CS / EN)
 
-| Question | value | CS | EN |
-|----------|-------|----|----|
-| `type` | `photo` / `drawing` | 📷 Foto / ✏️ Kresba | 📷 Photo / ✏️ Drawing |
-| `context` | `background` | Na pozadí (samostatně) | On a backdrop (isolated) |
-| `context` | `in-situ` | V nálezovém kontextu | In find context |
-| `context` | `hand` | V ruce | In hand |
-| `context` | `other` | Jinak | Other |
-| `view` | `front` | Zepředu | Front |
-| `view` | `side` | Z boku | Side |
-| `view` | `top-bottom` | Shora nebo zdola | Top or bottom |
-| `view` | `profile` | Profil | Profile |
-| `view` | `multiple` | Z více úhlů | From multiple angles |
-| `view` | `atypical` | Atypicky | Atypical |
-| `damage` | `none` | Nepoškozen | Undamaged |
-| `damage` | `minor` | Drobně | Minor |
-| `damage` | `major` | Výrazně | Major |
+| Question  | value               | CS                     | EN                       |
+| --------- | ------------------- | ---------------------- | ------------------------ |
+| `type`    | `photo` / `drawing` | 📷 Foto / ✏️ Kresba    | 📷 Photo / ✏️ Drawing    |
+| `context` | `background`        | Na pozadí (samostatně) | On a backdrop (isolated) |
+| `context` | `in-situ`           | V nálezovém kontextu   | In find context          |
+| `context` | `hand`              | V ruce                 | In hand                  |
+| `context` | `other`             | Jinak                  | Other                    |
+| `view`    | `front`             | Zepředu                | Front                    |
+| `view`    | `side`              | Z boku                 | Side                     |
+| `view`    | `top-bottom`        | Shora nebo zdola       | Top or bottom            |
+| `view`    | `profile`           | Profil                 | Profile                  |
+| `view`    | `multiple`          | Z více úhlů            | From multiple angles     |
+| `view`    | `atypical`          | Atypicky               | Atypical                 |
+| `damage`  | `none`              | Nepoškozen             | Undamaged                |
+| `damage`  | `minor`             | Drobně                 | Minor                    |
+| `damage`  | `major`             | Výrazně                | Major                    |
 
 ---
 

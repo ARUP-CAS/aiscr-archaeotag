@@ -4,6 +4,8 @@
 	import Feedback from '$lib/components/Feedback.svelte';
 	import LangSwitch from '$lib/components/LangSwitch.svelte';
 	import * as m from '$lib/paraglide/messages';
+	import { resolve } from '$app/paths';
+	import type { Pathname } from '$app/types';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import type { ActionData, PageServerData } from './$types';
 
@@ -16,10 +18,12 @@
 	let deleteInFlight = $state(false);
 </script>
 
-<div class="mx-auto max-w-xl space-y-5 px-4 pb-8 pt-6">
+<div class="mx-auto max-w-xl space-y-5 px-4 pt-6 pb-8">
 	<header class="flex items-start justify-between gap-3 px-1">
 		<div class="space-y-1">
-			<span class="text-xs font-semibold uppercase tracking-wide text-rust-700">{m.me_eyebrow()}</span>
+			<span class="text-xs font-semibold tracking-wide text-rust-700 uppercase"
+				>{m.me_eyebrow()}</span
+			>
 			<h1 class="text-2xl font-bold tracking-tight">{data.userName}</h1>
 		</div>
 		<LangSwitch />
@@ -27,17 +31,31 @@
 
 	<!-- Overall stats -->
 	<section class="grid grid-cols-3 gap-2.5">
-		<div class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
-			<p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">{m.me_stat_answers()}</p>
+		<div
+			class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+		>
+			<p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+				{m.me_stat_answers()}
+			</p>
 			<p class="mt-1 text-2xl font-bold tabular-nums">{data.totals.total}</p>
 		</div>
-		<div class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
-			<p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">{m.me_stat_correct()}</p>
-			<p class="mt-1 text-2xl font-bold tabular-nums text-emerald-600">{data.totals.correct}</p>
+		<div
+			class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+		>
+			<p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+				{m.me_stat_correct()}
+			</p>
+			<p class="mt-1 text-2xl font-bold text-emerald-600 tabular-nums">{data.totals.correct}</p>
 		</div>
-		<div class="rounded-3xl bg-gradient-to-br from-rust-700 to-ochre-600 p-4 text-center text-white shadow-[0_10px_30px_-10px_rgba(114,28,23,0.45)]">
-			<p class="text-[11px] font-medium uppercase tracking-wide opacity-80">{m.me_stat_accuracy()}</p>
-			<p class="mt-1 text-2xl font-bold tabular-nums">{accuracy(data.totals.correct, data.totals.total)}</p>
+		<div
+			class="rounded-3xl bg-gradient-to-br from-rust-700 to-ochre-600 p-4 text-center text-white shadow-[0_10px_30px_-10px_rgba(114,28,23,0.45)]"
+		>
+			<p class="text-[11px] font-medium tracking-wide uppercase opacity-80">
+				{m.me_stat_accuracy()}
+			</p>
+			<p class="mt-1 text-2xl font-bold tabular-nums">
+				{accuracy(data.totals.correct, data.totals.total)}
+			</p>
 		</div>
 	</section>
 
@@ -45,18 +63,24 @@
 	{#if data.perCategory.length}
 		<section class="space-y-2">
 			<h2 class="px-1 text-sm font-semibold text-slate-900">{m.me_per_category_heading()}</h2>
-			<div class="overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
+			<div
+				class="overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+			>
 				{#each data.perCategory as c, i (c.categoryCs)}
 					{@const pct = c.total === 0 ? 0 : (100 * c.correct) / c.total}
 					<div class="space-y-1.5 px-4 py-3 {i > 0 ? 'border-t border-slate-100' : ''}">
 						<div class="flex items-baseline justify-between text-sm">
 							<span class="truncate font-medium text-slate-800">{c.category}</span>
-							<span class="ml-2 shrink-0 tabular-nums text-slate-500">
-								{c.correct}/{c.total} · <span class="font-semibold text-slate-700">{accuracy(c.correct, c.total)}</span>
+							<span class="ml-2 shrink-0 text-slate-500 tabular-nums">
+								{c.correct}/{c.total} ·
+								<span class="font-semibold text-slate-700">{accuracy(c.correct, c.total)}</span>
 							</span>
 						</div>
 						<div class="h-1.5 overflow-hidden rounded-full bg-slate-100">
-							<div class="h-full bg-gradient-to-r from-rust-700 to-ochre-600" style="width: {pct}%;"></div>
+							<div
+								class="h-full bg-gradient-to-r from-rust-700 to-ochre-600"
+								style="width: {pct}%;"
+							></div>
 						</div>
 					</div>
 				{/each}
@@ -68,10 +92,12 @@
 	{#if data.recent.length}
 		<section class="space-y-2">
 			<h2 class="px-1 text-sm font-semibold text-slate-900">{m.me_recent_heading()}</h2>
-			<div class="overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
+			<div
+				class="overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+			>
 				{#each data.recent as r, i (r.id)}
 					<a
-						href="/photo/{r.photoId}"
+						href={resolve(`/photo/${r.photoId}`)}
 						class="flex items-center gap-3 px-4 py-3 text-sm transition hover:bg-slate-50 {i > 0
 							? 'border-t border-slate-100'
 							: ''}"
@@ -102,7 +128,7 @@
 
 	<div class="space-y-2 pt-2">
 		<a
-			href="/tutorial"
+			href={resolve('/tutorial')}
 			class="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
 		>
 			🎓 {m.me_replay_tutorial()}
@@ -119,7 +145,7 @@
 						// Ignore — best-effort.
 					}
 					await update();
-					if (result.type === 'redirect') await goto(result.location, { invalidateAll: true });
+					if (result.type === 'redirect') await goto(resolve(result.location as Pathname), { invalidateAll: true });
 				};
 			}}
 		>
@@ -140,6 +166,8 @@
 			</summary>
 			<div class="mt-3 space-y-2 text-xs text-slate-600">
 				<p>
+					<!-- Trusted: compiled Paraglide message, not user input -->
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html m.me_delete_explainer()}
 				</p>
 				<p>
@@ -159,7 +187,7 @@
 							await update();
 							deleteInFlight = false;
 							if (result.type === 'redirect') {
-								await goto(result.location, { invalidateAll: true });
+								await goto(resolve(result.location as Pathname), { invalidateAll: true });
 							}
 						};
 					}}

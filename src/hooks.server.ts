@@ -65,12 +65,7 @@ const handleBetterAuth: Handle = async ({ event, resolve }) => {
 	}
 
 	// Force onboarding for authenticated users without a complete profile.
-	if (
-		session &&
-		!event.locals.profile?.onboardedAt &&
-		!isPublic &&
-		pathname !== ONBOARDING_PATH
-	) {
+	if (session && !event.locals.profile?.onboardedAt && !isPublic && pathname !== ONBOARDING_PATH) {
 		return redirect(302, ONBOARDING_PATH);
 	}
 

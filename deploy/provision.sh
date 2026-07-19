@@ -51,13 +51,20 @@ sudo chown -R "$APP_USER":"$APP_USER" "$APP_DIR"
 
 log "6/8  Postgres via docker compose"
 cd "$APP_DIR"
+# Load the DB password from .env (place it BEFORE provisioning — see notes at the end).
+# Falls back to the dev default baked into compose.yaml if .env is absent.
+if [ -f "$APP_DIR/.env" ]; then
+  set -a; . "$APP_DIR/.env"; set +a
+fi
+DB_PASSWORD="${POSTGRES_PASSWORD:-mysecretpassword}"
 if [ -f compose.yaml ]; then
-  # Newgrp tricks for docker group not yet active in same shell — use sg to retry as docker group member.
-  sudo docker compose up -d
+  # Pass the password through to compose so the container is created with the real secret,
+  # not the weak dev default.
+  POSTGRES_PASSWORD="$DB_PASSWORD" sudo -E docker compose up -d
 fi
 
 log "7/8  Wait for Postgres to accept connections"
-until PGPASSWORD=mysecretpassword psql -h localhost -p 5437 -U root -d local -c 'SELECT 1' >/dev/null 2>&1; do
+until PGPASSWORD="$DB_PASSWORD" psql -h localhost -p 5437 -U root -d local -c 'SELECT 1' >/dev/null 2>&1; do
   sleep 1
 done
 echo "Postgres ready."
@@ -70,7 +77,7 @@ sudo systemctl reload caddy
 
 echo
 echo "Provision done. Next:"
-echo "  - Place .env in $APP_DIR/.env"
+echo "  - Ensure $APP_DIR/.env exists (POSTGRES_PASSWORD must match the DATABASE_URL password)"
 echo "  - bun install + bun run build (in $APP_DIR)"
 echo "  - Restore database (psql)"
 echo "  - systemctl enable --now archaeotag"

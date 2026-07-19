@@ -2,6 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { auth } from '$lib/server/auth';
 import { APIError } from 'better-auth/api';
+import { checkRateLimit } from '$lib/server/rateLimit';
 import * as m from '$lib/paraglide/messages';
 
 export const load: PageServerLoad = (event) => {
@@ -16,6 +17,18 @@ export const actions: Actions = {
 		const formData = await event.request.formData();
 		const email = formData.get('email')?.toString() ?? '';
 		const password = formData.get('password')?.toString() ?? '';
+
+		// Form actions call auth.api.* directly, which bypasses better-auth's HTTP-router
+		// rate limiter. Throttle here to stop credential stuffing / password brute-force.
+		// Keyed by IP (broad) and by email (targeted); on 429 return the same generic message
+		// as a failed sign-in so the limit state isn't distinguishable.
+		const ip = event.getClientAddress();
+		const withinLimit =
+			checkRateLimit(`login-ip:${ip}`, { max: 10, windowMs: 60_000 }) &&
+			checkRateLimit(`login-email:${email.toLowerCase()}`, { max: 5, windowMs: 60_000 });
+		if (!withinLimit) {
+			return fail(429, { message: m.login_err_signin_failed(), email });
+		}
 
 		try {
 			await auth.api.signInEmail({

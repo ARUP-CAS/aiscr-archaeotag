@@ -3,6 +3,7 @@
 	import { deserialize } from '$app/forms';
 	import Feedback from '$lib/components/Feedback.svelte';
 	import * as m from '$lib/paraglide/messages';
+	import { resolve } from '$app/paths';
 	import { getLocale } from '$lib/paraglide/runtime';
 	import type { PageServerData } from './$types';
 
@@ -20,7 +21,6 @@
 
 	let current = $derived<DailyPhoto | null>(data.photos[index] ?? null);
 	let total = $derived(data.photos.length);
-	let progressPct = $derived(((index + (phase === 'playing' ? 0 : 0)) / Math.max(1, total)) * 100);
 
 	function start() {
 		phase = 'playing';
@@ -92,15 +92,20 @@
 	});
 </script>
 
-<div class="mx-auto max-w-xl space-y-5 px-4 pb-8 pt-6">
+<div class="mx-auto max-w-xl space-y-5 px-4 pt-6 pb-8">
 	{#if phase === 'ready'}
 		<header class="space-y-1 px-1">
-			<span class="text-xs font-semibold uppercase tracking-wide text-rust-700">{m.daily_eyebrow()}</span>
+			<span class="text-xs font-semibold tracking-wide text-rust-700 uppercase"
+				>{m.daily_eyebrow()}</span
+			>
 			<h1 class="text-3xl font-bold tracking-tight">
-				{new Date(data.challenge.date).toLocaleDateString(getLocale() === 'cs' ? 'cs-CZ' : 'en-GB', {
-					day: 'numeric',
-					month: 'long'
-				})}
+				{new Date(data.challenge.date).toLocaleDateString(
+					getLocale() === 'cs' ? 'cs-CZ' : 'en-GB',
+					{
+						day: 'numeric',
+						month: 'long'
+					}
+				)}
 			</h1>
 			<p class="text-sm text-slate-500">
 				{m.daily_intro()}
@@ -108,10 +113,16 @@
 		</header>
 
 		{#if data.myBest}
-			<div class="rounded-[28px] bg-gradient-to-br from-emerald-500 to-teal-600 p-5 text-white shadow-[0_10px_30px_-10px_rgba(16,185,129,0.45)]">
-				<p class="text-xs font-semibold uppercase tracking-wide opacity-80">{m.daily_your_result()}</p>
+			<div
+				class="rounded-[28px] bg-gradient-to-br from-emerald-500 to-teal-600 p-5 text-white shadow-[0_10px_30px_-10px_rgba(16,185,129,0.45)]"
+			>
+				<p class="text-xs font-semibold tracking-wide uppercase opacity-80">
+					{m.daily_your_result()}
+				</p>
 				<p class="mt-1 text-3xl font-bold tabular-nums">
-					{data.myBest.correctCount}<span class="text-xl opacity-70">/{data.myBest.totalScored || total}</span>
+					{data.myBest.correctCount}<span class="text-xl opacity-70"
+						>/{data.myBest.totalScored || total}</span
+					>
 				</p>
 				<p class="text-xs opacity-80">
 					{m.daily_attempts({ n: data.myBest.attempts })}
@@ -135,7 +146,9 @@
 					<p class="text-sm text-slate-500">{m.daily_leaderboard_empty()}</p>
 				</div>
 			{:else}
-				<div class="overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
+				<div
+					class="overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+				>
 					{#each data.leaderboard as r, i (r.userId)}
 						{@const me = r.userId === data.me}
 						<div
@@ -144,7 +157,8 @@
 								: ''} {me ? 'bg-gradient-to-r from-warm-100/50 to-transparent' : ''}"
 						>
 							<span
-								class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums {i < 3
+								class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums {i <
+								3
 									? 'bg-amber-100 text-amber-800'
 									: 'bg-slate-100 text-slate-600'}"
 							>
@@ -153,7 +167,7 @@
 							<span class="flex-1 truncate {me ? 'font-semibold text-rust-700' : 'text-slate-800'}">
 								{r.name}{me ? m.daily_you_suffix() : ''}
 							</span>
-							<span class="shrink-0 text-sm font-semibold tabular-nums text-emerald-600">
+							<span class="shrink-0 text-sm font-semibold text-emerald-600 tabular-nums">
 								{r.correct}<span class="text-slate-400">/{r.total || total}</span>
 							</span>
 						</div>
@@ -162,16 +176,20 @@
 			{/if}
 		</section>
 
-		<a href="/" class="block text-center text-sm text-slate-500">{m.daily_back_to_hub()}</a>
+		<a href={resolve('/')} class="block text-center text-sm text-slate-500">{m.daily_back_to_hub()}</a>
 	{:else if phase === 'playing' && current}
 		<!-- PROGRESS -->
-		<div class="rounded-full bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.05)] ring-1 ring-slate-200/70">
+		<div
+			class="rounded-full bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_12px_rgba(15,23,42,0.05)] ring-1 ring-slate-200/70"
+		>
 			<div class="mb-1.5 flex items-baseline justify-between text-xs">
 				<span class="flex items-center gap-1.5 font-semibold text-slate-700">
 					<span>📅</span>
 					<span>{m.daily_eyebrow()}</span>
 				</span>
-				<span class="font-semibold tabular-nums text-slate-500">{m.daily_progress({ n: index + 1, total })}</span>
+				<span class="font-semibold text-slate-500 tabular-nums"
+					>{m.daily_progress({ n: index + 1, total })}</span
+				>
 			</div>
 			<div class="h-1.5 overflow-hidden rounded-full bg-slate-100">
 				<div
@@ -182,21 +200,30 @@
 		</div>
 
 		<!-- PHOTO -->
-		<div class="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-slate-950 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.30)]">
+		<div
+			class="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-slate-950 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.30)]"
+		>
 			<img
 				src={current.rawUrl}
 				alt={m.daily_photo_alt()}
 				class="absolute inset-0 m-auto max-h-full max-w-full object-contain"
 			/>
 			{#if flash}
-				<div class="pointer-events-none absolute inset-0 grid place-items-center text-7xl font-bold drop-shadow-2xl {flash === 'correct' ? 'text-emerald-400' : 'text-red-400'}">
+				<div
+					class="pointer-events-none absolute inset-0 grid place-items-center text-7xl font-bold drop-shadow-2xl {flash ===
+					'correct'
+						? 'text-emerald-400'
+						: 'text-red-400'}"
+				>
 					{flash === 'correct' ? '✓' : '✕'}
 				</div>
 			{/if}
 		</div>
 
 		<!-- OPTIONS -->
-		<div class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60">
+		<div
+			class="rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/60"
+		>
 			<h2 class="mb-4 text-xl font-bold tracking-tight">{m.daily_question()}</h2>
 			<div class="grid grid-cols-1 gap-2">
 				{#each current.options as o (o.id)}
@@ -222,24 +249,38 @@
 	{:else if phase === 'done'}
 		{@const accuracy = totalScored === 0 ? 0 : Math.round((100 * correctCount) / totalScored)}
 		<div class="space-y-5 pt-6 text-center">
-			<div class="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-3xl shadow-[0_10px_30px_-10px_rgba(245,158,11,0.65)]">
+			<div
+				class="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-3xl shadow-[0_10px_30px_-10px_rgba(245,158,11,0.65)]"
+			>
 				🏁
 			</div>
 			<h1 class="text-3xl font-bold tracking-tight">{m.daily_done_title()}</h1>
 
 			<div class="grid grid-cols-3 gap-2.5">
-				<div class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
-					<p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">{m.daily_stat_photos()}</p>
+				<div
+					class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+				>
+					<p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+						{m.daily_stat_photos()}
+					</p>
 					<p class="mt-1 text-2xl font-bold tabular-nums">{total}</p>
 				</div>
-				<div class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60">
-					<p class="text-[11px] font-medium uppercase tracking-wide text-slate-400">{m.daily_stat_correct()}</p>
-					<p class="mt-1 text-2xl font-bold tabular-nums text-emerald-600">
+				<div
+					class="rounded-3xl bg-white p-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/60"
+				>
+					<p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+						{m.daily_stat_correct()}
+					</p>
+					<p class="mt-1 text-2xl font-bold text-emerald-600 tabular-nums">
 						{correctCount}<span class="text-base text-slate-400">/{totalScored}</span>
 					</p>
 				</div>
-				<div class="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-center text-white shadow-[0_10px_30px_-10px_rgba(245,158,11,0.45)]">
-					<p class="text-[11px] font-medium uppercase tracking-wide opacity-80">{m.daily_stat_accuracy()}</p>
+				<div
+					class="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-center text-white shadow-[0_10px_30px_-10px_rgba(245,158,11,0.45)]"
+				>
+					<p class="text-[11px] font-medium tracking-wide uppercase opacity-80">
+						{m.daily_stat_accuracy()}
+					</p>
 					<p class="mt-1 text-2xl font-bold tabular-nums">{accuracy}%</p>
 				</div>
 			</div>
@@ -253,7 +294,7 @@
 					{m.daily_leaderboard_and_retry()}
 				</button>
 				<a
-					href="/"
+					href={resolve('/')}
 					class="block w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-center text-sm font-medium text-slate-600"
 				>
 					{m.daily_to_hub()}

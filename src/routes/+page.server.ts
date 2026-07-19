@@ -12,76 +12,77 @@ export const load: PageServerLoad = async (event) => {
 	const userId = event.locals.user.id;
 	const today = new Date().toISOString().slice(0, 10);
 
-	const [stats, profileRow, bestRandom, bestSpecialty, bestSpeed, todayRounds, dailyToday] = await Promise.all([
-		// All-time correct/total (for "dosavadní skóre" line).
-		db
-			.select({
-				total: sql<number>`count(*)::int`,
-				correct: sql<number>`count(*) FILTER (WHERE ${answer.isCorrect} = true)::int`
-			})
-			.from(answer)
-			.where(and(eq(answer.userId, userId), eq(answer.field, 'category')))
-			.then((r) => r[0] ?? { total: 0, correct: 0 }),
+	const [stats, profileRow, bestRandom, bestSpecialty, bestSpeed, todayRounds, dailyToday] =
+		await Promise.all([
+			// All-time correct/total (for "dosavadní skóre" line).
+			db
+				.select({
+					total: sql<number>`count(*)::int`,
+					correct: sql<number>`count(*) FILTER (WHERE ${answer.isCorrect} = true)::int`
+				})
+				.from(answer)
+				.where(and(eq(answer.userId, userId), eq(answer.field, 'category')))
+				.then((r) => r[0] ?? { total: 0, correct: 0 }),
 
-		// Profile incl. streak.
-		db
-			.select({
-				streakCount: userProfile.streakCount,
-				streakLastDate: userProfile.streakLastDate
-			})
-			.from(userProfile)
-			.where(eq(userProfile.userId, userId))
-			.limit(1)
-			.then((r) => r[0]),
+			// Profile incl. streak.
+			db
+				.select({
+					streakCount: userProfile.streakCount,
+					streakLastDate: userProfile.streakLastDate
+				})
+				.from(userProfile)
+				.where(eq(userProfile.userId, userId))
+				.limit(1)
+				.then((r) => r[0]),
 
-		// Personal best — random/specialty/speed.
-		db
-			.select({ best: sql<number>`max(${roundSession.correctCount})::int` })
-			.from(roundSession)
-			.where(and(eq(roundSession.userId, userId), eq(roundSession.mode, 'random')))
-			.then((r) => r[0]?.best ?? null),
+			// Personal best — random/specialty/speed.
+			db
+				.select({ best: sql<number>`max(${roundSession.correctCount})::int` })
+				.from(roundSession)
+				.where(and(eq(roundSession.userId, userId), eq(roundSession.mode, 'random')))
+				.then((r) => r[0]?.best ?? null),
 
-		db
-			.select({ best: sql<number>`max(${roundSession.correctCount})::int` })
-			.from(roundSession)
-			.where(and(eq(roundSession.userId, userId), eq(roundSession.mode, 'specialty')))
-			.then((r) => r[0]?.best ?? null),
+			db
+				.select({ best: sql<number>`max(${roundSession.correctCount})::int` })
+				.from(roundSession)
+				.where(and(eq(roundSession.userId, userId), eq(roundSession.mode, 'specialty')))
+				.then((r) => r[0]?.best ?? null),
 
-		db
-			.select({ best: sql<number>`max(${roundSession.correctCount})::int` })
-			.from(roundSession)
-			.where(and(eq(roundSession.userId, userId), eq(roundSession.mode, 'speed')))
-			.then((r) => r[0]?.best ?? null),
+			db
+				.select({ best: sql<number>`max(${roundSession.correctCount})::int` })
+				.from(roundSession)
+				.where(and(eq(roundSession.userId, userId), eq(roundSession.mode, 'speed')))
+				.then((r) => r[0]?.best ?? null),
 
-		// All today's rounds (for daily quests evaluation).
-		db
-			.select({
-				mode: roundSession.mode,
-				totalScored: roundSession.totalScored,
-				correctCount: roundSession.correctCount
-			})
-			.from(roundSession)
-			.where(
-				and(eq(roundSession.userId, userId), sql`date(${roundSession.endedAt}) = ${today}::date`)
-			),
+			// All today's rounds (for daily quests evaluation).
+			db
+				.select({
+					mode: roundSession.mode,
+					totalScored: roundSession.totalScored,
+					correctCount: roundSession.correctCount
+				})
+				.from(roundSession)
+				.where(
+					and(eq(roundSession.userId, userId), sql`date(${roundSession.endedAt}) = ${today}::date`)
+				),
 
-		// Best daily-challenge attempt today.
-		db
-			.select({
-				best: sql<number>`max(${roundSession.correctCount})::int`,
-				totalScored: sql<number>`max(${roundSession.totalScored})::int`,
-				attempts: sql<number>`count(*)::int`
-			})
-			.from(roundSession)
-			.where(
-				and(
-					eq(roundSession.userId, userId),
-					eq(roundSession.mode, 'daily'),
-					sql`date(${roundSession.endedAt}) = ${today}::date`
+			// Best daily-challenge attempt today.
+			db
+				.select({
+					best: sql<number>`max(${roundSession.correctCount})::int`,
+					totalScored: sql<number>`max(${roundSession.totalScored})::int`,
+					attempts: sql<number>`count(*)::int`
+				})
+				.from(roundSession)
+				.where(
+					and(
+						eq(roundSession.userId, userId),
+						eq(roundSession.mode, 'daily'),
+						sql`date(${roundSession.endedAt}) = ${today}::date`
+					)
 				)
-			)
-			.then((r) => r[0] ?? { best: 0, totalScored: 0, attempts: 0 })
-	]);
+				.then((r) => r[0] ?? { best: 0, totalScored: 0, attempts: 0 })
+		]);
 
 	// Streak — show 0 if last play wasn't today/yesterday (stale).
 	let displayStreak = 0;

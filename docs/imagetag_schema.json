@@ -1,72 +1,72 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/schemas/artefact-annotation.json",
-  "title": "ArchaeologicalArtefactAnnotation",
-  "type": "object",
-  "required": ["attributes"],
-  "properties": {
-    "attributes": {
-      "type": "object",
-      "required": ["type"],
-      "additionalProperties": false,
-      "properties": {
-        "type": {
-          "description": "Kind of depiction.",
-          "enum": ["photo", "drawing"]
-        },
-        "context": {
-          "description": "Where/how the object is situated when depicted.",
-          "enum": ["background", "in-situ", "hand", "other"]
-        },
-        "view": {
-          "description": "Canonical view of the object. 'other' covers 3/4, oblique, or unusual angles.",
-          "enum": ["front", "side", "top-bottom", "profile", "atypical/other"]
-        },
-        "recognizable": {
-          "description": "Whether the object is identifiable in the image. Prompt is context-dependent: if a classification is already known, ask 'Is it recognizable that this is a [class]?'; otherwise 'Is this recognizable?'.",
-          "type": "boolean"
-        },
-        "damage": {
-          "description": "Visible damage to the depicted object. Minor = mild corrosion, scars on the artefact; Major = heavy corroded, contours not identifiable etc.",
-          "enum": ["none", "minor", "major"]
-        },
-        "fragment": {
-          "description": "Whether the object is a fragment (e.g., sherd) rather than a complete artefact. Distinct from 'damage'.",
-          "type": "boolean"
-        },
-        "iconic": {
-          "description": "Whether the object is the main subject of the image.",
-          "type": "boolean"
-        },
-        "group": {
-          "description": "Whether the object is part of a group of objects in the image.",
-          "type": "boolean"
-        },
-        "occluded": {
-          "description": "Whether the object is partially obscured by other objects.",
-          "type": "boolean"
-        },
-        "truncated": {
-          "description": "Whether the object is cut off at the edges of the image.",
-          "type": "boolean"
-        },
-        "composite": {
-          "description": "Whether the image is a composite/plate combining multiple views or objects.",
-          "type": "boolean"
-        },
-        "scale": {
-          "description": "Presence of a scale/ruler for size reference.",
-          "type": "boolean"
-        },
-        "colorReference": {
-          "description": "Presence of a color reference card (e.g., ColorChecker, Kodak Q-13).",
-          "type": "boolean"
-        },
-        "markup": {
-          "description": "Overlaid markup on the image itself: catalog numbers, arrows, letters, traced outlines, measurement lines.",
-          "type": "boolean"
-        }
-      }
-    }
-  }
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://example.org/schemas/artefact-annotation.json",
+	"title": "ArchaeologicalArtefactAnnotation",
+	"type": "object",
+	"required": ["attributes"],
+	"properties": {
+		"attributes": {
+			"type": "object",
+			"required": ["type"],
+			"additionalProperties": false,
+			"properties": {
+				"type": {
+					"description": "Kind of depiction.",
+					"enum": ["photo", "drawing"]
+				},
+				"context": {
+					"description": "Where/how the object is situated when depicted.",
+					"enum": ["background", "in-situ", "hand", "other"]
+				},
+				"view": {
+					"description": "Canonical view of the object. 'other' covers 3/4, oblique, or unusual angles.",
+					"enum": ["front", "side", "top-bottom", "profile", "atypical/other"]
+				},
+				"recognizable": {
+					"description": "Whether the object is identifiable in the image. Prompt is context-dependent: if a classification is already known, ask 'Is it recognizable that this is a [class]?'; otherwise 'Is this recognizable?'.",
+					"type": "boolean"
+				},
+				"damage": {
+					"description": "Visible damage to the depicted object. Minor = mild corrosion, scars on the artefact; Major = heavy corroded, contours not identifiable etc.",
+					"enum": ["none", "minor", "major"]
+				},
+				"fragment": {
+					"description": "Whether the object is a fragment (e.g., sherd) rather than a complete artefact. Distinct from 'damage'.",
+					"type": "boolean"
+				},
+				"iconic": {
+					"description": "Whether the object is the main subject of the image.",
+					"type": "boolean"
+				},
+				"group": {
+					"description": "Whether the object is part of a group of objects in the image.",
+					"type": "boolean"
+				},
+				"occluded": {
+					"description": "Whether the object is partially obscured by other objects.",
+					"type": "boolean"
+				},
+				"truncated": {
+					"description": "Whether the object is cut off at the edges of the image.",
+					"type": "boolean"
+				},
+				"composite": {
+					"description": "Whether the image is a composite/plate combining multiple views or objects.",
+					"type": "boolean"
+				},
+				"scale": {
+					"description": "Presence of a scale/ruler for size reference.",
+					"type": "boolean"
+				},
+				"colorReference": {
+					"description": "Presence of a color reference card (e.g., ColorChecker, Kodak Q-13).",
+					"type": "boolean"
+				},
+				"markup": {
+					"description": "Overlaid markup on the image itself: catalog numbers, arrows, letters, traced outlines, measurement lines.",
+					"type": "boolean"
+				}
+			}
+		}
+	}
 }
