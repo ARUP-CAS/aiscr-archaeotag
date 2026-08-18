@@ -69,9 +69,9 @@
 			</p>
 
 			<!-- Partner loga -->
-			<div class="space-y-3 pt-2">
+			<div class="space-y-4 pt-3">
 				<!-- Row 1: project logos -->
-				<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+				<div class="flex flex-wrap items-center gap-x-8 gap-y-4">
 					<a
 						href="https://www.aiscr.cz/"
 						target="_blank"
@@ -82,7 +82,7 @@
 						<img
 							src="/ais-cr-black.webp"
 							alt={m.about_partner_aiscr_alt()}
-							class="h-9 w-auto sm:h-10"
+							class="h-10 w-auto sm:h-11"
 						/>
 					</a>
 					<a
@@ -108,12 +108,12 @@
 						<img
 							src="/maia-logo.webp"
 							alt={m.about_partner_maia_alt()}
-							class="h-9 w-auto sm:h-10"
+							class="h-10 w-auto sm:h-11"
 						/>
 					</a>
 				</div>
 				<!-- Row 2: institute logos -->
-				<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+				<div class="flex flex-wrap items-center gap-x-8 gap-y-4">
 					<a
 						href="https://arub.avcr.cz/"
 						target="_blank"
@@ -124,7 +124,7 @@
 						<img
 							src="/logo-arub.webp"
 							alt={m.about_partner_arub_alt()}
-							class="h-9 w-auto sm:h-10"
+							class="h-10 w-auto sm:h-11"
 						/>
 					</a>
 					<a
@@ -134,7 +134,11 @@
 						class="inline-block transition hover:opacity-70"
 						aria-label={m.about_partner_arup_label()}
 					>
-						<img src="/logo-aru.webp" alt={m.about_partner_arup_alt()} class="h-9 w-auto sm:h-10" />
+						<img
+							src="/logo-aru.webp"
+							alt={m.about_partner_arup_alt()}
+							class="h-10 w-auto sm:h-11"
+						/>
 					</a>
 					<a
 						href="https://www.avcr.cz/"
@@ -143,7 +147,11 @@
 						class="inline-block transition hover:opacity-70"
 						aria-label={m.about_partner_cas_label()}
 					>
-						<img src="/cas-logo.webp" alt={m.about_partner_cas_alt()} class="h-9 w-auto sm:h-10" />
+						<img
+							src="/cas-logo.webp"
+							alt={m.about_partner_cas_alt()}
+							class="h-10 w-auto sm:h-11"
+						/>
 					</a>
 				</div>
 			</div>
