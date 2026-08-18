@@ -240,9 +240,7 @@
 				{m.about_supported_label()}
 			</p>
 			<div class="mt-3 flex max-w-3xl flex-wrap items-center gap-4">
-				<span class="inline-block shrink-0 rounded-md bg-white p-1.5">
-					<img src="/eu-funded-emblem.webp" alt="" class="h-9 w-auto sm:h-10" />
-				</span>
+				<img src="/eu-funded-emblem.webp" alt="" class="h-9 w-auto shrink-0 sm:h-10" />
 				<p class="max-w-lg text-xs leading-relaxed text-slate-400">
 					{m.about_supported_disclaimer()}
 				</p>
