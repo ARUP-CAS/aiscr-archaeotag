@@ -101,6 +101,28 @@
 				>
 					<img src="/logo-aru.webp" alt={m.about_partner_arup_alt()} class="h-9 w-auto sm:h-10" />
 				</a>
+				<a
+					href="https://atrium-research.eu/"
+					target="_blank"
+					rel="noopener"
+					class="inline-block transition hover:opacity-70"
+					aria-label={m.about_partner_atrium_label()}
+				>
+					<img
+						src="/atrium-logo.webp"
+						alt={m.about_partner_atrium_alt()}
+						class="h-9 w-auto sm:h-10"
+					/>
+				</a>
+				<a
+					href="https://maiacost.eu/"
+					target="_blank"
+					rel="noopener"
+					class="inline-block transition hover:opacity-70"
+					aria-label={m.about_partner_maia_label()}
+				>
+					<img src="/maia-logo.webp" alt={m.about_partner_maia_alt()} class="h-9 w-auto sm:h-10" />
+				</a>
 			</div>
 
 			<div class="flex flex-wrap gap-2 pt-4">
@@ -176,6 +198,7 @@
 					rel="noopener"
 					class="font-semibold text-ochre-600 hover:underline">{m.about_created_inst_praha()}</a
 				>{m.about_created_outro()}
+				{m.about_created_atrium_maia()}
 			</p>
 
 			<p class="mt-6 text-xs font-semibold tracking-wide text-slate-400 uppercase">
@@ -189,6 +212,18 @@
 					class="font-semibold text-ochre-600 hover:underline">{m.about_data_aiscr_short()}</a
 				>){m.about_data_outro()}
 			</p>
+
+			<p class="mt-6 text-xs font-semibold tracking-wide text-slate-400 uppercase">
+				{m.about_supported_label()}
+			</p>
+			<div class="mt-3 flex max-w-3xl flex-wrap items-center gap-4">
+				<span class="inline-block shrink-0 rounded-md bg-white p-1.5">
+					<img src="/eu-funded-emblem.webp" alt="" class="h-9 w-auto sm:h-10" />
+				</span>
+				<p class="max-w-lg text-xs leading-relaxed text-slate-400">
+					{m.about_supported_disclaimer()}
+				</p>
+			</div>
 		</div>
 	</section>
 
