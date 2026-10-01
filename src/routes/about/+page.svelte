@@ -69,38 +69,91 @@
 			</p>
 
 			<!-- Partner loga -->
-			<div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-				<a
-					href="https://www.aiscr.cz/"
-					target="_blank"
-					rel="noopener"
-					class="inline-block transition hover:opacity-70"
-					aria-label={m.about_partner_aiscr_label()}
-				>
-					<img
-						src="/ais-cr-black.webp"
-						alt={m.about_partner_aiscr_alt()}
-						class="h-9 w-auto sm:h-10"
-					/>
-				</a>
-				<a
-					href="https://arub.avcr.cz/"
-					target="_blank"
-					rel="noopener"
-					class="inline-block transition hover:opacity-70"
-					aria-label={m.about_partner_arub_label()}
-				>
-					<img src="/logo-arub.webp" alt={m.about_partner_arub_alt()} class="h-9 w-auto sm:h-10" />
-				</a>
-				<a
-					href="https://www.arup.cas.cz/"
-					target="_blank"
-					rel="noopener"
-					class="inline-block transition hover:opacity-70"
-					aria-label={m.about_partner_arup_label()}
-				>
-					<img src="/logo-aru.webp" alt={m.about_partner_arup_alt()} class="h-9 w-auto sm:h-10" />
-				</a>
+			<div class="space-y-4 pt-3">
+				<!-- Row 1: project logos -->
+				<div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+					<a
+						href="https://www.aiscr.cz/"
+						target="_blank"
+						rel="noopener"
+						class="inline-block transition hover:opacity-70"
+						aria-label={m.about_partner_aiscr_label()}
+					>
+						<img
+							src="/ais-cr-black.webp"
+							alt={m.about_partner_aiscr_alt()}
+							class="h-10 w-auto sm:h-11"
+						/>
+					</a>
+					<a
+						href="https://atrium-research.eu/"
+						target="_blank"
+						rel="noopener"
+						class="inline-block transition hover:opacity-70"
+						aria-label={m.about_partner_atrium_label()}
+					>
+						<img
+							src="/atrium-logo.webp"
+							alt={m.about_partner_atrium_alt()}
+							class="h-9 w-auto sm:h-10"
+						/>
+					</a>
+					<a
+						href="https://maiacost.eu/"
+						target="_blank"
+						rel="noopener"
+						class="inline-block transition hover:opacity-70"
+						aria-label={m.about_partner_maia_label()}
+					>
+						<img
+							src="/maia-logo.webp"
+							alt={m.about_partner_maia_alt()}
+							class="h-10 w-auto sm:h-11"
+						/>
+					</a>
+				</div>
+				<!-- Row 2: institute logos -->
+				<div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+					<a
+						href="https://arub.avcr.cz/"
+						target="_blank"
+						rel="noopener"
+						class="inline-block transition hover:opacity-70"
+						aria-label={m.about_partner_arub_label()}
+					>
+						<img
+							src="/logo-arub.webp"
+							alt={m.about_partner_arub_alt()}
+							class="h-10 w-auto sm:h-11"
+						/>
+					</a>
+					<a
+						href="https://www.arup.cas.cz/"
+						target="_blank"
+						rel="noopener"
+						class="inline-block transition hover:opacity-70"
+						aria-label={m.about_partner_arup_label()}
+					>
+						<img
+							src="/logo-aru.webp"
+							alt={m.about_partner_arup_alt()}
+							class="h-10 w-auto sm:h-11"
+						/>
+					</a>
+					<a
+						href="https://www.avcr.cz/"
+						target="_blank"
+						rel="noopener"
+						class="inline-block transition hover:opacity-70"
+						aria-label={m.about_partner_cas_label()}
+					>
+						<img
+							src="/cas-logo.webp"
+							alt={m.about_partner_cas_alt()}
+							class="h-10 w-auto sm:h-11"
+						/>
+					</a>
+				</div>
 			</div>
 
 			<div class="flex flex-wrap gap-2 pt-4">
@@ -176,6 +229,7 @@
 					rel="noopener"
 					class="font-semibold text-ochre-600 hover:underline">{m.about_created_inst_praha()}</a
 				>{m.about_created_outro()}
+				{m.about_created_atrium_maia()}
 			</p>
 
 			<p class="mt-6 text-xs font-semibold tracking-wide text-slate-400 uppercase">
@@ -189,6 +243,16 @@
 					class="font-semibold text-ochre-600 hover:underline">{m.about_data_aiscr_short()}</a
 				>){m.about_data_outro()}
 			</p>
+
+			<p class="mt-6 text-xs font-semibold tracking-wide text-slate-400 uppercase">
+				{m.about_supported_label()}
+			</p>
+			<div class="mt-3 flex max-w-3xl flex-wrap items-center gap-4">
+				<img src="/eu-funded-emblem.webp" alt="" class="h-9 w-auto shrink-0 sm:h-10" />
+				<p class="max-w-lg text-xs leading-relaxed text-slate-400">
+					{m.about_supported_disclaimer()}
+				</p>
+			</div>
 		</div>
 	</section>
 
