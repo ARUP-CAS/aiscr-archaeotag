@@ -53,11 +53,5 @@
 	},
 	"dependencies": {
 		"@google-cloud/storage": "^7.19.0"
-	},
-	"resolutions": {
-		"uuid": "9.0.1"
-	},
-	"overrides": {
-		"uuid": "9.0.1"
 	}
 }
