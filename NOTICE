@@ -1,0 +1,22 @@
+ArchaeoTag
+Copyright 2026 Institute of Archaeology of the Czech Academy of Sciences, Brno
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party material that is not covered by the Apache License 2.0:
+
+- Inter font (static/fonts/): Copyright 2016 The Inter Project Authors,
+  licensed under the SIL Open Font License 1.1 (see static/fonts/LICENSE.txt).
+- Logos and emblems of partner institutions, projects and funders (static/):
+  AIS CR, ATRIUM, MAIA COST Action, Institute of Archaeology of the CAS, Brno
+  and Prague, Czech Academy of Sciences, and the European Union emblem. These
+  are trademarks or official marks of their owners; all rights are
+  reserved (see LICENSES/LicenseRef-Trademark.txt).
+- Vocabulary data from the AMCR thesaurus (docs/vocab_predmet_druh.xlsx),
+  licensed under the Creative Commons Attribution 4.0 International licence
+  (CC BY 4.0).
+
+Artifact photographs and annotations are not part of this repository. They are
+distributed under their own terms per source; see README.md.
+
+The full per-file licensing information is in REUSE.toml.
