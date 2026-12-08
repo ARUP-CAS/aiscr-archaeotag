@@ -82,12 +82,19 @@ One-off / idempotent scripts (Python) under `scripts/`:
 
 ## License
 
-- **Code** — [GNU AGPL-3.0](LICENSE). If you run a modified version of this software as a
-  network service, you must make your modified source available to its users.
+- **Code** — [Apache License 2.0](LICENSE) (SPDX: `Apache-2.0`). See [NOTICE](NOTICE).
 - **Artifact photos & vocabulary data** — not covered by the code license. They are
   distributed under their own Creative Commons terms per source (see `src/lib/license.ts`):
   Portable Antiquities Scheme (PAS) images under **CC BY 4.0**, and AMCR / AIS CR images
   under **CC BY-NC 4.0**. Attribution is rendered in-app for each photo.
 
-The **Inter** font in `static/fonts/` is © The Inter Project Authors, licensed under the
-SIL Open Font License 1.1.
+Third-party material in this repository is not covered by the code license:
+
+- **Inter** font in `static/fonts/` — © The Inter Project Authors, SIL Open Font License 1.1 (`OFL-1.1`).
+- **Logos and emblems** in `static/` (AIS CR, ATRIUM, MAIA, Institute of Archaeology of the CAS
+  in Brno and Prague, Czech Academy of Sciences, EU emblem) — trademarks or official marks of
+  their owners, all rights reserved.
+- **AMCR vocabulary** (`docs/vocab_predmet_druh.xlsx`) — CC BY 4.0 (`CC-BY-4.0`).
+
+Per-file licensing follows the [REUSE](https://reuse.software/) specification: see
+[`REUSE.toml`](REUSE.toml) and the license texts in [`LICENSES/`](LICENSES).

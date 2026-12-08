@@ -1,0 +1,13 @@
+Logos and emblems: all rights reserved
+
+The logos and emblems listed in REUSE.toml under this identifier are trademarks
+or official marks of their respective owners. They are included solely to
+credit the institutions, projects and funders involved in ArchaeoTag.
+
+They are NOT covered by the Apache License 2.0 or by any other licence in this
+repository. No right to use, copy, modify or redistribute them is granted,
+except as necessary to distribute this repository unmodified. Any other use
+requires permission from the respective owner.
+
+The European Union emblem is used in accordance with the rules for the use of
+the EU emblem in the context of EU programmes.
