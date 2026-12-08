@@ -2,6 +2,7 @@
 	import { invalidateAll } from '$app/navigation';
 	import { deserialize } from '$app/forms';
 	import Feedback from '$lib/components/Feedback.svelte';
+	import Attribution from '$lib/components/Attribution.svelte';
 	import * as m from '$lib/paraglide/messages';
 	import { resolve } from '$app/paths';
 	import { getLocale } from '$lib/paraglide/runtime';
@@ -176,7 +177,9 @@
 			{/if}
 		</section>
 
-		<a href={resolve('/')} class="block text-center text-sm text-slate-500">{m.daily_back_to_hub()}</a>
+		<a href={resolve('/')} class="block text-center text-sm text-slate-500"
+			>{m.daily_back_to_hub()}</a
+		>
 	{:else if phase === 'playing' && current}
 		<!-- PROGRESS -->
 		<div
@@ -218,6 +221,9 @@
 					{flash === 'correct' ? '✓' : '✕'}
 				</div>
 			{/if}
+		</div>
+		<div class="mt-1.5 px-1">
+			<Attribution att={current.attribution} />
 		</div>
 
 		<!-- OPTIONS -->

@@ -4,6 +4,7 @@ import { db } from '$lib/server/db';
 import { answer } from '$lib/server/db/schema';
 import * as m from '$lib/paraglide/messages';
 import { buildOptions, fetchPhotoById, pickPhoto } from '$lib/server/allocator';
+import { attributionFor } from '$lib/license';
 
 const NUM_OPTIONS = 3;
 
@@ -15,6 +16,7 @@ async function nextRound(userId: string) {
 	// competitive speed leaderboard). The `answer` action re-derives and returns isCorrect.
 	return {
 		photo: { id: p.id, rawUrl: `/api/photos/${p.id}/raw` },
+		attribution: attributionFor(p),
 		options
 	};
 }

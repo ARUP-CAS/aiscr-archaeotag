@@ -13,6 +13,7 @@ import {
 import { user } from '$lib/server/db/auth.schema';
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import { buildOptions } from '$lib/server/allocator';
+import { attributionFor, type Attribution } from '$lib/license';
 
 const ROUND_SIZE = 10;
 const NUM_OPTIONS = 3;
@@ -20,6 +21,7 @@ const NUM_OPTIONS = 3;
 type DailyPhoto = {
 	id: number;
 	rawUrl: string;
+	attribution: Attribution;
 	options: { id: string; term: string }[];
 };
 
@@ -90,7 +92,12 @@ export const load: PageServerLoad = async (event) => {
 			termCs: photoCategory.termCs,
 			termEn: photoCategory.termEn,
 			categoryCs: photoCategory.categoryCs,
-			position: dailyChallengePhoto.position
+			position: dailyChallengePhoto.position,
+			provider: photo.provider,
+			recordId: photo.recordId,
+			sourceUrl: photo.sourceUrl,
+			attributionAuthor: photo.attributionAuthor,
+			attributionTitle: photo.attributionTitle
 		})
 		.from(dailyChallengePhoto)
 		.innerJoin(photo, eq(photo.id, dailyChallengePhoto.photoId))
@@ -105,7 +112,12 @@ export const load: PageServerLoad = async (event) => {
 			NUM_OPTIONS
 		);
 		// Anti-cheat: no correct id sent to the client — the `answer` action returns isCorrect.
-		dailyPhotos.push({ id: r.id, rawUrl: `/api/photos/${r.id}/raw`, options });
+		dailyPhotos.push({
+			id: r.id,
+			rawUrl: `/api/photos/${r.id}/raw`,
+			attribution: attributionFor(r),
+			options
+		});
 	}
 
 	// Has the user already finished today?
