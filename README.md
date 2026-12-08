@@ -76,7 +76,7 @@ English fallback; the choice is stored in a cookie and on the user profile.
 
 One-off / idempotent scripts (Python) under `scripts/`:
 
-- `import.py` — import the vocabulary + photos
+- `import.py` — import the vocabulary (CSV in [`data/`](data/README.md)) + photos; needs only `psycopg`
 - `import_institutions.py` — sync institutions from the AIS CR OAI-PMH endpoint
 - `exclude_placeholder_images.py` — exclude PAS placeholder images by content hash
 
@@ -94,7 +94,8 @@ Third-party material in this repository is not covered by the code license:
 - **Logos and emblems** in `static/` (AIS CR, ATRIUM, MAIA, Institute of Archaeology of the CAS
   in Brno and Prague, Czech Academy of Sciences, EU emblem) — trademarks or official marks of
   their owners, all rights reserved.
-- **AMCR vocabulary** (`docs/vocab_predmet_druh.xlsx`) — CC BY 4.0 (`CC-BY-4.0`).
+- **Vocabulary data** in `data/` (AMCR thesaurus and PAS mapping) — CC BY 4.0 (`CC-BY-4.0`),
+  source documented in [`data/README.md`](data/README.md).
 
 Per-file licensing follows the [REUSE](https://reuse.software/) specification: see
 [`REUSE.toml`](REUSE.toml) and the license texts in [`LICENSES/`](LICENSES).

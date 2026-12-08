@@ -1,0 +1,208 @@
+id,cvat_id,category_cs,term_cs,category_en,term_en,order
+HES-000709,9,architektonický článek,architektonický článek,architectural element,architectural element,200
+HES-000710,98,architektonický článek,ostění,architectural element,jamb,201
+HES-000711,146,architektonický článek,portál,architectural element,portal,202
+HES-000707,2,běžný nález,amorfní zlomek/předmět,common find,amorphous fragment/object,106
+HES-000639,28,běžný nález,zlomek kosti,common find,bone fragment,104
+HES-000748,55,běžný nález,stavební keramika,common find,construction ceramics,101
+HES-000706,63,běžný nález,zlomek mazanice,common find,daub fragment,103
+HES-000708,72,běžný nález,atypický předmět,common find,exceptional object,107
+HES-000640,108,běžný nález,kamenná industrie,common find,lithics,105
+HES-000705,148,běžný nález,zlomek keramiky,common find,potsherd,100
+HES-000774,188,běžný nález,technická keramika,common find,technical ceramics,102
+HES-000751,6,doklad umění/kultu,plastika/soška antropomorfní,artistic/ritual object,anthropomorphic sculpture/statue,303
+HES-000641,13,doklad umění/kultu,doklad umění/kultu,artistic/ritual object,artistic/ritual object,300
+HES-000749,119,doklad umění/kultu,hudební nástroj,artistic/ritual object,musical instrument,301
+HES-000750,162,doklad umění/kultu,plastika/soška,artistic/ritual object,sculpture/statue,302
+HES-000752,207,doklad umění/kultu,plastika/soška zoomorfní,artistic/ritual object,zoomorphic sculpture/statue,304
+HES-000781,42,ekofakt,uhlíky/popel,ecofact,charcoal/ash,412
+HES-000779,56,ekofakt,odpad stavební,ecofact,construction waste,406
+HES-000775,69,ekofakt,ekofakt,ecofact,ecofact,400
+HES-000646,70,ekofakt,vejce,ecofact,eggshell,413
+HES-000754,80,ekofakt,skořápka plodu,ecofact,fruit shell/nutshell,410
+HES-000777,116,ekofakt,malakofauna,ecofact,mollusca,404
+HES-000643,121,ekofakt,přechovávaná přírodnina,ecofact,natural object,408
+HES-000644,139,ekofakt,rostlinné makrozbytky,ecofact,plant macro-remain,409
+HES-000780,149,ekofakt,odpad výrobní,ecofact,production waste,407
+HES-000753,170,ekofakt,kost,ecofact,single bone,402
+HES-000642,171,ekofakt,kostra,ecofact,skeleton,403
+HES-000645,172,ekofakt,struska,ecofact,slag,411
+HES-000776,182,ekofakt,kamenné jádro,ecofact,stone core,401
+HES-000647,192,ekofakt,zub,ecofact,tooth,414
+HES-000778,198,ekofakt,odpad,ecofact,waste,405
+HES-000760,17,funkčně neurčený předmět,kulička/koule,object of unspecified function,ball/sphere,505
+HES-000712,25,funkčně neurčený předmět,deska,object of unspecified function,board,500
+HES-000764,45,funkčně neurčený předmět,kroužek/kruh,object of unspecified function,circle/ring,504
+HES-000680,114,funkčně neurčený předmět,plech,object of unspecified function,metal sheet,506
+HES-000694,118,funkčně neurčený předmět,kování,object of unspecified function,mount,503
+HES-000765,155,funkčně neurčený předmět,tyčinka/váleček,object of unspecified function,rod/log,507
+HES-000783,176,funkčně neurčený předmět,hrot/hák,object of unspecified function,spike/hook,502
+HES-000782,204,funkčně neurčený předmět,drát,object of unspecified function,wire,501
+HES-000696,66,herní předmět,hrací kostka,game equipment,dice,1802
+HES-000681,82,herní předmět,herní předmět,game equipment,game equipment,1800
+HES-000684,83,herní předmět,hrací kámen,game equipment,game piece,1801
+HES-000762,191,herní předmět,žeton,game equipment,token,1803
+HES-000648,11,militaria,součást zbroje,weapons and armour,armor component,612
+HES-000792,12,militaria,šíp/šipka/hrot šípu/šipky,weapons and armour,arrow/arrowhead,614
+HES-000823,31,militaria,luk,weapons and armour,bow,605
+HES-000785,49,militaria,bulava,weapons and armour,club,601
+HES-000713,53,militaria,zbraň chladná,weapons and armour,cold weapon,616
+HES-000822,59,militaria,kuše,weapons and armour,crossbow,604
+HES-000820,62,militaria,dýka,weapons and armour,dagger,602
+HES-000793,67,militaria,tesák,weapons and armour,dussack,615
+HES-000649,76,militaria,zbraň palná,weapons and armour,firearm,617
+HES-000789,88,militaria,sekeromlat/mlat,weapons and armour,hammer axe,610
+HES-000788,99,militaria,oštěp/hrot oštěpu,weapons and armour,javelin/javelin head,608
+HES-000755,150,militaria,projektil/kule/munice,weapons and armour,projectile/bullet/ammunition,609
+HES-000791,158,militaria,šavle,weapons and armour,sabre,613
+HES-000790,166,militaria,součást štítu,weapons and armour,shield part,611
+HES-000821,174,militaria,kopí/hrot kopí,weapons and armour,spear/spearhead,603
+HES-000787,179,militaria,ostruha,weapons and armour,spur,607
+HES-000786,187,militaria,meč,weapons and armour,sword,606
+HES-000784,199,militaria,militaria,weapons and armour,weapons and armour,600
+HES-000652,3,nádoba,amfora,vessel,amphorae,802
+HES-000651,8,nádoba,akvamanile,vessel,aquamanile,801
+HES-000761,16,nádoba,pekáč,vessel,baking pan,815
+HES-000722,19,nádoba,pohár/číše,vessel,beaker/goblet,816
+HES-000691,30,nádoba,lahev,vessel,bottle,811
+HES-000719,32,nádoba,mísa,vessel,bowl,813
+HES-000819,36,nádoba,vědro/situla,vessel,bucket/situla,823
+HES-000682,52,nádoba,cedník,vessel,colander,803
+HES-000772,60,nádoba,tyglík,vessel,crucible,821
+HES-000769,61,nádoba,koflík,vessel,cup,808
+HES-000771,81,nádoba,pražnice,vessel,frying pan,819
+HES-000636,101,nádoba,džbán,vessel,jug,806
+HES-000770,103,nádoba,kotel/kotlík,vessel,kettle,810
+HES-000695,106,nádoba,lampa/kahan,vessel,lamp/burner,812
+HES-000724,107,nádoba,poklička,vessel,lid,817
+HES-000689,126,nádoba,dyzna,vessel,nozzle,805
+HES-000720,130,nádoba,pánev,vessel,pan,814
+HES-000635,137,nádoba,dýmka,vessel,pipe,804
+HES-000690,138,nádoba,konvice,vessel,pitcher,809
+HES-000766,141,nádoba,talíř,vessel,plate,820
+HES-000768,147,nádoba,hrnec,vessel,pot,807
+HES-000767,183,nádoba,zásobnice,vessel,storage vessel,824
+HES-000726,194,nádoba,popelnice,vessel,urn,818
+HES-000841,196,nádoba,váza,vessel,vase,822
+HES-000714,197,nádoba,nádoba,vessel,vessel,800
+HES-000654,7,nástroj hrubý,kovadlina,utensil,anvil,908
+HES-000802,15,nástroj hrubý,sekera,utensil,axe,915
+HES-000801,44,nástroj hrubý,sekáč,utensil,chopper,914
+HES-000660,71,nástroj hrubý,škrabadlo,utensil,endscraper,918
+HES-000800,74,nástroj hrubý,pilník,utensil,file,913
+HES-000796,89,nástroj hrubý,kladivo/palice,utensil,hammer/sledgehammer,904
+HES-000656,90,nástroj hrubý,otloukač,utensil,hammerstone,911
+HES-000795,91,nástroj hrubý,drtidlo/zrnotěrka,utensil,handstone/saddle quern,902
+HES-000723,110,nástroj hrubý,závaží tkalcovské,utensil,loom weight,921
+HES-000799,113,nástroj hrubý,motyka/krumpáč,utensil,mattock/pickaxe,910
+HES-000716,115,nástroj hrubý,kadlub,utensil,mold,903
+HES-000721,125,nástroj hrubý,závaží rybářské,utensil,net weight,920
+HES-000797,142,nástroj hrubý,kleště,utensil,pliers,905
+HES-000658,143,nástroj hrubý,součást pluhu,utensil,plow component,916
+HES-000725,151,nástroj hrubý,žernov/mlýnský kámen,utensil,quern,922
+HES-000657,160,nástroj hrubý,pila,utensil,saw,912
+HES-000798,163,nástroj hrubý,kosa,utensil,scythe,907
+HES-000655,167,nástroj hrubý,lopata/rýč,utensil,shovel/spade,909
+HES-000659,168,nástroj hrubý,srp,utensil,sickle,917
+HES-000715,169,nástroj hrubý,drasadlo,utensil,side scraper,901
+HES-000653,195,nástroj hrubý,nástroj hrubý,utensil,utensil,900
+HES-000717,200,nástroj hrubý,klín,utensil,wedge,906
+HES-000718,201,nástroj hrubý,závaží,utensil,weight,919
+HES-000827,14,nástroj jemný,šídlo,instrument,awl,1018
+HES-000662,23,nástroj jemný,čepel/čepelka,instrument,blade/small blade,1003
+HES-000824,43,nástroj jemný,dláto,instrument,chisel,1004
+HES-000826,54,nástroj jemný,hřeben,instrument,comb,1006
+HES-000729,77,nástroj jemný,křesadlo/ocílka,instrument,firesteel,1009
+HES-000810,87,nástroj jemný,rydlo,instrument,graver,1016
+HES-000727,97,nástroj jemný,nástroj jemný,instrument,instrument,1000
+HES-000728,104,nástroj jemný,klíč,instrument,key,1008
+HES-000806,105,nástroj jemný,nůž,instrument,knife,1012
+HES-000804,124,nástroj jemný,jehla/špendlík,instrument,needle/pin,1007
+HES-000661,154,nástroj jemný,břitva,instrument,razor,1002
+HES-000807,161,nástroj jemný,nůžky,instrument,scissors,1013
+HES-000825,173,nástroj jemný,hladítko,instrument,smoother,1005
+HES-000809,177,nástroj jemný,přeslen,instrument,spindle whorl,1015
+HES-000730,178,nástroj jemný,lžíce,instrument,spoon,1010
+HES-000811,186,nástroj jemný,stilus,instrument,stylus,1017
+HES-000805,190,nástroj jemný,náprstek,instrument,thimble,1011
+HES-000808,193,nástroj jemný,pinzeta,instrument,tweezers,1014
+HES-000803,202,nástroj jemný,brousek,instrument,whetstone,1001
+HES-000831,24,nehotový výrobek/polotovar,slitek,semiproduct/blank,bloom,1103
+HES-000829,96,nehotový výrobek/polotovar,hřivna,semiproduct/blank,ingot,1101
+HES-000830,127,nehotový výrobek/polotovar,ruda,semiproduct/blank,ore,1102
+HES-000833,133,nehotový výrobek/polotovar,valoun,semiproduct/blank,pebble,1105
+HES-000832,153,nehotový výrobek/polotovar,surovina,semiproduct/blank,raw material,1104
+HES-000828,164,nehotový výrobek/polotovar,nehotový výrobek/polotovar,semiproduct/blank,semiproduct/blank,1100
+HES-000834,1,ozdoba,ozdoba,adornment,adornment,1200
+HES-000836,4,ozdoba,nánožník,adornment,anklet,1209
+HES-000812,10,ozdoba,nápažník,adornment,armlet,1210
+HES-000663,18,ozdoba,korálek,adornment,bead,1205
+HES-000666,33,ozdoba,náramek,adornment,bracelet,1211
+HES-000756,41,ozdoba,řetízek,adornment,chain necklace,1218
+HES-000699,48,ozdoba,jehlice,adornment,clothing pin,1203
+HES-000664,58,ozdoba,křížek,adornment,cross,1206
+HES-000667,68,ozdoba,náušnice,adornment,earring,1212
+HES-000669,75,ozdoba,prsten,adornment,finger ring,1214
+HES-000731,84,ozdoba,gemma,adornment,gem,1201
+HES-000701,100,ozdoba,rolnička,adornment,jingle bell,1216
+HES-000700,102,ozdoba,kaptorga,adornment,kaptorga (metal pendant case),1204
+HES-000668,117,ozdoba,nákončí,adornment,mordant,1213
+HES-000665,122,ozdoba,nákrčník,adornment,neck ring,1208
+HES-000835,123,ozdoba,náhrdelník,adornment,necklace,1207
+HES-000837,135,ozdoba,přívěsek/závěsek,adornment,pendant,1215
+HES-000702,157,ozdoba,růženec/medailon,adornment,rosary/medallion,1217
+HES-000693,175,ozdoba,gombík,adornment,spherical button,1202
+HES-000838,189,ozdoba,záušnice,adornment,temple ring,1219
+HES-000840,29,písemnost,kniha,written document,book,1301
+HES-000670,64,písemnost,listina,written document,deed,1302
+HES-000839,206,písemnost,písemnost,written document,written document,1300
+HES-000794,51,platidlo,mince,currency,coin,700
+HES-000650,132,platidlo,bankovka,currency,paper money,701
+HES-000744,27,postroj/doprava,člun,harness/transportation,boat,1402
+HES-000672,35,postroj/doprava,udidlo,harness/transportation,bridle bit,1408
+HES-000703,39,postroj/doprava,součást vozu,harness/transportation,cargo vehicle component,1406
+HES-000747,92,postroj/doprava,součást postroje,harness/transportation,harness component,1405
+HES-000742,93,postroj/doprava,postroj/doprava,harness/transportation,harness/transportation,1400
+HES-000746,94,postroj/doprava,podkova,harness/transportation,horseshoe,1404
+HES-000743,95,postroj/doprava,brusle,harness/transportation,ice skate,1401
+HES-000745,136,postroj/doprava,faléra,harness/transportation,phalera,1403
+HES-000671,181,postroj/doprava,třmen,harness/transportation,stirrup,1407
+HES-000704,50,součást hrobu,rakev,grave component,coffin,1501
+HES-000673,86,součást hrobu,součást hrobu,grave component,grave component,1500
+HES-000688,180,součást hrobu,stéla,grave component,stela,1502
+HES-000676,21,součást oděvu,opasek,costume component,belt,1604
+HES-000732,37,součást oděvu,přezka,costume component,buckle,1607
+HES-000675,38,součást oděvu,knoflík,costume component,button,1601
+HES-000637,46,součást oděvu,zápona,costume component,clasp,1609
+HES-000683,47,součást oděvu,průvlečka,costume component,clothing buckle,1606
+HES-000674,57,součást oděvu,součást oděvu,costume component,costume component,1600
+HES-000733,73,součást oděvu,spona,costume component,fibula,1608
+HES-000735,79,součást oděvu,obuv,costume component,footwear,1603
+HES-000638,111,součást oděvu,zavazadlo,costume component,luggage,1610
+HES-000677,165,součást oděvu,pochva/pouzdro,costume component,sheath,1605
+HES-000734,205,součást oděvu,nátepní destička,costume component,wrist guard,1602
+HES-000816,20,stavební/spojovací prvek,trám,structural element component,beam,1715
+HES-000740,22,stavební/spojovací prvek,pojivo,structural element component,binder,1709
+HES-000687,26,stavební/spojovací prvek,prkno/fošna,structural element component,board/plank,1712
+HES-000813,34,stavební/spojovací prvek,cihla,structural element component,brick,1701
+HES-000814,40,stavební/spojovací prvek,řetěz,structural element component,chain,1713
+HES-000678,78,stavební/spojovací prvek,dlaždice,structural element component,floor tile,1702
+HES-000817,109,stavební/spojovací prvek,zámek,structural element component,lock,1716
+HES-000679,120,stavební/spojovací prvek,hřeb/hřebík/nýt,structural element component,nail/rivet,1703
+HES-000773,131,stavební/spojovací prvek,prejz,structural element component,pantile,1711
+HES-000739,140,stavební/spojovací prvek,omítka,structural element component,plaster,1708
+HES-000741,144,stavební/spojovací prvek,potrubí,structural element component,plumbing pipe,1710
+HES-000737,145,stavební/spojovací prvek,kůl,structural element component,pole,1706
+HES-000815,156,stavební/spojovací prvek,střešní krytina,structural element component,roofing tile,1714
+HES-000736,184,stavební/spojovací prvek,kachel,structural element component,stove tile,1704
+HES-000757,185,stavební/spojovací prvek,stavební/spojovací prvek,structural element component,structural element component,1700
+HES-000738,203,stavební/spojovací prvek,okenní výplň,structural element component,window panes,1707
+HES-000763,5,vzorek,vzorek antrakologický,sample,anthracological sample,1901
+HES-000758,65,vzorek,vzorek dendrochronologický,sample,dendrochronological sample,1902
+HES-000685,85,vzorek,vzorek geologický,sample,geological sample,1903
+HES-000686,112,vzorek,vzorek malakologický,sample,malacological sample,1904
+HES-000698,128,vzorek,vzorek paleobotanický,sample,palaeobotanical sample,1905
+HES-000692,129,vzorek,vzorek palynologický,sample,palynological sample,1906
+HES-000697,134,vzorek,vzorek pedologický,sample,pedological sample,1907
+HES-000759,152,vzorek,vzorek pro radiokarbonové datování,sample,radiocarbon dating sample,1908
+HES-000818,159,vzorek,vzorek,sample,sample,1900

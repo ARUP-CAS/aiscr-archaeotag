@@ -20,18 +20,22 @@ This document summarizes **what Archaeotag is, why it exists, and how it should 
 
 ## 2. Data sources
 
-### 2.1 Controlled vocabulary / thesaurus (`docs/vocab_predmet_druh.xlsx`)
+### 2.1 Controlled vocabulary / thesaurus (`data/*.csv`)
 
-| Sheet                    | Contents                                                                 | Use in Archaeotag                                                                   |
-| ------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| **`main`**               | AMCR thesaurus — 207 terms in a 2-level tree (`category_cs` → `term_cs`) | **This is what is shown to players** as options for the question "What do you see?" |
-| `pas2amcr`               | Mapping of PAS labels (the folder name on disk) to AMCR terms            | **Internal** — translation between the disk structure and the thesaurus             |
-| `lovec2amcr`, `amcr2pas` | Cross-vocabulary mappings                                                | Not used                                                                            |
-| `cvat`, `fails`, `skos`  | Operational records / failed annotations                                 | Not used                                                                            |
+The vocabulary is stored as CSV files in `data/` (source, licence CC BY 4.0 and file description in
+[`data/README.md`](../data/README.md)). They are an export of two sheets of the former working
+spreadsheet `docs/vocab_predmet_druh.xlsx` (removed from the repository in December 2026, see git history):
+
+| Sheet                             | Contents                                                                 | Use in Archaeotag                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| **`main`** → `vocab_terms.csv`    | AMCR thesaurus — 207 terms in a 2-level tree (`category_cs` → `term_cs`) | **This is what is shown to players** as options for the question "What do you see?" |
+| `pas2amcr` → `vocab_pas2amcr.csv` | Mapping of PAS labels (the folder name on disk) to AMCR terms            | **Internal** — translation between the disk structure and the thesaurus             |
+| `lovec2amcr`, `amcr2pas`          | Cross-vocabulary mappings                                                | Not used, not exported                                                              |
+| `cvat`, `fails`, `skos`           | Operational records / failed annotations                                 | Not used, not exported                                                              |
 
 **Filter on `pas2amcr`:** we use only rows where `mappingRelation ∈ {skos:exactMatch, skos:closeMatch, skos:broadMatch}` **and** `validated = true`.
 
-**Manual mappings** (missing from the xlsx, added in the importer):
+**Manual mappings** (missing from `pas2amcr`, stored in `data/vocab_pas_manual.csv`):
 
 - `dagger → dagger`
 - `stirrup → stirrup`
@@ -326,7 +330,7 @@ Submit → `onboardedAt = now`. The player can then enter `/`.
 | **i18n**             | `@inlang/paraglide-js` (CZ/EN scaffolded, full translations in M4)       |
 | **Linting**          | Prettier + ESLint + prettier-plugin-svelte                               |
 | **Type check**       | `svelte-check`                                                           |
-| **Image processing** | Python (openpyxl, psycopg, Pillow) — importer + PWA icons                |
+| **Image processing** | Python (psycopg, Pillow) — importer + PWA icons                          |
 
 ### 13.1 Project structure
 
@@ -334,12 +338,15 @@ Submit → `onboardedAt = now`. The player can then enter `/`.
 archaeotag/
 ├── compose.yaml                 # postgres on port 5437
 ├── drizzle.config.ts
+├── data/                        # vocabulary CSV (CC BY 4.0), see data/README.md
+│   ├── vocab_terms.csv          # AMCR thesaurus (207 terms)
+│   ├── vocab_pas2amcr.csv       # PAS label → AMCR term mapping
+│   └── vocab_pas_manual.csv     # manual PAS folder mappings
 ├── docs/
 │   ├── DESIGN.md                # this document
-│   ├── imagetag_schema.json     # 14 fields for annotation
-│   └── vocab_predmet_druh.xlsx  # AMCR thesaurus + PAS mapping
+│   └── imagetag_schema.json     # 14 fields for annotation
 ├── scripts/
-│   └── import.py                # xlsx + photos → DB (idempotent)
+│   └── import.py                # vocabulary CSV + photos → DB (idempotent)
 ├── src/
 │   ├── app.d.ts                 # App.Locals: user, session, profile
 │   ├── app.html                 # meta viewport, PWA tags, theme color
