@@ -98,7 +98,7 @@ export const load: PageServerLoad = async (event) => {
 		exhausted: false as const,
 		mode,
 		photo: { id: current.id, rawUrl: `/api/photos/${current.id}/raw` },
-		attribution: attributionFor(current),
+		attribution: attributionFor(current, { hideTitle: !isLearn }),
 		// Anti-cheat: scored modes do NOT receive the correct answer up front (it would let a
 		// player read it from devtools and game the leaderboard). It's revealed by the `answer`
 		// action's response. Learn mode is unscored, so it gets `correct` for local evaluation.

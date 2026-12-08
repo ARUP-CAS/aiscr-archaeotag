@@ -55,8 +55,17 @@ function providerInfo(provider: string): ProviderInfo {
 	return PROVIDERS[provider as Provider] ?? PROVIDERS.pas;
 }
 
-/** Build the attribution payload for a photo row (safe to send to the client). */
-export function attributionFor(row: PhotoLicenseRow): Attribution {
+/**
+ * Build the attribution payload for a photo row (safe to send to the client).
+ *
+ * `hideTitle`: scored modes must not send the work title before the player answers, because a
+ * record title (e.g. "Roman brooch") would reveal the correct category. CC BY 4.0 does not
+ * require the title; author, source link and licence are still shown.
+ */
+export function attributionFor(
+	row: PhotoLicenseRow,
+	{ hideTitle = false }: { hideTitle?: boolean } = {}
+): Attribution {
 	const info = providerInfo(row.provider);
 	return {
 		providerName: info.name,
@@ -64,7 +73,7 @@ export function attributionFor(row: PhotoLicenseRow): Attribution {
 		licenseUrl: info.licenseUrl,
 		sourceUrl: row.sourceUrl || info.sourceUrl,
 		author: row.attributionAuthor ?? null,
-		title: row.attributionTitle ?? null,
+		title: hideTitle ? null : (row.attributionTitle ?? null),
 		recordId: row.recordId ?? null
 	};
 }

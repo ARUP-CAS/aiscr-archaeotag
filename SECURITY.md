@@ -16,7 +16,7 @@ if it is enabled for this repository. Please include:
 - steps to reproduce it (URL, request, proof of concept),
 - any suggested fix or mitigation, if you have one.
 
-We will acknowledge your report within five working days, keep you informed about the fix and
+We will acknowledge your report as soon as possible, keep you informed about the fix and
 credit you in the release notes if you wish. Please give us reasonable time to fix the issue
 before any public disclosure, and do not access or modify other users' data while testing.
 
