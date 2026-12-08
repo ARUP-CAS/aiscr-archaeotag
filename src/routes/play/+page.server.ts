@@ -2,7 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { db } from '$lib/server/db';
 import { answer, favorite, photo, roundSession, userProfile } from '$lib/server/db/schema';
-import { and, eq, ne, sql } from 'drizzle-orm';
+import { and, eq, gte, ne, sql } from 'drizzle-orm';
 import {
 	FIELD_META,
 	followUpsForRole,
@@ -250,7 +250,9 @@ export const actions: Actions = {
 						and(
 							eq(answer.userId, userId),
 							eq(answer.field, 'category'),
-							sql`${answer.createdAt} >= ${since}`
+							// gte() maps the Date through the column type; a raw sql`` template would send
+							// Date.toString() ("Tue Dec 08 2026 … GMT+0000 (…)"), which Postgres rejects (#4).
+							gte(answer.createdAt, since)
 						)
 					);
 			} else if (claimedPhotos > 0) {

@@ -54,9 +54,12 @@
 			fd.set('totalScored', String(total));
 			fd.set('correctCount', String(score));
 			fd.set('unknownCount', '0');
-			await fetch('/play?/finishRound', { method: 'POST', body: fd });
-		} catch {
-			// best-effort
+			const res = await fetch('/play?/finishRound', { method: 'POST', body: fd });
+			// A failed save means the round is missing from the speed leaderboard (#4): log it
+			// instead of swallowing it. The server logs the cause of a 5xx response.
+			if (!res.ok) console.error(`Speed round was not saved: HTTP ${res.status}`);
+		} catch (err) {
+			console.error('Speed round was not saved', err);
 		}
 	}
 
