@@ -21,7 +21,9 @@
 					></span
 				>
 			</a>
-			<a href={resolve('/about')} class="text-xs font-medium text-slate-500 hover:text-slate-700">← Zpět</a>
+			<a href={resolve('/about')} class="text-xs font-medium text-slate-500 hover:text-slate-700"
+				>← Zpět</a
+			>
 		</div>
 	</nav>
 

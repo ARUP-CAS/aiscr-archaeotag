@@ -176,7 +176,9 @@
 			{/if}
 		</section>
 
-		<a href={resolve('/')} class="block text-center text-sm text-slate-500">{m.daily_back_to_hub()}</a>
+		<a href={resolve('/')} class="block text-center text-sm text-slate-500"
+			>{m.daily_back_to_hub()}</a
+		>
 	{:else if phase === 'playing' && current}
 		<!-- PROGRESS -->
 		<div

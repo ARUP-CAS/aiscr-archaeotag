@@ -145,7 +145,8 @@
 						// Ignore — best-effort.
 					}
 					await update();
-					if (result.type === 'redirect') await goto(resolve(result.location as Pathname), { invalidateAll: true });
+					if (result.type === 'redirect')
+						await goto(resolve(result.location as Pathname), { invalidateAll: true });
 				};
 			}}
 		>
