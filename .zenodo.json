@@ -1,0 +1,44 @@
+{
+	"upload_type": "software",
+	"title": "ArchaeoTag: crowdsourced annotation game for photographs of archaeological finds",
+	"description": "<p>ArchaeoTag is a mobile-first web game (PWA) for crowdsourced annotation of photographs of archaeological finds. Players identify the object class of an artefact using the thesaurus of the Archaeological Map of the Czech Republic (AMCR) and answer short questions about its attributes; their answers become annotations for research and machine learning. It is part of the image annotation workflow of the Archaeological Information System of the Czech Republic (AIS CR) developed within the ATRIUM project (EU Grant Agreement No. 101132163).</p><p>The software archive contains no photographs or annotation data. The live application runs at <a href=\"https://archaeotag.aiscr.cz\">https://archaeotag.aiscr.cz</a>.</p>",
+	"creators": [
+		{
+			"name": "Harasim, Ronald",
+			"affiliation": "Czech Academy of Sciences, Institute of Archaeology, Brno",
+			"orcid": "0009-0008-3395-3795"
+		},
+		{
+			"name": "Pajdla, Petr",
+			"affiliation": "Czech Academy of Sciences, Institute of Archaeology, Brno",
+			"orcid": "0000-0001-7050-9572"
+		}
+	],
+	"license": "Apache-2.0",
+	"access_right": "open",
+	"version": "1.0.0",
+	"language": "eng",
+	"keywords": [
+		"archaeology",
+		"citizen science",
+		"crowdsourcing",
+		"image annotation",
+		"gamification",
+		"machine learning",
+		"SvelteKit",
+		"AIS CR",
+		"ATRIUM"
+	],
+	"grants": [
+		{
+			"id": "10.13039/501100000780::101132163"
+		}
+	],
+	"related_identifiers": [
+		{
+			"identifier": "https://archaeotag.aiscr.cz",
+			"relation": "isSupplementTo",
+			"resource_type": "other"
+		}
+	]
+}

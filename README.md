@@ -10,6 +10,11 @@ fully localized in **English and Czech**.
 
 Live: <https://archaeotag.aiscr.cz>
 
+> **About this archive.** The source code is archived in Zenodo for citation. It contains no
+> artifact photographs and no annotation data: photos are served from cloud storage and
+> annotations are stored in the production database, neither of which is part of this
+> repository.
+
 ## Tech stack
 
 - **SvelteKit 2 + Svelte 5** (runes), TypeScript, Tailwind CSS
@@ -76,9 +81,41 @@ English fallback; the choice is stored in a cookie and on the user profile.
 
 One-off / idempotent scripts (Python) under `scripts/`:
 
-- `import.py` — import the vocabulary + photos
+- `import.py` — import the vocabulary (CSV in [`data/`](data/README.md)) + photos; needs only `psycopg`
 - `import_institutions.py` — sync institutions from the AIS CR OAI-PMH endpoint
 - `exclude_placeholder_images.py` — exclude PAS placeholder images by content hash
+
+## How to cite
+
+If you use ArchaeoTag, please cite it using the metadata in [`CITATION.cff`](CITATION.cff)
+(GitHub shows a "Cite this repository" button for it). A DOI badge will be added here after
+the first release is archived in Zenodo.
+
+> Harasim, R., & Pajdla, P. (2026). _ArchaeoTag: crowdsourced annotation game for photographs
+> of archaeological finds_ (Version 1.0.0) [Computer software].
+> https://github.com/ARUP-CAS/aiscr-archaeotag
+
+## Authors
+
+- **Ronald Harasim** ([ORCID 0009-0008-3395-3795](https://orcid.org/0009-0008-3395-3795)),
+  Institute of Archaeology of the Czech Academy of Sciences, Brno
+- **Petr Pajdla** ([ORCID 0000-0001-7050-9572](https://orcid.org/0000-0001-7050-9572)),
+  Institute of Archaeology of the Czech Academy of Sciences, Brno
+
+See the [contributors](https://github.com/ARUP-CAS/aiscr-archaeotag/graphs/contributors) on GitHub.
+
+## Funding and acknowledgements
+
+The development of ArchaeoTag was supported by the **ATRIUM** project, funded by the European
+Union under Grant Agreement No. 101132163. Views and opinions expressed are however those of
+the author(s) only and do not necessarily reflect those of the European Union. Neither the
+European Union nor the granting authority can be held responsible for them.
+
+The project was inspired by discussions within the **MAIA COST Action** (Managing Artificial
+Intelligence in Archaeology, <https://maiacost.eu/>).
+
+ArchaeoTag is part of the **AIS CR** (Archaeological Information System of the Czech Republic),
+run by the Institutes of Archaeology of the Czech Academy of Sciences in Prague and Brno.
 
 ## License
 
@@ -94,7 +131,8 @@ Third-party material in this repository is not covered by the code license:
 - **Logos and emblems** in `static/` (AIS CR, ATRIUM, MAIA, Institute of Archaeology of the CAS
   in Brno and Prague, Czech Academy of Sciences, EU emblem) — trademarks or official marks of
   their owners, all rights reserved.
-- **AMCR vocabulary** (`docs/vocab_predmet_druh.xlsx`) — CC BY 4.0 (`CC-BY-4.0`).
+- **Vocabulary data** in `data/` (AMCR thesaurus and PAS mapping) — CC BY 4.0 (`CC-BY-4.0`),
+  source documented in [`data/README.md`](data/README.md).
 
 Per-file licensing follows the [REUSE](https://reuse.software/) specification: see
 [`REUSE.toml`](REUSE.toml) and the license texts in [`LICENSES/`](LICENSES).

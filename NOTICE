@@ -12,9 +12,9 @@ It includes third-party material that is not covered by the Apache License 2.0:
   and Prague, Czech Academy of Sciences, and the European Union emblem. These
   are trademarks or official marks of their owners; all rights are
   reserved (see LICENSES/LicenseRef-Trademark.txt).
-- Vocabulary data from the AMCR thesaurus (docs/vocab_predmet_druh.xlsx),
-  licensed under the Creative Commons Attribution 4.0 International licence
-  (CC BY 4.0).
+- Vocabulary data in data/ (AMCR thesaurus and PAS mapping), licensed
+  under the Creative Commons Attribution 4.0 International licence
+  (CC BY 4.0); source in data/README.md.
 
 Artifact photographs and annotations are not part of this repository. They are
 distributed under their own terms per source; see README.md.
