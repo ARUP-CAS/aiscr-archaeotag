@@ -22,6 +22,30 @@
 	let panelEl = $state<HTMLDivElement | null>(null);
 	let closeTimer: ReturnType<typeof setTimeout> | null = null;
 
+	// The panel is position: fixed so the photo card's overflow-hidden cannot clip it (#1), and
+	// it is clamped to the viewport: the trigger sits at the left edge of the photo, so a panel
+	// anchored to the trigger's right edge used to open off-screen on narrow phones.
+	const MARGIN = 8;
+	const PANEL_WIDTH = 256;
+	let pos = $state({ top: 0, left: 0, width: PANEL_WIDTH });
+
+	function place() {
+		if (!triggerEl) return;
+		const r = triggerEl.getBoundingClientRect();
+		const vw = window.innerWidth;
+		const vh = window.innerHeight;
+		const width = Math.min(PANEL_WIDTH, vw - 2 * MARGIN);
+		const left = Math.min(Math.max(r.left, MARGIN), vw - width - MARGIN);
+		const height = panelEl?.offsetHeight ?? 0;
+		let top = r.bottom + MARGIN;
+		// Not enough room below: open above the trigger, or pin to the bottom edge.
+		if (height && top + height > vh - MARGIN) {
+			const above = r.top - MARGIN - height;
+			top = above >= MARGIN ? above : Math.max(MARGIN, vh - height - MARGIN);
+		}
+		pos = { top, left, width };
+	}
+
 	async function submit() {
 		if (!reason || pending) return;
 		pending = true;
@@ -51,7 +75,12 @@
 	// Move focus into the panel when it opens, restore to the trigger when it closes.
 	$effect(() => {
 		if (open) {
-			tick().then(() => panelEl?.querySelector('button')?.focus());
+			place();
+			// Second pass once the panel is rendered and its height is known.
+			tick().then(() => {
+				place();
+				panelEl?.querySelector('button')?.focus();
+			});
 		} else {
 			tick().then(() => triggerEl?.focus());
 		}
@@ -64,7 +93,11 @@
 	});
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window
+	onkeydown={onKeydown}
+	onresize={() => open && place()}
+	onscroll={() => open && place()}
+/>
 
 <div class="relative">
 	<button
@@ -90,7 +123,8 @@
 		></div>
 		<div
 			bind:this={panelEl}
-			class="absolute right-0 z-50 mt-2 w-64 rounded-2xl bg-white p-3 text-left shadow-[0_12px_40px_-8px_rgba(15,23,42,0.35)] ring-1 ring-slate-200"
+			class="fixed z-50 max-h-[calc(100vh-1rem)] overflow-y-auto rounded-2xl bg-white p-3 text-left shadow-[0_12px_40px_-8px_rgba(15,23,42,0.35)] ring-1 ring-slate-200"
+			style="top: {pos.top}px; left: {pos.left}px; width: {pos.width}px;"
 		>
 			{#if sent}
 				<p class="px-1 py-3 text-center text-sm font-medium text-emerald-600">
