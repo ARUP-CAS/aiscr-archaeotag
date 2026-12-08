@@ -1,0 +1,842 @@
+label,mappingRelation,validated,target
+Alembic,skos:broadMatch,false,vessel
+Altar vessel,skos:broadMatch,false,artistic/ritual object
+Altarpiece,skos:broadMatch,false,artistic/ritual object
+Aludel,skos:broadMatch,false,technical ceramics
+Anklet,skos:exactMatch,true,anklet
+Astrolabe,skos:broadMatch,false,instrument
+Axe mould,skos:broadMatch,false,mold
+Ball (ritual),skos:broadMatch,false,artistic/ritual object
+Bat,skos:broadMatch,false,game equipment
+Bell pull,,true,
+Bolster,skos:broadMatch,false,exceptional object
+Boot,skos:broadMatch,false,footwear
+Boundary marker,skos:relatedMatch,false,structural element component
+Bow (weapon),skos:exactMatch,true,bow
+Branding iron,skos:broadMatch,false,utensil
+Bull,skos:broadMatch,false,written document
+Burial urn,skos:exactMatch,false,urn
+Candle stand,skos:relatedMatch,false,lamp/burner
+Canister (food),skos:relatedMatch,false,storage vessel
+Cape,skos:broadMatch,false,costume component
+Capsule,skos:relatedMatch,false,artistic/ritual object
+Case (pipe),skos:relatedMatch,false,pipe
+Catheter,skos:broadMatch,false,instrument
+Caulking tool,skos:broadMatch,false,utensil
+Celtic head,skos:broadMatch,false,anthropomorphic sculpture/statue
+Ceremonial object,skos:exactMatch,false,artistic/ritual object
+Chair,skos:relatedMatch,false,architectural element
+Charm bracelet,skos:broadMatch,false,bracelet
+Chopping block,skos:broadMatch,false,board
+Chrismatory,skos:broadMatch,false,artistic/ritual object
+Club,,true,
+Coat,skos:broadMatch,false,costume component
+Coffin fitting,skos:broadMatch,false,coffin
+Corset,skos:broadMatch,false,costume component
+Cresset,skos:relatedMatch,false,lamp/burner
+Cresset lamp,skos:broadMatch,false,lamp/burner
+Crowbar,skos:broadMatch,false,utensil
+Crozier,skos:broadMatch,false,artistic/ritual object
+Crushing stone,skos:relatedMatch,false,handstone/saddle quern
+Dart,skos:broadMatch,false,projectile/bullet/ammunition
+Diptych (religious),skos:broadMatch,false,artistic/ritual object
+Ecofacts,skos:exactMatch,true,ecofact
+Effigy,skos:broadMatch,false,artistic/ritual object
+Explosive weapon,skos:broadMatch,true,weapons and armour
+Fan,skos:broadMatch,false,costume component
+Fire stone,skos:broadMatch,true,structural element component
+Flagstone,skos:closeMatch,true,floor tile
+Flail,skos:broadMatch,false,utensil
+Flute,skos:broadMatch,false,musical instrument
+Font,skos:broadMatch,false,artistic/ritual object
+Foot guard,skos:broadMatch,false,armor component
+Footwear,skos:exactMatch,true,footwear
+Footwear component,skos:broadMatch,false,footwear
+Francisca,skos:broadMatch,false,axe
+Gate,skos:broadMatch,false,architectural element
+Gauge,skos:broadMatch,false,vessel
+Goblet,skos:exactMatch,false,beaker/goblet
+Gold weight,skos:broadMatch,true,weight
+Grain rubber,skos:closeMatch,false,handstone/saddle quern
+Gravestone,skos:broadMatch,false,grave component
+Grille,skos:broadMatch,false,architectural element
+Gripping equipment,skos:narrowMatch,false,tweezers
+Guttering,skos:broadMatch,false,architectural element
+Hair piece,skos:broadMatch,false,costume component
+Harpoon,skos:broadMatch,true,spear/spearhead
+Heating and lighting,skos:narrowMatch,false,lamp/burner
+Hood (clothing),skos:broadMatch,false,costume component
+Horn (music),skos:broadMatch,false,musical instrument
+Hunting object,skos:narrowMatch,false,spear/spearhead
+Ice skate,skos:exactMatch,true,ice skate
+Icon,skos:closeMatch,false,anthropomorphic sculpture/statue
+Ink,skos:broadMatch,false,written document
+Ink bottle,skos:broadMatch,false,bottle
+Jacket,skos:broadMatch,false,costume component
+Jess,skos:closeMatch,true,circle/ring
+Kettle,skos:exactMatch,true,kettle
+Level,skos:broadMatch,false,instrument
+Line sinker,skos:closeMatch,false,net weight
+Manicure implement,skos:broadMatch,false,instrument
+Matchlock musket,skos:broadMatch,true,firearm
+Microscope,skos:broadMatch,false,instrument
+Pan pipe,skos:broadMatch,false,musical instrument
+Paten,skos:broadMatch,false,artistic/ritual object
+Pattern,skos:relatedMatch,false,mold
+Picture frame,skos:broadMatch,false,artistic/ritual object
+Pike,skos:broadMatch,true,spear/spearhead
+Piscina,skos:broadMatch,false,artistic/ritual object
+Plate armour,skos:broadMatch,true,weapons and armour
+Pricket,skos:broadMatch,false,spike/hook
+Projectile weapon,skos:broadMatch,true,projectile/bullet/ammunition
+Prong,skos:broadMatch,false,instrument
+Pruning knife,skos:broadMatch,false,knife
+Puzzle,skos:broadMatch,false,game piece
+Quill,skos:relatedMatch,false,stylus
+Reaping hook,skos:closeMatch,false,sickle
+Religious structural object,skos:exactMatch,false,artistic/ritual object
+Rifle,skos:broadMatch,true,firearm
+Rope,,true,
+Sabre,skos:broadMatch,false,sword
+Sandal,skos:broadMatch,false,footwear
+Scarab,skos:broadMatch,false,artistic/ritual object
+Sealing wax,skos:broadMatch,false,written document
+Segmented armour,skos:broadMatch,true,weapons and armour
+Sharpener,skos:closeMatch,true,whetstone
+Sharpening equipment,skos:closeMatch,true,whetstone
+Shoe iron,skos:broadMatch,false,footwear
+Slicker,skos:broadMatch,false,instrument
+Sling bullet,skos:broadMatch,false,projectile/bullet/ammunition
+Sole,skos:broadMatch,false,footwear
+Spill,skos:broadMatch,false,instrument
+Spinning top,skos:broadMatch,false,game piece
+Split pin,skos:broadMatch,false,needle/pin
+Staff weapon,skos:broadMatch,true,spear/spearhead
+Stoup (drinking vessel),skos:relatedMatch,false,beaker/goblet
+Stove,skos:narrowMatch,false,stove tile
+Sun disc,skos:broadMatch,false,artistic/ritual object
+Symbol stone,skos:broadMatch,false,artistic/ritual object
+Tent,skos:relatedMatch,false,architectural element
+Tomb,skos:broadMatch,false,grave component
+Tool by product,skos:broadMatch,false,production waste
+Touchstone,skos:relatedMatch,false,pebble
+Trousers,skos:broadMatch,false,costume component
+Trumpet,skos:broadMatch,false,musical instrument
+Vice,skos:broadMatch,false,utensil
+Wall hook,skos:broadMatch,false,spike/hook
+Warming pan,skos:broadMatch,false,pan
+Wheellock musket,skos:broadMatch,true,firearm
+Wind instrument,skos:broadMatch,false,musical instrument
+Wrench,skos:broadMatch,false,utensil
+Writing tablet,skos:relatedMatch,false,written document
+Yoke (animal),skos:broadMatch,true,harness component
+Abacus,skos:broadMatch,false,instrument
+Animal equipment,skos:narrowMatch,false,harness component
+Arrow straightener,skos:broadMatch,true,utensil
+Axle,skos:broadMatch,false,cargo vehicle component
+Axle cap,skos:broadMatch,false,cargo vehicle component
+Basket,skos:broadMatch,false,luggage
+Bayonet,skos:broadMatch,true,cold weapon
+Boat hook,skos:broadMatch,false,spike/hook
+Cameo,skos:relatedMatch,false,rosary/medallion
+Candelabrum,skos:relatedMatch,false,lamp/burner
+Chalice,skos:closeMatch,false,beaker/goblet
+Chandelier,skos:relatedMatch,false,lamp/burner
+Commemorative object,skos:broadMatch,false,artistic/ritual object
+Corbel,skos:broadMatch,false,architectural element
+Corkscrew,skos:broadMatch,false,instrument
+Cosmetic container,skos:relatedMatch,false,bottle
+Decanter,skos:relatedMatch,false,jug
+Diadem,skos:broadMatch,true,adornment
+Discus,skos:broadMatch,false,game equipment
+Divinational object,skos:broadMatch,false,artistic/ritual object
+Donkey shoe,skos:closeMatch,false,horseshoe
+Doorstop,skos:relatedMatch,false,wedge
+Eel spear,skos:broadMatch,false,spear/spearhead
+Fire grate,skos:relatedMatch,false,frying pan
+Fire tongs,skos:relatedMatch,false,pliers
+Forceps,skos:relatedMatch,false,pliers
+Funnel,skos:broadMatch,false,instrument
+Grave marker,skos:broadMatch,false,grave component
+Hair ornament,skos:broadMatch,true,adornment
+Hair slide,skos:broadMatch,true,comb
+Hanging lamp,skos:broadMatch,false,lamp/burner
+Hat,skos:broadMatch,false,costume component
+Head dress,skos:broadMatch,false,costume component
+Horse armour,skos:broadMatch,false,armor component
+Incense holder,skos:broadMatch,false,artistic/ritual object
+Ingot mould,skos:broadMatch,false,mold
+Javelin,skos:closeMatch,false,javelin/javelin head
+Key blank,skos:broadMatch,false,semiproduct/blank
+Lapel stud,skos:relatedMatch,false,clothing pin
+Lens,skos:broadMatch,false,instrument
+Levallois core,skos:broadMatch,false,stone core
+Light fitting,skos:relatedMatch,false,lamp/burner
+Mask,skos:broadMatch,false,costume component
+Measuring rod,skos:broadMatch,false,instrument
+Palette (cosmetic),skos:relatedMatch,false,board
+Pax,skos:broadMatch,false,artistic/ritual object
+Pickaxe,skos:exactMatch,false,mattock/pickaxe
+Plant remains,skos:closeMatch,false,plant macro-remain
+Quadrant,skos:broadMatch,false,instrument
+Roof slab,skos:relatedMatch,false,roofing tile
+Rosary,skos:exactMatch,false,rosary/medallion
+Sarcophagus,skos:closeMatch,false,coffin
+Spigot,skos:relatedMatch,false,vessel
+Spoon auger,skos:broadMatch,false,utensil
+Spud,skos:broadMatch,false,utensil
+Strigil,skos:broadMatch,false,instrument
+Striking equipment,skos:narrowMatch,false,hammer/sledgehammer
+Template,skos:broadMatch,false,instrument
+Tie bar,skos:broadMatch,false,architectural element
+Tinder box,skos:relatedMatch,true,firesteel
+Tobacco pipe,skos:broadMatch,false,pipe
+Trowel,skos:broadMatch,false,instrument
+Unguent bottle,skos:broadMatch,false,bottle
+Wagon,skos:narrowMatch,false,cargo vehicle component
+Wall covering,skos:broadMatch,false,architectural element
+Weaving tablet,skos:broadMatch,false,instrument
+Writing slate,skos:broadMatch,false,written document
+Adze hammer,skos:broadMatch,false,utensil
+Anchor,,true,
+Arm purse,skos:broadMatch,false,luggage
+Arrow,skos:exactMatch,true,arrow/arrowhead
+Ballista ball,skos:broadMatch,false,projectile/bullet/ammunition
+Bar iron,skos:broadMatch,false,semiproduct/blank
+Beater (tool),skos:relatedMatch,false,hammer/sledgehammer
+Bed,skos:broadMatch,false,architectural element
+Bedding,skos:broadMatch,false,exceptional object
+Beehive,skos:relatedMatch,false,ecofact
+Beehive quern,skos:broadMatch,false,quern
+Burnisher,skos:relatedMatch,false,smoother
+Cheese press,skos:broadMatch,false,instrument
+Coffin,skos:exactMatch,true,coffin
+Curry comb,skos:broadMatch,true,comb
+Cushion,skos:broadMatch,false,exceptional object
+Cutting equipment,skos:narrowMatch,false,knife
+Drain cover,skos:broadMatch,false,architectural element
+Dressed stone,skos:relatedMatch,false,brick
+Engraving tool,skos:exactMatch,false,graver
+Frame,skos:broadMatch,false,artistic/ritual object
+Gaming board,skos:broadMatch,false,game equipment
+Handgun,skos:broadMatch,true,firearm
+Harrow,skos:relatedMatch,false,plow component
+Heraldic device,skos:relatedMatch,false,rosary/medallion
+Lace (fastening),skos:broadMatch,false,costume component
+Lace bobbin,skos:broadMatch,false,instrument
+Laver,skos:broadMatch,false,artistic/ritual object
+Letter,skos:closeMatch,false,written document
+Lever,skos:broadMatch,false,utensil
+Lure,skos:broadMatch,false,instrument
+Mallet,skos:closeMatch,false,hammer/sledgehammer
+Marking tool,skos:broadMatch,false,instrument
+Nail file,skos:broadMatch,false,instrument
+Panel,skos:broadMatch,false,architectural element
+Pantile,skos:exactMatch,true,pantile
+Perfume bottle,skos:broadMatch,false,bottle
+Pill box,skos:broadMatch,false,luggage
+Pin cushion,skos:broadMatch,false,instrument
+Pipe cleaner,skos:relatedMatch,false,pipe
+Pitcher,skos:closeMatch,false,jug
+Pounder,skos:broadMatch,false,utensil
+Puppet,skos:broadMatch,false,artistic/ritual object
+Pyx,skos:broadMatch,false,artistic/ritual object
+Rake,skos:broadMatch,false,utensil
+Religion or ritual,skos:exactMatch,false,artistic/ritual object
+Shuttle,skos:relatedMatch,false,loom weight
+Spade,skos:exactMatch,false,shovel/spade
+Toothbrush,skos:broadMatch,false,instrument
+Tranchet flake,skos:broadMatch,false,production waste
+Tray,skos:relatedMatch,false,plate
+Trough,skos:relatedMatch,false,bowl
+Writing and drawing equipment,skos:narrowMatch,false,stylus
+Agriculture and subsistence,skos:narrowMatch,false,plow component
+Arm band,skos:broadMatch,false,costume component
+Basin,skos:relatedMatch,false,aquamanile
+Bath,skos:relatedMatch,false,aquamanile
+Bloom,skos:exactMatch,true,bloom
+Board,skos:exactMatch,true,board
+Boat,skos:exactMatch,true,boat
+Caltrop,skos:broadMatch,true,weapons and armour
+Canister (shot),skos:broadMatch,true,projectile/bullet/ammunition
+Chamber pot,skos:relatedMatch,false,pot
+Chariot,skos:narrowMatch,false,cargo vehicle component
+Chariot fitting,skos:closeMatch,false,cargo vehicle component
+Chimney pot,skos:broadMatch,false,architectural element
+Clinker,skos:closeMatch,false,charcoal/ash
+Colander,skos:exactMatch,true,colander
+Drawknife,skos:broadMatch,false,utensil
+Edged weapon,skos:broadMatch,true,cold weapon
+Fire cover,skos:broadMatch,false,technical ceramics
+Fire fender,,true,
+Foil,skos:broadMatch,false,sword
+Halberd,skos:broadMatch,true,cold weapon
+Incense burner,skos:broadMatch,false,artistic/ritual object
+Lance,skos:broadMatch,true,spear/spearhead
+Manicure set,skos:broadMatch,false,instrument
+Nut (fastening),skos:relatedMatch,false,nail/rivet
+Pitchfork,skos:broadMatch,false,utensil
+Plane,skos:broadMatch,false,utensil
+Religious personal accessory,skos:closeMatch,false,artistic/ritual object
+Scriber,skos:broadMatch,false,instrument
+Stoup (basin),skos:broadMatch,false,artistic/ritual object
+Textile equipment,skos:narrowMatch,false,loom weight
+Tombstone,skos:broadMatch,false,grave component
+Apple corer,skos:broadMatch,false,instrument
+Axe trimming flake,skos:broadMatch,false,lithics
+Ballista bolt,skos:broadMatch,true,arrow/arrowhead
+Burin spall,skos:broadMatch,false,production waste
+Charger,skos:closeMatch,false,plate
+Chest,skos:relatedMatch,false,luggage
+Chimney,skos:broadMatch,false,architectural element
+Clench nail,skos:broadMatch,false,nail/rivet
+Corer,skos:broadMatch,false,instrument
+Drill bit,skos:broadMatch,false,utensil
+Fishing object,skos:broadMatch,false,utensil
+Flat iron,skos:broadMatch,false,instrument
+Fork (tool),skos:broadMatch,false,instrument
+Hawk bell,skos:relatedMatch,false,jingle bell
+Heckle,skos:broadMatch,true,comb
+Lamp hook,skos:broadMatch,false,spike/hook
+Lunula,skos:broadMatch,true,adornment
+Mattock,skos:exactMatch,false,mattock/pickaxe
+Maul,skos:closeMatch,false,hammer/sledgehammer
+Measuring vessel,skos:broadMatch,false,vessel
+Nozzle,skos:exactMatch,true,nozzle
+Pan,skos:exactMatch,true,pan
+Paper,skos:broadMatch,false,written document
+Paper weight,skos:broadMatch,true,weight
+Potters tool,skos:broadMatch,false,instrument
+Rattle,skos:broadMatch,false,musical instrument
+Shackle,skos:broadMatch,false,circle/ring
+Shovel,skos:exactMatch,false,shovel/spade
+Slide key,skos:broadMatch,false,key
+Stake,skos:closeMatch,false,pole
+Urn,skos:exactMatch,true,urn
+Vehicle,skos:narrowMatch,false,cargo vehicle component
+Vehicle fitting,skos:broadMatch,false,cargo vehicle component
+Aquamanile,skos:exactMatch,true,aquamanile
+Arm guard,skos:broadMatch,false,armor component
+Barrel padlock key,skos:broadMatch,false,key
+Bell system,skos:broadMatch,false,instrument
+Bill,skos:broadMatch,true,cold weapon
+Bill hook,skos:broadMatch,false,spike/hook
+Carriage,skos:broadMatch,false,cargo vehicle component
+Cartridge,skos:relatedMatch,false,projectile/bullet/ammunition
+Drawing set,skos:narrowMatch,false,stylus
+Dress stud,skos:relatedMatch,false,button
+Flesh hook,skos:broadMatch,false,spike/hook
+Flintlock musket,skos:broadMatch,true,firearm
+Goad,skos:broadMatch,false,spike/hook
+Industrial by product,skos:relatedMatch,false,production waste
+Leather stamp,skos:broadMatch,false,instrument
+Phial,skos:broadMatch,false,vessel
+Plant macro remains,skos:exactMatch,true,plant macro-remain
+Press,skos:broadMatch,false,utensil
+Reliquary cross,skos:broadMatch,true,cross
+Roof slate,skos:broadMatch,false,roofing tile
+Shoeing nail,skos:broadMatch,false,nail/rivet
+Smoothing equipment,skos:narrowMatch,false,smoother
+Spectacles (human),skos:broadMatch,false,instrument
+Stained glass (window),skos:broadMatch,true,window panes
+Weaving batten,skos:relatedMatch,false,loom weight
+Whip,skos:broadMatch,false,utensil
+Wig,skos:broadMatch,false,costume component
+Wig curler,skos:broadMatch,false,instrument
+Altar cross,skos:broadMatch,true,artistic/ritual object
+By product,skos:relatedMatch,false,production waste
+Chess piece,skos:broadMatch,false,game piece
+Cuirass,skos:broadMatch,false,armor component
+Flintlock pistol,skos:broadMatch,true,firearm
+Hoe,skos:closeMatch,false,mattock/pickaxe
+Litharge,skos:broadMatch,false,production waste
+Manufacture and processing,skos:narrowMatch,false,production waste
+Personal ornament,skos:broadMatch,true,adornment
+Pintle,skos:broadMatch,false,structural element component
+Roof finial,skos:relatedMatch,false,roofing tile
+Scythe,skos:exactMatch,true,scythe
+Seax,skos:broadMatch,false,sword
+Sheath,skos:exactMatch,true,sheath
+Soldering lamp,skos:closeMatch,false,lamp/burner
+Tank,skos:relatedMatch,false,storage vessel
+Waster,skos:broadMatch,true,production waste
+Water pipe (architectural),skos:closeMatch,false,plumbing pipe
+Cupel,skos:broadMatch,false,cup
+Doll,skos:broadMatch,false,game equipment
+Figurehead,skos:broadMatch,false,sculpture/statue
+Fleam,skos:broadMatch,false,instrument
+Nocturnal,skos:broadMatch,false,instrument
+Pommander,skos:relatedMatch,false,kaptorga (metal pendant case)
+Spacer bead,skos:broadMatch,true,bead
+Spring,skos:closeMatch,true,wire
+Winged axehead,skos:broadMatch,false,axe
+Battleaxe,skos:broadMatch,false,axe
+Brush,skos:broadMatch,true,instrument
+Charm,skos:broadMatch,false,artistic/ritual object
+Food preparation equipment,skos:narrowMatch,false,spoon
+Hearthstone,skos:broadMatch,false,utensil
+Levallois flake,skos:broadMatch,false,lithics
+Millstone,skos:closeMatch,false,quern
+Platter,skos:closeMatch,false,plate
+Prick spur,skos:broadMatch,false,spur
+Rule,skos:broadMatch,false,instrument
+Scalpel,skos:broadMatch,false,knife
+Shotgun,skos:broadMatch,true,firearm
+Tenterhook,skos:broadMatch,false,spike/hook
+Vinaigrette,skos:broadMatch,false,vessel
+Weft beater,skos:broadMatch,false,instrument
+Altar,skos:broadMatch,false,artistic/ritual object
+Dodecahedron,skos:broadMatch,false,artistic/ritual object
+Dress component,skos:exactMatch,false,costume component
+Food and liquid storage container,skos:exactMatch,false,storage vessel
+Mosaic,skos:broadMatch,false,architectural element
+Pancheon,skos:broadMatch,false,bowl
+Storage container,skos:relatedMatch,false,luggage
+Ball (game),skos:broadMatch,false,game equipment
+Bung,skos:relatedMatch,false,vessel
+Clamp,skos:broadMatch,false,utensil
+Drinking horn,skos:relatedMatch,false,beaker/goblet
+Gauntlet,skos:broadMatch,false,armor component
+Mug,skos:relatedMatch,false,beaker/goblet
+Oven,skos:narrowMatch,false,baking pan
+Pulley,skos:broadMatch,false,instrument
+Saddle quern,skos:exactMatch,false,handstone/saddle quern
+Screw,skos:relatedMatch,false,nail/rivet
+Umbrella,skos:broadMatch,false,instrument
+Window fitting,skos:broadMatch,false,architectural element
+Auger,skos:broadMatch,false,utensil
+Backed bladelet,skos:broadMatch,true,blade/small blade
+Bellows,skos:broadMatch,false,instrument
+Calendar,skos:broadMatch,false,written document
+Cleat,skos:relatedMatch,false,wedge
+Cleaver,skos:relatedMatch,false,knife
+Glove,skos:broadMatch,false,costume component
+Hipposandal,skos:closeMatch,false,horseshoe
+Lantern,skos:closeMatch,false,lamp/burner
+Money box,skos:broadMatch,false,luggage
+Padlock key,skos:broadMatch,false,key
+Pipkin,skos:broadMatch,false,pan
+Plug,skos:relatedMatch,false,vessel
+Tripod vessel,skos:broadMatch,false,vessel
+Clock,skos:broadMatch,false,instrument
+Cogwheel,skos:broadMatch,false,instrument
+Drill,skos:broadMatch,false,utensil
+Grenade,skos:broadMatch,true,weapons and armour
+Lamp fitting,skos:relatedMatch,false,lamp/burner
+Poker,skos:broadMatch,false,utensil
+Arms,skos:relatedMatch,false,rosary/medallion
+Baldric,skos:broadMatch,false,armor component
+Bobbin,skos:broadMatch,false,instrument
+Clothing accessory,skos:exactMatch,false,costume component
+Costrel,skos:broadMatch,false,bottle
+File,skos:exactMatch,true,file
+Neck ring,skos:exactMatch,true,neck ring
+Ox shoe,skos:relatedMatch,false,horseshoe
+Polished knife,skos:broadMatch,false,knife
+Porringer,skos:closeMatch,false,bowl
+Projectile,skos:exactMatch,false,projectile/bullet/ammunition
+Bracket,skos:broadMatch,false,structural element component
+Button cover,skos:broadMatch,false,button
+Drain pipe,skos:closeMatch,false,plumbing pipe
+Grindstone,skos:closeMatch,true,whetstone
+Phallic object,skos:broadMatch,false,artistic/ritual object
+Ridge tile,skos:broadMatch,false,roofing tile
+Briquetage,skos:relatedMatch,false,baking pan
+Bust,skos:broadMatch,false,anthropomorphic sculpture/statue
+Parasol,skos:broadMatch,false,costume component
+Rove,skos:broadMatch,true,circle/ring
+Animal collar,skos:broadMatch,false,harness component
+Crucible,skos:exactMatch,true,crucible
+Glass working debris,skos:broadMatch,false,production waste
+Latchlifter,skos:relatedMatch,false,lock
+Unassigned,skos:exactMatch,false,exceptional object
+Walking stick,skos:relatedMatch,false,costume component
+Bag,skos:broadMatch,false,luggage
+Barrel padlock,skos:broadMatch,false,lock
+Crossbow bolt,skos:broadMatch,false,projectile/bullet/ammunition
+Food preparation container,skos:closeMatch,false,pot
+Gemstone,skos:exactMatch,true,gem
+Pen,skos:broadMatch,false,written document
+Skirt,skos:broadMatch,false,costume component
+Barrel,skos:closeMatch,false,storage vessel
+Coin die,skos:relatedMatch,false,coin
+Coin mould,skos:broadMatch,true,mold
+Compass,skos:broadMatch,true,instrument
+Compasses,skos:broadMatch,true,instrument
+Crossbow,skos:exactMatch,true,crossbow
+Currency,skos:narrowMatch,false,coin
+Currency bar,skos:narrowMatch,false,ingot
+Kiln waste,skos:broadMatch,false,production waste
+Marlin spike,skos:broadMatch,false,spike/hook
+Probe,skos:broadMatch,false,instrument
+Sceptre,skos:broadMatch,false,rod/log
+Fire mark,,true,
+Fish hook,skos:broadMatch,true,spike/hook
+Plough,skos:broadMatch,true,plow component
+Anvil,skos:exactMatch,true,anvil
+Cap,skos:broadMatch,true,costume component
+Chopper,skos:exactMatch,true,chopper
+Clog,skos:broadMatch,true,footwear
+Linen smoother,skos:broadMatch,true,smoother
+Netting needle,skos:broadMatch,true,needle/pin
+Wine bottle,skos:broadMatch,true,bottle
+Bolt (fastening),skos:relatedMatch,true,nail/rivet
+Cross pendant,skos:exactMatch,true,cross
+Hair curler,skos:broadMatch,true,instrument
+Shears,skos:broadMatch,true,scissors
+Discoidal knife,skos:broadMatch,true,lithics
+Human remains,skos:narrowMatch,true,skeleton
+Tooth pick,skos:broadMatch,true,instrument
+Collar,skos:broadMatch,true,costume component
+Key (music),skos:broadMatch,true,musical instrument
+Linked pin,skos:broadMatch,true,clothing pin
+Textile,,true,
+Clip,skos:closeMatch,true,clasp
+Crested blade,skos:broadMatch,true,blade/small blade
+Penannular brooch,skos:broadMatch,true,fibula
+Strike a light,skos:closeMatch,true,firesteel
+Carved stone,skos:broadMatch,true,artistic/ritual object
+Food serving container,skos:broadMatch,true,potsherd
+Medical implement,skos:broadMatch,true,instrument
+Parchment,,true,
+Parchment pricker,skos:closeMatch,true,awl
+Geological sample,skos:exactMatch,true,geological sample
+Marble,skos:broadMatch,true,game piece
+Sample,skos:exactMatch,true,sample
+Stud fastener,skos:closeMatch,true,button
+Axe hammer,skos:exactMatch,true,hammer axe
+Pistol,skos:broadMatch,true,firearm
+Syringe,skos:broadMatch,true,instrument
+Wheel,skos:broadMatch,true,harness/transportation
+Bullet mould,skos:broadMatch,true,mold
+Carving,skos:broadMatch,true,sculpture/statue
+Dental implement,,true,
+Musical instrument,skos:exactMatch,true,musical instrument
+Needle holder,skos:broadMatch,true,sheath
+Surgical instrument,skos:broadMatch,true,instrument
+Worked object,,true,
+Architectural element,skos:exactMatch,true,architectural element
+Bolt (lock),skos:relatedMatch,true,lock
+Catch,skos:relatedMatch,true,lock
+Dress and personal accessories,skos:narrowMatch,true,costume component
+Mammal remains,,true,
+Reliquary,skos:broadMatch,true,artistic/ritual object
+Censer,skos:broadMatch,true,artistic/ritual object
+Curse,skos:broadMatch,true,artistic/ritual object
+Curse tablet,skos:broadMatch,true,artistic/ritual object
+Trial piece,,true,
+Armour and weapons,skos:exactMatch,true,weapons and armour
+Microdenticulate,skos:broadMatch,true,blade/small blade
+Spike,skos:exactMatch,true,spike/hook
+Bracteate,skos:broadMatch,true,pendant
+Cockspur,skos:broadMatch,true,spur
+Valve,skos:broadMatch,true,instrument
+Wedge,skos:exactMatch,true,wedge
+Cart,skos:closeMatch,true,cargo vehicle component
+Cart fitting,skos:closeMatch,true,cargo vehicle component
+Mail armour,skos:broadMatch,true,weapons and armour
+Tuning peg,skos:relatedMatch,true,musical instrument
+Fork (utensil),skos:broadMatch,true,instrument
+Loomweight,skos:exactMatch,true,loom weight
+Clay pipe (smoking),skos:broadMatch,true,pipe
+Domino,skos:broadMatch,true,game piece
+Eyelet,skos:broadMatch,true,costume component
+Window glass,skos:exactMatch,true,window panes
+Personal accessory,,true,
+Stopper,skos:relatedMatch,true,vessel
+Cosmetic article,skos:broadMatch,true,instrument
+Penknife,skos:broadMatch,true,knife
+Pipe (architectural),skos:exactMatch,true,plumbing pipe
+Tally,,true,
+Graver,skos:exactMatch,true,graver
+Beaker,skos:exactMatch,true,beaker/goblet
+Washer,skos:broadMatch,true,structural element component
+Cup,skos:exactMatch,true,cup
+Muller,skos:broadMatch,true,handstone/saddle quern
+Oyster shell,skos:broadMatch,true,mollusca
+Wall,skos:broadMatch,true,architectural element
+Drinking vessel,skos:broadMatch,true,vessel
+Tap key,skos:broadMatch,true,instrument
+Cremation,skos:relatedMatch,true,grave component
+Sling shot,skos:broadMatch,true,projectile/bullet/ammunition
+Cosmetic set,skos:broadMatch,true,instrument
+Door fitting,skos:broadMatch,true,structural element component
+Helmet,skos:broadMatch,true,armor component
+Peg,skos:relatedMatch,true,nail/rivet
+Flagon,skos:closeMatch,true,jug
+Door,skos:broadMatch,true,mount
+Gaming chip,skos:exactMatch,true,token
+Tongs,skos:closeMatch,true,tweezers
+Music,skos:relatedMatch,true,musical instrument
+Necklace,skos:exactMatch,true,necklace
+Weapon,skos:broadMatch,true,weapons and armour
+Cosmetic spoon,skos:broadMatch,true,spoon
+Patten,skos:broadMatch,true,footwear
+Saw,skos:exactMatch,true,saw
+Sheet,skos:closeMatch,true,metal sheet
+Animal bell,skos:closeMatch,true,jingle bell
+Jewellery fitting,skos:broadMatch,true,adornment
+Keyhole fitting,skos:broadMatch,true,mount
+Sieve,skos:closeMatch,true,colander
+Punch,skos:broadMatch,true,instrument
+Armlet,skos:exactMatch,true,armlet
+Dress pin,skos:exactMatch,true,clothing pin
+Inkwell,,true,
+Wire,skos:exactMatch,true,wire
+Processional cross,skos:broadMatch,true,artistic/ritual object
+Pot boiler,skos:closeMatch,true,pebble
+Amulet,skos:broadMatch,true,pendant
+Votive model,skos:broadMatch,true,artistic/ritual object
+Horse trapping,skos:closeMatch,true,phalera
+Kiln furniture,skos:broadMatch,true,structural element component
+Laurel leaf,skos:broadMatch,true,lithics
+Tools and equipment,skos:closeMatch,true,utensil
+Trap,,true,
+Tumbrel,skos:broadMatch,true,instrument
+Ammunition,skos:broadMatch,true,projectile/bullet/ammunition
+Ribbon,skos:broadMatch,true,metal sheet
+Mortar (vessel),skos:broadMatch,true,vessel
+Sickle,skos:exactMatch,true,sickle
+Amphora,skos:exactMatch,true,amphorae
+Axehead roughout,skos:broadMatch,true,axe
+Brooch pin,skos:broadMatch,true,clothing pin
+Locket,skos:closeMatch,true,kaptorga (metal pendant case)
+Lug (handle),skos:closeMatch,true,mount
+Dirk,skos:broadMatch,true,dagger
+Plumb bob,skos:broadMatch,true,weight
+Hasp,skos:broadMatch,true,mount
+Burnt flint,skos:broadMatch,true,lithics
+Clothing fastening,skos:broadMatch,true,costume component
+Bird feeder,skos:broadMatch,true,vessel
+Floor tile,skos:exactMatch,true,floor tile
+Window,skos:closeMatch,true,window panes
+Skillet,skos:broadMatch,true,frying pan
+Animal remains,skos:relatedMatch,true,bone fragment
+Ear scoop,skos:broadMatch,true,instrument
+Staple,skos:closeMatch,true,nail/rivet
+Spatula,skos:broadMatch,true,instrument
+Roughout,skos:exactMatch,true,semiproduct/blank
+Shield,skos:exactMatch,true,shield part
+Perforated object,,true,
+Chatelaine,skos:broadMatch,true,chain
+Powder flask,skos:broadMatch,true,weapons and armour
+Key (winding),skos:broadMatch,true,key
+Brass,skos:broadMatch,true,artistic/ritual object
+Scissors,skos:exactMatch,true,scissors
+Transverse arrowhead,skos:broadMatch,true,arrow/arrowhead
+Annular brooch,skos:broadMatch,true,fibula
+Intaglio,,true,
+Brick,skos:exactMatch,true,brick
+Armour,skos:exactMatch,true,armor component
+Point,skos:broadMatch,true,spike/hook
+Shoe,skos:broadMatch,true,footwear
+Firearm,skos:exactMatch,true,firearm
+Rod,skos:broadMatch,true,rod/log
+Flask,skos:closeMatch,true,bottle
+Serrated implement,skos:broadMatch,true,lithics
+Drink serving container,skos:broadMatch,true,vessel
+Food and drink serving container,skos:broadMatch,true,vessel
+Leash,skos:closeMatch,true,circle/ring
+Rotary key,skos:broadMatch,true,key
+Dividers,skos:broadMatch,true,instrument
+Torc,skos:broadMatch,true,adornment
+Microburin,skos:broadMatch,true,lithics
+Hob nail,skos:broadMatch,true,nail/rivet
+Net sinker,skos:exactMatch,true,net weight
+Sinker,skos:exactMatch,true,net weight
+Vervel,skos:broadMatch,true,circle/ring
+Razor,skos:exactMatch,true,razor
+Strainer,skos:closeMatch,true,colander
+Denticulate,skos:broadMatch,true,lithics
+Pick,skos:broadMatch,true,lithics
+Dress fastener (unknown),skos:broadMatch,true,costume component
+Candle snuffer,,true,
+Nut crackers,skos:broadMatch,true,instrument
+Scoop,skos:broadMatch,true,instrument
+Mould,skos:exactMatch,true,mold
+Moulding,skos:exactMatch,true,mold
+Architectural fragment,skos:exactMatch,true,architectural element
+Backed blade,skos:broadMatch,true,blade/small blade
+Tack,skos:broadMatch,true,nail/rivet
+Plano convex knife,skos:broadMatch,true,knife
+Side scraper,skos:exactMatch,true,side scraper
+Crucifix,skos:closeMatch,true,cross
+Hammerstone,skos:exactMatch,true,hammerstone
+Coin blank,skos:relatedMatch,true,coin
+Spear,skos:exactMatch,true,spear/spearhead
+Adze,skos:closeMatch,true,wedge
+Harness hook,skos:broadMatch,true,harness component
+Ear ring,skos:exactMatch,true,earring
+Lid,skos:exactMatch,true,lid
+Linch pin,skos:broadMatch,true,cargo vehicle component
+Burin,skos:broadMatch,true,graver
+Bullet,skos:broadMatch,true,projectile/bullet/ammunition
+Sundial,skos:broadMatch,true,instrument
+Jar,skos:closeMatch,true,jug
+Casket,skos:broadMatch,true,mount
+Chain,skos:exactMatch,true,chain
+Came,skos:closeMatch,true,window panes
+Cutlery,skos:broadMatch,true,instrument
+Tobacco holder,skos:broadMatch,true,sheath
+Apothecary weight,skos:broadMatch,true,weight
+Jewellery,skos:broadMatch,true,adornment
+Combination tool,skos:broadMatch,true,lithics
+Polished axehead,skos:broadMatch,true,axe
+Lamp hanger,skos:relatedMatch,true,lamp/burner
+Jug,skos:exactMatch,true,jug
+Fabricator,skos:broadMatch,true,lithics
+Gunflint,skos:broadMatch,true,lithics
+Tranchet axehead,skos:broadMatch,true,axe
+Cosmetic pestle,skos:broadMatch,true,instrument
+Architecture,skos:exactMatch,true,architectural element
+Penannular ring,skos:broadMatch,true,adornment
+Rapier,skos:broadMatch,true,sword
+Candlestick,,true,
+Roof tile,skos:exactMatch,true,roofing tile
+Balance,skos:closeMatch,true,weight
+Polisher,skos:exactMatch,true,smoother
+Thumb nail scraper,skos:closeMatch,true,endscraper
+Needle,skos:broadMatch,true,needle/pin
+Cross,skos:exactMatch,true,cross
+Container,skos:exactMatch,true,vessel
+Offcut,skos:broadMatch,true,production waste
+Watch,skos:broadMatch,true,instrument
+Cannon ball,skos:broadMatch,true,projectile/bullet/ammunition
+Plaque,skos:broadMatch,true,artistic/ritual object
+Fixtures and fittings,skos:closeMatch,true,mount
+Plate brooch,skos:broadMatch,true,fibula
+Flanged axehead,skos:broadMatch,true,axe
+Medal,skos:closeMatch,true,rosary/medallion
+Cooking vessel,skos:closeMatch,true,pot
+Pestle,skos:broadMatch,true,instrument
+Cannon,skos:broadMatch,true,weapons and armour
+Lamp,skos:broadMatch,true,lamp/burner
+Rowel spur,skos:broadMatch,true,spur
+Harness ring,skos:broadMatch,true,circle/ring
+Bodkin,skos:broadMatch,true,needle/pin
+Crotal,skos:exactMatch,true,jingle bell
+Whistle,skos:broadMatch,true,musical instrument
+Stylus,skos:exactMatch,true,stylus
+Medallion,skos:broadMatch,true,rosary/medallion
+End scraper,skos:exactMatch,true,endscraper
+Mortarium,skos:broadMatch,true,vessel
+Girdle hanger,skos:broadMatch,true,costume component
+Ferrule,skos:closeMatch,true,circle/ring
+Girdle,skos:broadMatch,true,belt
+Hinge,skos:broadMatch,true,structural element component
+Cauldron,skos:exactMatch,true,kettle
+Leaf arrowhead,skos:broadMatch,true,arrow/arrowhead
+Whetstone,skos:exactMatch,true,whetstone
+Chafing dish,skos:broadMatch,true,vessel
+Die,skos:exactMatch,true,dice
+Plate,skos:exactMatch,true,plate
+Lace tag,skos:broadMatch,true,costume component
+Toilet article,skos:broadMatch,true,instrument
+Seal box,skos:closeMatch,true,mount
+Cosmetic mortar,skos:broadMatch,true,vessel
+Dish,skos:closeMatch,true,plate
+Hair pin,skos:closeMatch,true,clothing pin
+Barbed and tanged arrowhead,skos:broadMatch,true,arrow/arrowhead
+Borer,skos:broadMatch,true,lithics
+Flat axehead,skos:broadMatch,true,axe
+Rivet,skos:exactMatch,true,nail/rivet
+Axe,skos:exactMatch,true,axe
+Pencil,skos:closeMatch,true,stylus
+Miniature object,skos:broadMatch,true,artistic/ritual object
+Pipe tamper,skos:broadMatch,true,instrument
+Hanger,skos:broadMatch,true,sword
+Jews harp,skos:broadMatch,true,musical instrument
+Harp,skos:broadMatch,true,musical instrument
+Powder measure,skos:relatedMatch,true,projectile/bullet/ammunition
+Measurement,skos:narrowMatch,true,weight
+Bridle bit,skos:exactMatch,true,bridle bit
+Box,skos:closeMatch,true,mount
+Button and loop fastener,skos:closeMatch,true,button
+Pilgrim badge,skos:broadMatch,true,adornment
+Microlith,skos:broadMatch,true,lithics
+Sleeve,skos:broadMatch,true,costume component
+Sleeve clasp,skos:broadMatch,true,clasp
+Nail cleaner,skos:broadMatch,true,instrument
+Sword belt,skos:broadMatch,true,belt
+Tweezers,skos:exactMatch,true,tweezers
+Gaming piece,skos:exactMatch,true,game piece
+Bridle,skos:narrowMatch,true,bridle bit
+Palstave,skos:broadMatch,true,axe
+Ingot,skos:exactMatch,true,ingot
+Pipe (smoking),skos:exactMatch,true,pipe
+Belt,skos:exactMatch,true,belt
+Casting waste,skos:closeMatch,true,slag
+Cast,skos:relatedMatch,true,mold
+Awl,skos:exactMatch,true,awl
+Cuff link,skos:closeMatch,true,button
+Cuff,skos:broadMatch,true,costume component
+Waste,skos:exactMatch,true,waste
+Spearhead,skos:broadMatch,true,spear/spearhead
+Musket ball,skos:broadMatch,true,projectile/bullet/ammunition
+Steelyard weight,skos:broadMatch,true,weight
+Coin hoard,skos:narrowMatch,true,coin
+Steelyard,skos:relatedMatch,true,weight
+Figurine,skos:exactMatch,true,sculpture/statue
+Badge,skos:broadMatch,true,adornment
+Bow brooch,skos:broadMatch,true,fibula
+Metal working debris,skos:closeMatch,true,slag
+Dress fastener (dress),skos:broadMatch,true,costume component
+Socketed axehead,skos:broadMatch,true,axe
+Tile,skos:narrowMatch,true,floor tile
+Bead,skos:exactMatch,true,bead
+Nail,skos:broadMatch,true,nail/rivet
+Ampulla,skos:relatedMatch,true,kaptorga (metal pendant case)
+Sword,skos:exactMatch,true,sword
+Scabbard,skos:closeMatch,true,sheath
+Toy,skos:broadMatch,true,game equipment
+Stud,skos:closeMatch,true,nail/rivet
+Clasp,skos:exactMatch,true,clasp
+Arrowhead,skos:broadMatch,true,arrow/arrowhead
+Retouched flake,skos:broadMatch,true,lithics
+Furniture fitting,skos:broadMatch,true,mount
+Furniture,skos:closeMatch,true,mount
+Core,skos:exactMatch,true,stone core
+Fastening,,true,
+Dress hook,skos:broadMatch,true,spike/hook
+Book fitting,skos:broadMatch,true,mount
+Book,skos:exactMatch,true,book
+Purse,skos:closeMatch,true,mount
+Bracelet,skos:exactMatch,true,bracelet
+Spoon,skos:exactMatch,true,spoon
+Spur,skos:exactMatch,true,spur
+Pot,skos:exactMatch,true,pot
+Harness fitting,skos:broadMatch,true,harness component
+Coin weight,skos:broadMatch,true,weight
+Hooked tag,skos:broadMatch,true,costume component
+Dress,skos:closeMatch,true,costume component
+Knife,skos:exactMatch,true,knife
+Cloth seal,,true,
+Tag,skos:broadMatch,true,costume component
+Clothing,skos:narrowMatch,true,costume component
+Thimble,skos:exactMatch,true,thimble
+Hoard,,true,
+Shot,skos:broadMatch,true,projectile/bullet/ammunition
+Flake,skos:broadMatch,true,lithics
+Harness pendant,skos:broadMatch,true,harness component
+Pin,skos:exactMatch,true,clothing pin
+Hook,skos:broadMatch,true,spike/hook
+Seal matrix,,true,
+Scraper (tool),skos:exactMatch,true,endscraper
+Pendant,skos:exactMatch,true,pendant
+Spindle whorl,skos:exactMatch,true,spindle whorl
+Spindle,skos:broadMatch,true,spindle whorl
+Button,skos:exactMatch,true,button
+Unidentified object,skos:closeMatch,true,exceptional object
+Finger ring,skos:exactMatch,true,finger ring
+Strap end,skos:exactMatch,true,mordant
+Jetton,skos:relatedMatch,true,coin
+Harness,skos:exactMatch,true,harness component
+Seal,,true,
+Ring,skos:exactMatch,true,circle/ring
+Weight,skos:exactMatch,true,weight
+Token,skos:closeMatch,true,coin
+Mount,skos:exactMatch,true,mount
+Vessel,skos:exactMatch,true,vessel
+Brooch,skos:exactMatch,true,fibula
+Buckle,skos:exactMatch,true,buckle
+Coin,skos:exactMatch,true,coin

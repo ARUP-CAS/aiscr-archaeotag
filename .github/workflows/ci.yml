@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint, build, type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint (Prettier + ESLint)
+        run: bun run lint
+
+      # The build also compiles Paraglide messages into src/lib/paraglide/,
+      # which svelte-check needs, so it runs before the type check.
+      - name: Build
+        run: bun run build
+        env:
+          # Placeholders only: server modules are evaluated during the build,
+          # no database or auth provider is contacted.
+          DATABASE_URL: postgres://ci:ci@localhost:5432/ci
+          ORIGIN: http://localhost:3000
+          BETTER_AUTH_SECRET: ci-build-only-placeholder-not-a-real-secret
+
+      - name: Type check (svelte-check)
+        run: bun run check

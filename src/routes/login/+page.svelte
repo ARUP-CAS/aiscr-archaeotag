@@ -123,7 +123,9 @@
 			>
 		</p>
 		<p class="text-center text-xs text-slate-500">
-			<a href={resolve('/about')} class="hover:text-slate-700 hover:underline">{m.login_about_project()}</a>
+			<a href={resolve('/about')} class="hover:text-slate-700 hover:underline"
+				>{m.login_about_project()}</a
+			>
 			<span class="text-slate-300">·</span>
 			{m.login_tagline()}
 		</p>

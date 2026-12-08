@@ -77,7 +77,7 @@ export const userProfile = pgTable('user_profile', {
 		.notNull()
 });
 
-// AMCR vocabulary — from xlsx sheet `main`.
+// AMCR vocabulary — from data/vocab_terms.csv.
 // id = HES-000709 etc. Two-level tree via category_* fields.
 export const photoCategory = pgTable(
 	'photo_category',

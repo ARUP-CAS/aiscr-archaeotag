@@ -177,7 +177,9 @@
 				>{m.signup_footer_privacy_link()}</a
 			>{m.signup_footer_post()}
 			<br />
-			<a href={resolve('/about')} class="hover:text-slate-700 hover:underline">{m.signup_about_link()}</a>
+			<a href={resolve('/about')} class="hover:text-slate-700 hover:underline"
+				>{m.signup_about_link()}</a
+			>
 		</p>
 	</div>
 </div>

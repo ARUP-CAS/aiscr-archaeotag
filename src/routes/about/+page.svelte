@@ -19,7 +19,10 @@
 	<!-- NAV -->
 	<nav class="sticky top-0 z-30 border-b border-slate-200/60 bg-white/75 backdrop-blur-xl">
 		<div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3 sm:px-8">
-			<a href={resolve('/about')} class="flex items-center gap-2 text-xl tracking-tight sm:text-2xl">
+			<a
+				href={resolve('/about')}
+				class="flex items-center gap-2 text-xl tracking-tight sm:text-2xl"
+			>
 				<img src="/archaeotag-logo.svg" alt="" class="h-7 w-7 sm:h-8 sm:w-8" />
 				<span
 					><span class="font-normal text-slate-700">Archaeo</span><span
@@ -147,11 +150,7 @@
 						class="inline-block transition hover:opacity-70"
 						aria-label={m.about_partner_cas_label()}
 					>
-						<img
-							src="/cas-logo.webp"
-							alt={m.about_partner_cas_alt()}
-							class="h-10 w-auto sm:h-11"
-						/>
+						<img src="/cas-logo.webp" alt={m.about_partner_cas_alt()} class="h-10 w-auto sm:h-11" />
 					</a>
 				</div>
 			</div>
@@ -271,12 +270,18 @@
 				<span class="ml-2 text-xs text-slate-400">{m.about_footer_tagline()}</span>
 			</p>
 			<p class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
-				<a href={resolve('/login')} class="hover:text-slate-700 hover:underline">{m.about_footer_login()}</a>
-				<a href={resolve('/signup')} class="hover:text-slate-700 hover:underline">{m.about_footer_signup()}</a>
+				<a href={resolve('/login')} class="hover:text-slate-700 hover:underline"
+					>{m.about_footer_login()}</a
+				>
+				<a href={resolve('/signup')} class="hover:text-slate-700 hover:underline"
+					>{m.about_footer_signup()}</a
+				>
 				<a href={resolve('/privacy')} class="hover:text-slate-700 hover:underline"
 					>{m.about_footer_privacy()}</a
 				>
-				<a href={resolve('/terms')} class="hover:text-slate-700 hover:underline">{m.about_footer_terms()}</a>
+				<a href={resolve('/terms')} class="hover:text-slate-700 hover:underline"
+					>{m.about_footer_terms()}</a
+				>
 				<a href="mailto:amcr@arub.cz" class="hover:text-slate-700 hover:underline">amcr@arub.cz</a>
 			</p>
 		</div>

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
 Idempotentní importer:
-  1) heslář (photo_category) z listu `main`
-  2) pas_folder_mapping z listu `pas2amcr` (filter exact/close/broadMatch + validated=true)
-     + 3 ruční mappingy: dagger, stirrup, axehead→axe
+  1) heslář (photo_category) z data/vocab_terms.csv
+  2) pas_folder_mapping z data/vocab_pas2amcr.csv (filter exact/close/broadMatch + validated=true)
+     + ruční mappingy z data/vocab_pas_manual.csv (dagger, stirrup, axehead→axe)
   3) photo z disku — iteruje IMAGES_ROOT/<pas_folder>/<file>
   4) přepočítá photo_category.has_photos
   5) seed institutions
 
 Spustí se ze SvelteKit projektu:  python3 scripts/import.py
 """
+import csv
 import os
 import re
 import sys
@@ -30,20 +31,16 @@ def load_env(p: Path):
 ROOT = Path(__file__).resolve().parent.parent
 load_env(ROOT / ".env")
 
-import openpyxl
 import psycopg
 
-XLSX = ROOT / "docs" / "vocab_predmet_druh.xlsx"
+DATA = ROOT / "data"
+VOCAB_TERMS = DATA / "vocab_terms.csv"
+VOCAB_PAS2AMCR = DATA / "vocab_pas2amcr.csv"
+VOCAB_MANUAL = DATA / "vocab_pas_manual.csv"
 DB_URL = os.environ["DATABASE_URL"]
 IMAGES_ROOT = Path(os.environ["IMAGES_ROOT"])
 
 VALID_RELS = {"skos:exactMatch", "skos:closeMatch", "skos:broadMatch"}
-MANUAL_MAPPINGS = [
-    # folder_slug, pas_label, amcr_term_en
-    ("dagger", "Dagger", "dagger"),
-    ("stirrup", "Stirrup", "stirrup"),
-    ("axehead", "Axehead", "axe"),
-]
 
 INSTITUTIONS = [
     # (name, short_name, country)
@@ -67,61 +64,61 @@ def slug(s: str) -> str:
     return s.strip("_")
 
 
-def read_xlsx():
-    wb = openpyxl.load_workbook(XLSX, read_only=True, data_only=True)
+def read_csv(path: Path) -> list[dict]:
+    with path.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
-    # === main ===
-    main = wb["main"]
-    mrows = list(main.iter_rows(values_only=True))
-    mhdr = mrows[1]
-    mc = {n: i for i, n in enumerate(mhdr)}
+
+def int_or_none(v: str):
+    return int(v) if v else None
+
+
+def read_vocab():
+    # === main (vocab_terms.csv) ===
     main_rows = []
-    for r in mrows[2:]:
-        if not r or not r[mc["id"]] or not r[mc["term_en"]]:
+    for r in read_csv(VOCAB_TERMS):
+        if not r["id"] or not r["term_en"]:
             continue
         main_rows.append({
-            "id": r[mc["id"]],
-            "cvat_id": int(r[mc["cvat_id"]]) if r[mc["cvat_id"]] is not None else None,
-            "category_cs": r[mc["category_cs"]],
-            "term_cs": r[mc["term_cs"]],
-            "category_en": r[mc["category_en"]],
-            "term_en": r[mc["term_en"]],
-            "display_order": int(r[mc["order"]]) if r[mc["order"]] is not None else None,
+            "id": r["id"],
+            "cvat_id": int_or_none(r["cvat_id"]),
+            "category_cs": r["category_cs"],
+            "term_cs": r["term_cs"],
+            "category_en": r["category_en"],
+            "term_en": r["term_en"],
+            "display_order": int_or_none(r["order"]),
         })
 
     # term_en → category_id (HES-…)
     termen_to_id = {r["term_en"]: r["id"] for r in main_rows}
 
     # === pas2amcr (filtered) ===
-    pas = wb["pas2amcr"]
-    prows = list(pas.iter_rows(values_only=True))
-    phdr = prows[0]
-    pc = {n: i for i, n in enumerate(phdr)}
     mappings = []  # (folder_slug, pas_label, amcr_category_id, source, relation)
-    for r in prows[1:]:
-        if not r or not r[pc["label"]]:
+    for r in read_csv(VOCAB_PAS2AMCR):
+        if not r["label"]:
             continue
-        if r[pc["mappingRelation"]] not in VALID_RELS:
+        if r["mappingRelation"] not in VALID_RELS:
             continue
-        if r[pc["validated"]] is not True:
+        if r["validated"] != "true":
             continue
-        target = r[pc["target"]]
+        target = r["target"]
         if not target or target not in termen_to_id:
             continue
         mappings.append((
-            slug(r[pc["label"]]),
-            r[pc["label"]],
+            slug(r["label"]),
+            r["label"],
             termen_to_id[target],
             "pas2amcr",
-            r[pc["mappingRelation"]],
+            r["mappingRelation"],
         ))
 
     # manual
-    for folder_slug, pas_label, target in MANUAL_MAPPINGS:
+    for r in read_csv(VOCAB_MANUAL):
+        target = r["target"]
         if target not in termen_to_id:
-            print(f"!! manual mapping cíl '{target}' není v main.term_en — přeskočeno")
+            print(f"!! manual mapping cíl '{target}' není v vocab_terms.term_en — přeskočeno")
             continue
-        mappings.append((folder_slug, pas_label, termen_to_id[target], "manual", None))
+        mappings.append((r["folder_slug"], r["label"], termen_to_id[target], "manual", None))
 
     return main_rows, mappings
 
@@ -129,10 +126,10 @@ def read_xlsx():
 def main():
     print(f"DB:           {DB_URL}")
     print(f"IMAGES_ROOT:  {IMAGES_ROOT}")
-    print(f"XLSX:         {XLSX}")
+    print(f"Vocab:        {DATA}")
     print()
 
-    main_rows, mappings = read_xlsx()
+    main_rows, mappings = read_vocab()
     print(f"Heslář:         {len(main_rows)} termů")
     print(f"Mappingy:       {len(mappings)} (z toho ručních: {sum(1 for m in mappings if m[3]=='manual')})")
 

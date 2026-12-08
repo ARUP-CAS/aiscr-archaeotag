@@ -29,7 +29,7 @@ SPDX-FileCopyrightText = "Respective owners: AIS CR, ATRIUM project, MAIA COST A
 SPDX-License-Identifier = "LicenseRef-Trademark"
 
 [[annotations]]
-path = "docs/vocab_predmet_druh.xlsx"
+path = "data/**"
 precedence = "override"
-SPDX-FileCopyrightText = "Institute of Archaeology of the Czech Academy of Sciences, Prague and Brno (AMCR thesaurus)"
+SPDX-FileCopyrightText = "Archaeological Information System of the Czech Republic (AIS CR), Institute of Archaeology of the Czech Academy of Sciences, Prague and Brno"
 SPDX-License-Identifier = "CC-BY-4.0"
