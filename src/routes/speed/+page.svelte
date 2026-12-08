@@ -4,6 +4,7 @@
 	import * as m from '$lib/paraglide/messages';
 	import { resolve } from '$app/paths';
 	import Feedback from '$lib/components/Feedback.svelte';
+	import Attribution from '$lib/components/Attribution.svelte';
 	import type { PageServerData } from './$types';
 
 	let { data }: { data: PageServerData } = $props();
@@ -160,6 +161,9 @@
 						>{/if}
 				</div>
 			{/if}
+		</div>
+		<div class="mt-1.5 px-1">
+			<Attribution att={currentRound.attribution} />
 		</div>
 
 		<!-- OPTIONS -->
