@@ -11,6 +11,11 @@ authors:
     given-names: Petr
     orcid: 'https://orcid.org/0000-0001-7050-9572'
     affiliation: 'Czech Academy of Sciences, Institute of Archaeology, Brno'
+doi: 10.5281/zenodo.24976453
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24976453
+    description: Zenodo concept DOI (all versions, resolves to the latest)
 repository-code: 'https://github.com/ARUP-CAS/aiscr-archaeotag'
 url: 'https://archaeotag.aiscr.cz'
 abstract: >-

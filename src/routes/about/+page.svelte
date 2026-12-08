@@ -282,6 +282,12 @@
 				<a href={resolve('/terms')} class="hover:text-slate-700 hover:underline"
 					>{m.about_footer_terms()}</a
 				>
+				<a
+					href="https://doi.org/10.5281/zenodo.24976453"
+					target="_blank"
+					rel="noopener"
+					class="hover:text-slate-700 hover:underline">{m.about_footer_cite()}</a
+				>
 				<a href="mailto:amcr@arub.cz" class="hover:text-slate-700 hover:underline">amcr@arub.cz</a>
 			</p>
 		</div>

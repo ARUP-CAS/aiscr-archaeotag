@@ -1,5 +1,7 @@
 # ArchaeoTag
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24976453.svg)](https://doi.org/10.5281/zenodo.24976453)
+
 A mobile-first web game for crowdsourced annotation of archaeological artifact photos, built
 with the Institute of Archaeology of the Czech Academy of Sciences (Brno & Prague) within the
 **AIS CR** (Archaeological Information System of the Czech Republic).
@@ -88,12 +90,13 @@ One-off / idempotent scripts (Python) under `scripts/`:
 ## How to cite
 
 If you use ArchaeoTag, please cite it using the metadata in [`CITATION.cff`](CITATION.cff)
-(GitHub shows a "Cite this repository" button for it). A DOI badge will be added here after
-the first release is archived in Zenodo.
+(GitHub shows a "Cite this repository" button for it). Each release is archived in Zenodo; the
+DOI [10.5281/zenodo.24976453](https://doi.org/10.5281/zenodo.24976453) always resolves to the
+latest version, and each version has its own DOI on its Zenodo page.
 
 > Harasim, R., & Pajdla, P. (2026). _ArchaeoTag: crowdsourced annotation game for photographs
-> of archaeological finds_ (Version 1.0.0) [Computer software].
-> https://github.com/ARUP-CAS/aiscr-archaeotag
+> of archaeological finds_ (Version 1.0.0) [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.24976453
 
 ## Authors
 
