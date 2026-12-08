@@ -21,7 +21,7 @@ Live: <https://archaeotag.aiscr.cz>
 
 ## Getting started
 
-Prerequisites: [Bun](https://bun.sh), Docker (for local Postgres).
+Prerequisites: [Bun](https://bun.sh) and Docker (for local Postgres).
 
 ```sh
 bun install
