@@ -22,6 +22,13 @@ application running at <https://archaeotag.aiscr.cz>.
 - Photo credit and licence under every photo in all game modes (CC BY 4.0 for the Portable
   Antiquities Scheme); scored modes hide the record title so it cannot reveal the answer.
 
+### Fixed
+
+- Speed rounds were never saved, so the speed leaderboard stayed empty: the round summary query
+  failed on every finished speed round. The page now also logs a failed save (#4).
+- The photo report popover opened off-screen on narrow phones and was clipped by the photo
+  card; it now always stays inside the viewport (#1).
+
 ### Platform
 
 - SvelteKit 2 + Svelte 5, Drizzle ORM + PostgreSQL, better-auth (e-mail/password and Google),
