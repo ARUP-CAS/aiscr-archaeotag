@@ -4,7 +4,7 @@ All notable changes to ArchaeoTag are documented in this file. The format is bas
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - unreleased
+## [1.0.0] - 2026-12-08
 
 First public, citable release, archived in Zenodo. It covers the full feature set of the
 application running at <https://archaeotag.aiscr.cz>.
@@ -30,6 +30,12 @@ application running at <https://archaeotag.aiscr.cz>.
   inputs, generic signup errors, self-hosted fonts and a strict Content Security Policy,
   database bound to localhost.
 - Idempotent Python importer for the vocabulary, the PAS-to-AMCR mapping and photos.
+
+### Fixed
+
+- Speed rounds were never saved, so the speed leaderboard stayed empty; a failed save is now
+  logged instead of being ignored (#4).
+- The report popover on the photo card stays inside the viewport on phones (#1).
 
 ### Release preparation
 

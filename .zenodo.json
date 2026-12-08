@@ -40,5 +40,16 @@
 			"relation": "isSupplementTo",
 			"resource_type": "other"
 		}
+	],
+	"communities": [
+		{
+			"identifier": "atrium-research"
+		},
+		{
+			"identifier": "aiscr"
+		},
+		{
+			"identifier": "arub"
+		}
 	]
 }
