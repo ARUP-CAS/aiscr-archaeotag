@@ -1,6 +1,6 @@
-# Archaeotag — game design and architecture
+# ArchaeoTag — game design and architecture
 
-This document summarizes **what Archaeotag is, why it exists, and how it should work**. It covers the vision, data sources, game mechanics, trust model, technical stack, and roadmap. It is a living document — update it whenever significant changes occur.
+This document summarizes **what ArchaeoTag is, why it exists, and how it should work**. It covers the vision, data sources, game mechanics, trust model, technical stack, and roadmap. It is a living document — update it whenever significant changes occur.
 
 ---
 
@@ -8,7 +8,7 @@ This document summarizes **what Archaeotag is, why it exists, and how it should 
 
 **Problem.** The Institute of Archaeology (and other institutions) has roughly **1 million artifact photos** in its archive. The team annotates them in CVAT, but cannot keep up — and on top of that wants to expand the number of annotated categories beyond what CVAT lets a single person enter.
 
-**Solution.** Archaeotag is a **web game** in which users (students, academics, amateurs) guess attributes of artifact photos. The game is gamified (leaderboard, favorites, daily challenges planned), teaches archaeology along the way, and collects high-quality crowdsourced annotations.
+**Solution.** ArchaeoTag is a **web game** in which users (students, academics, amateurs) guess attributes of artifact photos. The game is gamified (leaderboard, favorites, daily challenges planned), teaches archaeology along the way, and collects high-quality crowdsourced annotations.
 
 **Target platform.** Mobile-first, **installable as a PWA** (Add to Home Screen). Casual play on public transit, between lectures, in the dorm. The same code runs on desktop.
 
@@ -26,7 +26,7 @@ The vocabulary is stored as CSV files in `data/` (source, licence CC BY 4.0 and 
 [`data/README.md`](../data/README.md)). They are an export of two sheets of the former working
 spreadsheet `docs/vocab_predmet_druh.xlsx` (removed from the repository in December 2026, see git history):
 
-| Sheet                             | Contents                                                                 | Use in Archaeotag                                                                   |
+| Sheet                             | Contents                                                                 | Use in ArchaeoTag                                                                   |
 | --------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
 | **`main`** → `vocab_terms.csv`    | AMCR thesaurus — 207 terms in a 2-level tree (`category_cs` → `term_cs`) | **This is what is shown to players** as options for the question "What do you see?" |
 | `pas2amcr` → `vocab_pas2amcr.csv` | Mapping of PAS labels (the folder name on disk) to AMCR terms            | **Internal** — translation between the disk structure and the thesaurus             |
@@ -494,4 +494,4 @@ Indexes: `(user_id)`, `(photo_id, field)`, `(user_id, field)`.
 - **Cap of 5000** on some PAS folders — comes from an earlier sampling on the server. We can add more photos if needed.
 - **Email verification** — better-auth supports it, but we need outbound mail (SMTP). Disabled for now; we'll enable it in M3.
 - **Push notifications on iOS** — possible from 16.4+, but only if the app is added to the home screen. Strategically: enable in M5, but design independently of them.
-- **Measurable impact on annotation quality** — how to compare Archaeotag annotations with the team's CVAT annotations? Plan: after M3, take 100 photos annotated by both and compute Cohen's kappa.
+- **Measurable impact on annotation quality** — how to compare ArchaeoTag annotations with the team's CVAT annotations? Plan: after M3, take 100 photos annotated by both and compute Cohen's kappa.

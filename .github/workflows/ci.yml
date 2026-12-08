@@ -47,3 +47,25 @@ jobs:
 
       - name: Type check (svelte-check)
         run: bun run check
+
+  metadata:
+    name: Licensing and citation metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Per-file licensing (REUSE.toml, LICENSES/) must stay complete.
+      - name: REUSE compliance
+        run: pipx run 'reuse==5.*' lint
+
+      # CITATION.cff must stay valid (Zenodo and GitHub read it).
+      - name: Validate CITATION.cff
+        run: pipx run 'cffconvert==2.0.0' --validate
+
+      - name: Validate .zenodo.json
+        run: python -c "import json; d = json.load(open('.zenodo.json')); assert d['license'] == d['license'].lower(), 'Zenodo licence ids are lower-case'"

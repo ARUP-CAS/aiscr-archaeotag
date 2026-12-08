@@ -16,7 +16,7 @@ async function nextRound(userId: string) {
 	// competitive speed leaderboard). The `answer` action re-derives and returns isCorrect.
 	return {
 		photo: { id: p.id, rawUrl: `/api/photos/${p.id}/raw` },
-		attribution: attributionFor(p),
+		attribution: attributionFor(p, { hideTitle: true }),
 		options
 	};
 }

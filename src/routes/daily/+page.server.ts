@@ -115,7 +115,7 @@ export const load: PageServerLoad = async (event) => {
 		dailyPhotos.push({
 			id: r.id,
 			rawUrl: `/api/photos/${r.id}/raw`,
-			attribution: attributionFor(r),
+			attribution: attributionFor(r, { hideTitle: true }),
 			options
 		});
 	}

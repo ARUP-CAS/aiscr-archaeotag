@@ -1,4 +1,4 @@
-# Archaeotag
+# ArchaeoTag
 
 A mobile-first web game for crowdsourced annotation of archaeological artifact photos, built
 with the Institute of Archaeology of the Czech Academy of Sciences (Brno & Prague) within the
